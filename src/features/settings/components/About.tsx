@@ -19,7 +19,7 @@ export function About() {
   useEffect(() => {
     let active = true;
     // Same-origin static file written by scripts/gen-licenses.mjs.
-    fetch('/licenses.json')
+    fetch(`${import.meta.env.BASE_URL}licenses.json`)
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error('not found'))))
       .then((body: unknown) => {
         if (active) setLicenses(isLicenseList(body) ? body : 'unavailable');

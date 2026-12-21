@@ -79,5 +79,6 @@ export function createRoutes({ modules, nav }: RouteOptions): RouteObject[] {
 }
 
 export function createAppRouter(options: RouteOptions) {
-  return createBrowserRouter(createRoutes(options));
+  // basename = the public path ('/' or '/HealthTracker/' on GitHub Pages), without the trailing slash.
+  return createBrowserRouter(createRoutes(options), { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' });
 }

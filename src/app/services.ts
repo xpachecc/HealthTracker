@@ -315,7 +315,7 @@ export async function createAppServices({ db, clock, ids, env, ports = {} }: Cre
       data: new DataService({
         othersOpen: () => tabs.othersOpen(),
         reset: () => resetAllData(db),
-        replaceLocation: (path) => globalThis.location.replace(path),
+        replaceLocation: (path) => globalThis.location.replace(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${path}`),
       }),
       import: new ImportService({
         exporter: exportService,
