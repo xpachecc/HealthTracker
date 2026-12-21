@@ -1,0 +1,29 @@
+# Spec 001 AC4: every pull request runs the full verification; any failing step fails the workflow.
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  ci:
+    name: lint, typecheck, test, build, e2e (Chromium mobile-390)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run lint:copy
+      - run: npm run typecheck
+      - run: npm test -- --coverage
+      - run: npm run build
+      # Build-artifact checks (AC29, AC32, AC33); REQUIRE_DIST=1 makes a missing dist/ fail instead of skip.
+      - run: npx vitest run scripts/check-sw.test.ts scripts/check-csp.test.ts scripts/check-bundle-urls.test.ts
+        env:
+          REQUIRE_DIST: '1'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --project=mobile-390

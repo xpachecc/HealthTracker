@@ -1,0 +1,25 @@
+// Today's fluid items (spec 004 AC42; UX §6.2 "Tap Fluids → list of today's fluid items").
+import { itemFluidMl } from '../../../domain/aggregates/daily-aggregates';
+import type { Meal } from '../../../domain/schemas/meal';
+import { mealStrings as s } from '../strings';
+import { formatAmount } from './format';
+import { formatFluid, type FluidUnit } from './fluid-format';
+
+export function FluidsList({ meals, unit }: { meals: Meal[]; unit: FluidUnit }) {
+  const rows = meals.flatMap((meal) =>
+    meal.items.filter((item) => item.isFluid).map((item) => ({ meal, item, fluid: itemFluidMl(item) })),
+  );
+  if (rows.length === 0) return <p>{s.today.noFluids}</p>;
+  return (
+    <ul className="meal-fluids">
+      {rows.map(({ meal, item, fluid }) => (
+        <li key={`${meal.id}:${item.id}`} className="meal-fluids__row">
+          <span>
+            {item.foodName} · {formatAmount(item.quantity, item.unit)}
+          </span>
+          <span className="t-meta">{fluid.notCounted ? s.today.notCounted : formatFluid(fluid.ml, unit)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

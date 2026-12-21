@@ -1,0 +1,62 @@
+{
+  "format": "healthtracker-export",
+  "exportVersion": 1,
+  "appVersion": "0.0.0",
+  "dbVersion": 1,
+  "exportedAt": "2026-10-24T13:05:00.000Z",
+  "exportedTz": "America/Chicago",
+  "includesDeleted": true,
+  "tables": {
+    "profile": [
+      {
+        "id": "patient-profile",
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-10-20T09:05:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "surgeryDate": "2026-10-12",
+        "allergies": [],
+        "intolerances": [],
+        "preferences": [],
+        "careTeam": [],
+        "onboardingCompletedAt": "2026-10-20T09:05:00.000Z"
+      }
+    ],
+    "settings": [
+      {
+        "id": "settings",
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-10-20T09:00:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "units": {
+          "weight": "lb",
+          "temperature": "f",
+          "fluid": "fl_oz",
+          "distance": "mi"
+        },
+        "theme": "system",
+        "dayCounters": {
+          "sinceSurgery": true,
+          "atHome": true
+        },
+        "reactionWindowMinutes": 360,
+        "hiddenSymptomCodes": [],
+        "modules": {},
+        "ai": {
+          "enabled": false,
+          "sendConstraints": false
+        }
+      }
+    ],
+    "dietStageEntries": [],
+    "foods": [],
+    "meals": [],
+    "reactions": [],
+    "customSymptoms": [],
+    "dailyHealth": [],
+    "exerciseSessions": [],
+    "goals": [],
+    "alerts": []
+  }
+}

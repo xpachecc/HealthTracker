@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ScreenHeading } from '../../../app/shell/ScreenHeading';
+import { StickySaveBar } from '../../../ui/StickySaveBar';
+import { previousSetupPath, SETUP_STEP_COUNT } from '../routes';
+import { onboardingStrings as s } from '../strings';
+
+export interface SetupLayoutProps {
+  /** 1-based step number. */
+  step: number;
+  heading: string;
+  intro?: string;
+  children: ReactNode;
+  onNext(): void;
+  onSkip(): void;
+  /** When set, Next is disabled and the reason is shown (UX rule: visible reason, never a silent disable). */
+  nextDisabledReason?: string;
+}
+
+/** Shared setup chrome (AC19): Back, "Step n of 5" dots, content, sticky Skip for now / Next|Finish bar. */
+export function SetupLayout({ step, heading, intro, children, onNext, onSkip, nextDisabledReason }: SetupLayoutProps) {
+  const navigate = useNavigate();
+  const progress = s.layout.step(step, SETUP_STEP_COUNT);
+  return (
+    <div className="onboarding-screen">
+      <div className="onboarding-topbar">
+        <button type="button" className="ui-button ui-button--text" onClick={() => navigate(previousSetupPath(step))}>
+          ‹ {s.layout.back}
+        </button>
+        <p className="onboarding-progress t-meta">
+          <span>{progress}</span>
+          <span className="onboarding-dots" aria-hidden="true">
+            {Array.from({ length: SETUP_STEP_COUNT }, (_, i) => (i < step ? '●' : '○')).join('')}
+          </span>
+        </p>
+      </div>
+      <ScreenHeading name={s.screens.setup} text={heading} />
+      {intro && <p>{intro}</p>}
+      {children}
+      <StickySaveBar
+        label={step === SETUP_STEP_COUNT ? s.layout.finish : s.layout.next}
+        onSave={onNext}
+        disabledReason={nextDisabledReason}
+        secondary={{ label: s.layout.skip, onClick: onSkip }}
+      />
+    </div>
+  );
+}

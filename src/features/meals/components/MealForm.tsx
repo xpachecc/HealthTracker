@@ -1,0 +1,184 @@
+// Meal / drink form (spec 004 AC1, AC6, AC9, AC12, AC44, AC45; UX §6.4). New meals save through
+// `MealService.logMeal`, edits through `updateMeal`. Nothing — not even a new Food — is written before Save; the form
+// state autosaves to its draft. Search text and entry content never go into the URL.
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useServices } from '../../../app/providers';
+import { ScreenHeading } from '../../../app/shell/ScreenHeading';
+import type { MealType } from '../../../domain/schemas/meal';
+import { useAnnounce } from '../../../ui/LiveRegion';
+import { Sheet } from '../../../ui/Sheet';
+import { StickySaveBar } from '../../../ui/StickySaveBar';
+import type { UseDraftResult } from '../../_shared';
+import type { MealFormState } from '../hooks/useMealDraft';
+import { mealStrings as s } from '../strings';
+import { returnPathOf, type MealLoggedState } from '../meal-form-return';
+import { MealDraftOffer } from './MealDraftOffer';
+import { MealFormHeader } from './MealFormHeader';
+import { MealItems } from './MealItems';
+import { StagePromptHeader } from './StagePromptHeader';
+import { firstItemError, hasContent, toMealDraft, withEatenAt } from './meal-form-state';
+
+export type MealFormMode = { kind: 'new' } | { kind: 'edit'; mealId: string };
+
+export interface MealFormProps {
+  mode: MealFormMode;
+  initial: MealFormState;
+  draft: UseDraftResult<MealFormState>;
+  /** Shown under the header (e.g. the Repeat banner, D6). */
+  banner?: ReactNode;
+  /** Move focus to Save after opening (prefilled repeat / log again, UX §6.3). */
+  focusSave?: boolean;
+}
+
+/** Back to where the form was opened from (Today when it was the first page). */
+export function useGoBack(): () => void {
+  const navigate = useNavigate();
+  const location = useLocation();
+  return () => (location.key === 'default' ? navigate('/today', { replace: true }) : navigate(-1));
+}
+
+export function MealForm({ mode, initial, draft, banner, focusSave = false }: MealFormProps) {
+  const { services, clock } = useServices();
+  const announce = useAnnounce();
+  const goBack = useGoBack();
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Opened by another feature to log a meal and come back (spec 005 AC4).
+  const returnTo = mode.kind === 'new' ? returnPathOf(location.state) : undefined;
+  const [form, setForm] = useState(initial);
+  const [offerDraft, setOfferDraft] = useState(draft.draft !== undefined);
+  const [attempted, setAttempted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [focusRequest, setFocusRequest] = useState(0);
+  const saveBarRef = useRef<HTMLDivElement>(null);
+
+  // Runs after the heading's own focus effect (children first), so focus ends on Save.
+  useEffect(() => {
+    if (focusSave) saveBarRef.current?.querySelector<HTMLButtonElement>('.ui-button--primary')?.focus();
+    // Only when the form opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const change = (next: MealFormState) => {
+    setForm(next);
+    setOfferDraft(false);
+    if (hasContent(next)) draft.save(next);
+  };
+  /** Functional update for async adds (several quick chip taps never overwrite each other). */
+  const update = (fn: (current: MealFormState) => MealFormState) => {
+    setOfferDraft(false);
+    setForm((current) => {
+      const next = fn(current);
+      if (hasContent(next)) draft.save(next);
+      return next;
+    });
+  };
+
+  const invalid = attempted ? firstItemError(form) : undefined;
+  const disabledReason = form.items.length === 0 ? s.form.addAtLeastOne : invalid?.error.message;
+  const typeLabel = s.mealType[form.mealType];
+  const title =
+    mode.kind === 'edit' ? s.form.titleEdit(typeLabel) : form.drinkMode ? s.form.titleDrink : s.form.titleMeal;
+
+  const save = async () => {
+    if (saving) return;
+    setAttempted(true);
+    if (form.items.length === 0) return;
+    if (firstItemError(form) !== undefined) {
+      setFocusRequest((n) => n + 1);
+      return;
+    }
+    setSaving(true);
+    try {
+      const mealDraft = toMealDraft(form);
+      const result =
+        mode.kind === 'new'
+          ? await services.meals.logMeal(mealDraft)
+          : await services.meals.updateMeal(mode.mealId, mealDraft);
+      await draft.discard();
+      announce(s.form.saved(typeLabel, result.alerts.length));
+      if (returnTo === undefined) goBack();
+      else navigate(returnTo, { replace: true, state: { loggedMealId: result.meal.id } satisfies MealLoggedState });
+    } catch {
+      // The draft keeps the meal (AC45); no data is logged.
+      draft.save(form);
+      setFailed(true);
+      setSaving(false);
+    }
+  };
+
+  const cancel = () => {
+    if (form !== initial && hasContent(form)) setConfirmCancel(true);
+    else void draft.discard().then(goBack);
+  };
+
+  return (
+    <div className="meal-form">
+      <div className="meal-form__bar">
+        <button type="button" className="ui-button ui-button--text" onClick={cancel}>
+          <span aria-hidden="true">✕ </span>
+          {s.form.cancel}
+        </button>
+      </div>
+      <ScreenHeading name={title} />
+      {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
+        <MealDraftOffer
+          updatedAt={draft.updatedAt}
+          onContinue={() => {
+            setForm(draft.draft as MealFormState);
+            setOfferDraft(false);
+          }}
+          onStartNew={() => {
+            setOfferDraft(false);
+            void draft.discard();
+          }}
+        />
+      )}
+      {failed && (
+        <div className="meal-note meal-note--info" role="alert">
+          {s.form.saveError}
+        </div>
+      )}
+      <MealFormHeader
+        mealType={form.mealType}
+        eatenAt={form.eatenAt}
+        onMealType={(mealType: MealType) => change({ ...form, mealType, mealTypeTouched: true })}
+        onEatenAt={(value) => change(withEatenAt(form, value, clock.tz()))}
+      />
+      <StagePromptHeader eatenAt={form.eatenAt} />
+      {banner}
+      <MealItems form={form} update={update} showErrors={attempted} focusRequest={focusRequest} />
+      <MealNotesField value={form.notes ?? ''} onChange={(notes) => change({ ...form, notes })} />
+      <div ref={saveBarRef}>
+        <StickySaveBar
+          label={mode.kind === 'edit' ? s.form.saveChanges : s.form.save(form.items.length)}
+          onSave={() => void save()}
+          disabledReason={disabledReason}
+        />
+      </div>
+      {/* The sheet's own close control is "Keep draft": closing keeps the autosaved draft and leaves the form. */}
+      <Sheet open={confirmCancel} title={s.form.keepDraftTitle} closeLabel={s.form.keepDraft} onClose={goBack}>
+        <button type="button" className="ui-button ui-button--text" onClick={() => void draft.discard().then(goBack)}>
+          {s.form.discard}
+        </button>
+      </Sheet>
+    </div>
+  );
+}
+
+function MealNotesField({ value, onChange }: { value: string; onChange(value: string): void }) {
+  return (
+    <label className="meal-form__notes">
+      <span className="t-label">{s.form.notesLabel}</span>
+      <textarea
+        className="profile-input"
+        value={value}
+        maxLength={2000}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  );
+}

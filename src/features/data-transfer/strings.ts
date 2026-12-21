@@ -1,0 +1,97 @@
+// User-facing strings for the data-transfer feature (ADR-0013; spec 007 UX notes, UX §6.12 `/more/data`). Checked by
+// `npm run lint:copy`.
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
+export const dataTransferStrings = {
+  screens: { data: 'Your data' },
+  more: { title: 'Your data' },
+  intro: 'Everything is stored only on this phone. Exports are files you control.',
+  backUp: {
+    heading: 'Back up',
+    json: 'Export backup (JSON)',
+    jsonHint: 'Complete copy — use to restore.',
+    csv: 'Export spreadsheet (CSV)',
+    csvHint: 'For your care team or a spreadsheet.',
+    preparing: 'Preparing your file…',
+    ready: 'Backup ready.',
+    failed: "Couldn't create the file. Your data is unchanged. Try again?",
+    sharing: 'Exported files contain your health information in readable form. Share them only with people you trust.',
+  },
+  lastBackup: (when: string) => `Last backup: ${when}`,
+  relative: {
+    today: 'today',
+    yesterday: 'yesterday',
+    daysAgo: (days: number) => `${days} ${plural(days, 'day', 'days')} ago`,
+  },
+  undo: {
+    row: (date: string) => `Undo last restore (${date})`,
+    title: 'Undo last restore?',
+    body: 'Your data goes back to how it was before that restore. What is here now is saved first, so you can undo this too.',
+    confirm: 'Undo restore',
+    cancel: 'Cancel',
+    done: 'Restore undone.',
+  },
+  welcome: { restore: 'Restore from a backup' },
+  restore: {
+    heading: 'Restore',
+    button: 'Restore from a backup file',
+    title: 'Restore from backup',
+    close: 'Cancel',
+    reading: 'Reading the file…',
+    invalid: "This file doesn't look like a HealthTracker backup. Nothing was changed.",
+    newer: 'This backup is from a newer version of the app. Update the app, then try again.',
+    problems: (count: number) =>
+      `This backup has ${count} ${plural(count, 'problem', 'problems')} and can't be restored. Nothing was changed.`,
+    showDetails: 'Show details',
+    moreProblems: (shown: number, total: number) => `Showing ${shown} of ${total}.`,
+    file: (name: string) => `File: ${name}`,
+    exported: (date: string, version: number) => `Exported ${date} · format v${version}`,
+    contains: 'Contains:',
+    counts: {
+      meals: (n: number) => `${n} ${plural(n, 'meal', 'meals')}`,
+      symptoms: (n: number) => `${n} ${plural(n, 'symptom', 'symptoms')}`,
+      checkIns: (n: number) => `${n} ${plural(n, 'check-in', 'check-ins')}`,
+      stageEntries: (n: number) => `${n} ${plural(n, 'stage entry', 'stage entries')}`,
+      foods: (n: number) => `${n} ${plural(n, 'food', 'foods')}`,
+      notesAndPrompts: (n: number) => `${n} ${plural(n, 'note or prompt', 'notes & prompts')}`,
+      exercise: (n: number) => `${n} exercise ${plural(n, 'session', 'sessions')}`,
+      goals: (n: number) => `${n} ${plural(n, 'goal', 'goals')}`,
+    },
+    dateRange: (from: string, to: string) => `Entries from ${from} to ${to}`,
+    danglingWarning: (count: number) =>
+      `${count} ${plural(count, 'link points', 'links point')} to entries that aren't in this backup. They are kept as they are.`,
+    stageWarning: (count: number) =>
+      `Stage history will be combined; ${count} ${plural(count, 'entry', 'entries')} adjusted.`,
+    draftsWarning: 'Unsaved drafts will be discarded.',
+    modeLegend: 'How do you want to restore?',
+    replace: 'Replace everything on this phone',
+    merge: "Combine with what's here (newer version of each entry wins)",
+    backupFirst: 'Save a backup of current data first',
+    nothingNew: 'Nothing new to add.',
+    confirm: 'Restore',
+  },
+  deleteAll: {
+    heading: 'Delete',
+    button: 'Delete all my data',
+    title: 'Delete all your data?',
+    body: "This removes every entry, your profile, settings and your AI key from this phone. It can't be undone. Consider exporting a backup first.",
+    exportFirst: 'Export backup first',
+    typeLabel: 'Type DELETE to confirm',
+    confirmWord: 'DELETE',
+    confirm: 'Delete permanently',
+    deleting: 'Deleting…',
+    close: 'Cancel',
+    otherTabs: 'Close other HealthTracker tabs, then try again. Nothing was deleted.',
+    pending: 'Your data will be deleted as soon as the other HealthTracker tabs are closed. Close them to finish.',
+    failed: "Couldn't delete your data. Try again.",
+  },
+  outcome: {
+    restoring: 'Restoring…',
+    restored: (meals: number, symptoms: number, checkIns: number) =>
+      `Restored. ${meals} ${plural(meals, 'meal', 'meals')}, ${symptoms} ${plural(symptoms, 'symptom', 'symptoms')}, ${checkIns} ${plural(checkIns, 'check-in', 'check-ins')}.`,
+    cancelled: 'Restore cancelled. Nothing was changed.',
+    failed: "Couldn't restore. Your data is unchanged.",
+    noSpace:
+      'Not enough space to make a safety copy. Free some space or export a backup, then try again. Nothing was changed.',
+  },
+} as const;

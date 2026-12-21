@@ -1,0 +1,68 @@
+// "Search or add a food" (spec 004 §B6, AC5, AC7; UX §3.5). The text lives in component state only.
+import { useId, useState } from 'react';
+import type { Food } from '../../../domain/schemas/food';
+import { useFoodSearch } from '../hooks/useFoodSearch';
+import { mealStrings as s } from '../strings';
+
+export interface FoodSearchProps {
+  disabled: boolean;
+  onPick(food: Food): void;
+  onAddNew(name: string): void;
+}
+
+export function FoodSearch({ disabled, onPick, onAddNew }: FoodSearchProps) {
+  const inputId = useId();
+  const [text, setText] = useState('');
+  const { results, showAddRow } = useFoodSearch(text);
+  const done = () => setText('');
+  return (
+    <div className="meal-search">
+      <label htmlFor={inputId} className="t-label">
+        {s.add.searchLabel}
+      </label>
+      <input
+        id={inputId}
+        className="profile-input"
+        type="search"
+        autoComplete="off"
+        value={text}
+        disabled={disabled}
+        onChange={(event) => setText(event.target.value)}
+      />
+      {text.trim() !== '' && (
+        <ul className="meal-search__results" aria-label={s.add.results}>
+          {results.map((food) => (
+            <li key={food.id}>
+              <button
+                type="button"
+                className="meal-search__row"
+                disabled={disabled}
+                onClick={() => {
+                  onPick(food);
+                  done();
+                }}
+              >
+                {food.brand === undefined ? food.name : `${food.name} · ${food.brand}`}
+              </button>
+            </li>
+          ))}
+          {showAddRow && (
+            <li>
+              <button
+                type="button"
+                className="meal-search__row meal-search__row--add"
+                disabled={disabled}
+                onClick={() => {
+                  onAddNew(text);
+                  done();
+                }}
+              >
+                {s.add.addNew(text.trim())}
+              </button>
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,4 @@
+# Security headers (ARCH §13, ADR-0012). Netlify / Cloudflare Pages `_headers` syntax (hosting provider open: OQ-001-6).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.anthropic.com; worker-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer

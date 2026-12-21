@@ -1,0 +1,66 @@
+# Development
+Updated: 2026-10-24 (spec 001)
+
+## Setup
+- Node.js ≥ 22.12 and npm 10+ (Vitest 5, jsdom 27 and Vite 8 require Node 22). `npm ci` installs the exact versions
+  pinned in `package-lock.json`.
+- E2E needs Playwright browsers matching `@playwright/test` 1.63.0: `npx playwright install chromium webkit`.
+
+## Scripts
+| Script | What it does |
+|---|---|
+| `npm run dev` | Vite dev server (the CSP `<meta>` is stripped in dev only — Vite injects inline styles) |
+| `npm run build` | `tsc -b` → `vite build` (+ service worker, manifest) → `scripts/gen-licenses.mjs` (`dist/licenses.json`) → `scripts/check-dist.mjs` (AC1) |
+| `npm run preview` | Serves `dist/` on port 4173 (used by E2E) |
+| `npm test` / `npm run test:watch` | Vitest: `dom` project (jsdom) for `src/features`, `src/ui`, `src/app/**/*.test.tsx`; `node` project for everything else incl. `scripts/` |
+| `npm run test:e2e` | Playwright (`webServer` = `npm run preview`; run `npm run build` first) |
+| `npm run lint` | ESLint (`.eslintrc.cjs`, ESLint 8) + `scripts/lint-boundaries.test.ts` (layer boundary fixtures) |
+| `npm run lint:copy` | Banned insight words in `src/**/strings.ts`, `domain/alerts/messages.ts`, `domain/correlation/wording.ts`; reviewed exceptions in `scripts/lint-copy.allowlist.json` (each with a reason) |
+| `npm run typecheck` | `tsc -b --noEmit` (single project `tsconfig.json`; `tsconfig.node.json` is editor-only) |
+| `npm run format` | Prettier |
+| `npm run ci` | lint → lint:copy → typecheck → test → build → test:e2e |
+
+Build-artifact suites (`scripts/check-sw.test.ts`, `check-csp.test.ts`, `check-bundle-urls.test.ts`) skip when
+`dist/` is missing; run them after a build with `REQUIRE_DIST=1 npx vitest run scripts/check-` (CI does).
+
+## Release flags
+`.env` sets `VITE_FLAG_EXERCISE`, `VITE_FLAG_GOALS`, `VITE_FLAG_REPORTS`, `VITE_FLAG_AI_NOTES` to `0`; `'1'` turns a
+module's code on at build time (`src/application/modules/feature-flags.ts`). `.env.test` keeps them off; a test that
+needs a flagged module passes `flags` to `createTestServices({ flags: ['VITE_FLAG_EXERCISE'] })` (or uses
+`vi.stubEnv`). Runtime enablement then follows `settings.modules[id] ?? defaultEnabled(profile)` (ARCH §5).
+
+## Layer boundaries
+Enforced by ESLint zones generated in `.eslintrc.cjs` (ARCH §3.1/§4.1): `domain/` imports only `zod`, `date-fns`,
+`@date-fns/tz` (tests may also import `vitest`) and must not read the clock or browser globals; only `src/db/**` and
+`src/repositories/dexie/**` import Dexie; features import each other only via `index.ts`, plus the shared hooks in
+`src/features/_shared`. `scripts/lint-boundaries.test.ts` lints `eslint-fixtures/*.ts` at virtual paths in a
+temporary mirror of `src/` and expects exact errors (or none for allowed cases).
+
+## Test harness (`src/test/`)
+| Helper | Use |
+|---|---|
+| `utils/createTestServices()` | Real `AppServices` over fake-indexeddb (unique DB per call), `FixedClock`, flags off; `dispose()` deletes the DB |
+| `utils/renderWithServices(ui, services)` | RTL render inside `ServicesProvider` |
+| `utils/FixedClock` | `now()`/`tz()` with `advance(ms)`, `set()`, `setTz()` |
+| `factories/` | Builders that parse through the real Zod schemas (`buildSettings`) |
+| `fixtures/db/`, `fixtures/export/` | Golden DB / export files — keep forever |
+| `generators/two-year-dataset.ts` | Seeded PRNG (`createRng`) and the ARCH §14 dataset frame; features add table generators |
+| `perf/` | Perf smoke suites (see its README) |
+| `utils/pwa-register-stub.ts` | Vitest alias for `virtual:pwa-register` |
+
+Setup files: `fake-indexeddb/auto`, `@testing-library/jest-dom/vitest`; the `dom` project uses `globals: true` so
+React Testing Library cleans up automatically.
+
+## E2E (`test/e2e/`)
+- Every spec imports `test` from `fixtures.ts`: an automatic route guard fails the test on any request to another
+  origin (AC34), plus `expectNoSeriousA11yViolations(page)` (axe, serious/critical).
+- Projects: `mobile-390` (390×844) and `mobile-360` (360×740) on Chromium; `webkit-mobile-390` / `webkit-mobile-360`
+  on WebKit. CI runs `--project=mobile-390`.
+- `helpers.ts` seeds a completed onboarding profile until spec 002 adds the setup UI.
+- `update.spec.ts` runs its own static server on port 4174 to swap builds.
+
+## Startup
+`src/app/main.tsx` → `bootstrap()` (`src/app/bootstrap.tsx`): open the DB (`db/open.ts`, pre-migration snapshot on
+upgrade) → `createAppServices` → `startLifecycle` (app.started / day.rolledOver / network.online → reconcile) →
+register the service worker (prompt mode) → render. `StorageUnavailableError` → storage message;
+`DatabaseUpgradeError` → recovery screen with Export copy; other failures → calm error fallback.

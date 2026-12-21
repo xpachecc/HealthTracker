@@ -1,0 +1,274 @@
+{
+  "format": "healthtracker-export",
+  "exportVersion": 1,
+  "appVersion": "0.0.0",
+  "dbVersion": 1,
+  "exportedAt": "2026-10-24T17:40:00.000Z",
+  "exportedTz": "America/Chicago",
+  "includesDeleted": true,
+  "tables": {
+    "profile": [
+      {
+        "id": "patient-profile",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "allergies": [],
+        "intolerances": [
+          "lactose"
+        ],
+        "preferences": [],
+        "careTeam": []
+      }
+    ],
+    "settings": [
+      {
+        "id": "settings",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "units": {
+          "weight": "lb",
+          "temperature": "f",
+          "fluid": "ml",
+          "distance": "mi"
+        },
+        "theme": "system",
+        "dayCounters": {
+          "sinceSurgery": true,
+          "atHome": true
+        },
+        "reactionWindowMinutes": 360,
+        "hiddenSymptomCodes": [],
+        "modules": {},
+        "ai": {
+          "enabled": false,
+          "sendConstraints": false
+        }
+      }
+    ],
+    "dietStageEntries": [
+      {
+        "id": "0f000000-0000-4000-8000-000000000001",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "full_liquid",
+        "startedAt": "2026-10-20T05:00:00.000Z",
+        "direction": "start"
+      }
+    ],
+    "foods": [
+      {
+        "id": "0a93187f-9b8a-4187-b416-71478e67b840",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "name": "Milk",
+        "nameKey": "milk",
+        "category": "dairy",
+        "tags": [
+          "dairy",
+          "lactose"
+        ],
+        "defaultUnit": "cup",
+        "defaultQuantity": 1,
+        "defaultPreparation": "as_is",
+        "isFluidDefault": true,
+        "earliestStage": "full_liquid",
+        "tolerance": "not_tried",
+        "isFavorite": false,
+        "lastUsedAt": "2026-10-24T17:40:00.000Z",
+        "useCount": 1,
+        "seedKey": "milk"
+      },
+      {
+        "id": "0b0f4228-8861-45a1-b2fb-277c93639f7b",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "name": "Ice pop",
+        "nameKey": "ice pop",
+        "category": "sweet",
+        "tags": [
+          "high_sugar"
+        ],
+        "defaultUnit": "piece",
+        "defaultQuantity": 1,
+        "defaultPreparation": "as_is",
+        "isFluidDefault": true,
+        "mlPerUnit": 60,
+        "earliestStage": "clear_liquid",
+        "tolerance": "not_tried",
+        "isFavorite": false,
+        "lastUsedAt": "2026-10-24T17:40:00.000Z",
+        "useCount": 1,
+        "seedKey": "ice_pop"
+      },
+      {
+        "id": "0f000000-0000-4000-8000-000000000008",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "name": "Chicken broth, clear",
+        "nameKey": "chicken broth clear",
+        "brand": "Swanson",
+        "tags": [],
+        "defaultUnit": "cup",
+        "isFluidDefault": true,
+        "tolerance": "not_tried",
+        "isFavorite": false,
+        "useCount": 0
+      },
+      {
+        "id": "0f000000-0000-4000-8000-000000000009",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "name": "Rice cakes",
+        "nameKey": "rice cakes",
+        "tags": [],
+        "defaultUnit": "piece",
+        "isFluidDefault": false,
+        "tolerance": "not_tried",
+        "isFavorite": false,
+        "hiddenAt": "2026-10-24T17:40:00.000Z",
+        "useCount": 0
+      },
+      {
+        "id": "afc944ad-9347-49af-9e52-db339bba9669",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "name": "Apple, raw with skin",
+        "nameKey": "apple raw with skin",
+        "category": "fruit",
+        "tags": [
+          "high_fiber",
+          "skin"
+        ],
+        "defaultUnit": "piece",
+        "defaultQuantity": 1,
+        "defaultPreparation": "raw",
+        "isFluidDefault": false,
+        "earliestStage": "regular",
+        "tolerance": "not_tried",
+        "isFavorite": false,
+        "lastUsedAt": "2026-10-24T17:40:00.000Z",
+        "useCount": 1,
+        "seedKey": "apple_raw"
+      }
+    ],
+    "meals": [
+      {
+        "id": "0f000000-0000-4000-8000-000000000005",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "eatenAt": "2026-10-24T17:30:00.000Z",
+        "localDate": "2026-10-24",
+        "mealType": "lunch",
+        "items": [
+          {
+            "id": "0f000000-0000-4000-8000-000000000002",
+            "foodId": "0a93187f-9b8a-4187-b416-71478e67b840",
+            "foodName": "Milk",
+            "preparation": "as_is",
+            "quantity": 1,
+            "unit": "cup",
+            "percentEaten": 50,
+            "isFluid": true
+          },
+          {
+            "id": "0f000000-0000-4000-8000-000000000003",
+            "foodId": "afc944ad-9347-49af-9e52-db339bba9669",
+            "foodName": "Apple, raw with skin",
+            "preparation": "other",
+            "preparationOther": "Sliced thin",
+            "quantity": 1,
+            "unit": "piece",
+            "isFluid": false
+          },
+          {
+            "id": "0f000000-0000-4000-8000-000000000004",
+            "foodId": "0b0f4228-8861-45a1-b2fb-277c93639f7b",
+            "foodName": "Ice pop",
+            "preparation": "as_is",
+            "quantity": 2,
+            "unit": "piece",
+            "isFluid": true,
+            "mlPerUnit": 60
+          }
+        ],
+        "foodIds": [
+          "0a93187f-9b8a-4187-b416-71478e67b840",
+          "afc944ad-9347-49af-9e52-db339bba9669",
+          "0b0f4228-8861-45a1-b2fb-277c93639f7b"
+        ],
+        "notes": "synthetic golden meal"
+      }
+    ],
+    "reactions": [],
+    "customSymptoms": [],
+    "dailyHealth": [],
+    "exerciseSessions": [],
+    "goals": [],
+    "alerts": [
+      {
+        "id": "0f000000-0000-4000-8000-000000000006",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "kind": "stage_note",
+        "source": "rules",
+        "status": "unread",
+        "message": "You listed lactose as an intolerance.",
+        "messageKey": "constraint.match",
+        "messageParams": {
+          "constraints": "lactose",
+          "intolerances": "lactose"
+        },
+        "relatedType": "meal_item",
+        "relatedId": "0f000000-0000-4000-8000-000000000002",
+        "relatedParentId": "0f000000-0000-4000-8000-000000000005",
+        "ruleId": "constraint.match",
+        "dedupKey": "constraint:0f000000-0000-4000-8000-000000000002",
+        "refinementStatus": "not_applicable"
+      },
+      {
+        "id": "0f000000-0000-4000-8000-000000000007",
+        "createdAt": "2026-10-24T17:40:00.000Z",
+        "updatedAt": "2026-10-24T17:40:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "kind": "stage_note",
+        "source": "rules",
+        "status": "unread",
+        "message": "Not typical for the Full liquid stage. Apple, raw with skin is usually introduced at Regular.",
+        "messageKey": "stage.not_typical",
+        "messageParams": {
+          "stageName": "Full liquid",
+          "foodName": "Apple, raw with skin",
+          "earliestStageName": "Regular"
+        },
+        "relatedType": "meal_item",
+        "relatedId": "0f000000-0000-4000-8000-000000000003",
+        "relatedParentId": "0f000000-0000-4000-8000-000000000005",
+        "stageCode": "full_liquid",
+        "ruleId": "stage.earliest_after_current",
+        "dedupKey": "stage:0f000000-0000-4000-8000-000000000003:stage.earliest_after_current",
+        "refinementStatus": "not_applicable"
+      }
+    ]
+  }
+}

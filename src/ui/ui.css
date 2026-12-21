@@ -1,0 +1,431 @@
+/* Shared component styles (UX §3.3–3.5). Uses tokens.css + typography.css. */
+.ui-icon {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.ui-button {
+  min-height: var(--button-height);
+  min-width: var(--target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-input);
+  font: var(--font-label);
+  cursor: pointer;
+}
+.ui-button--primary {
+  width: 100%;
+  border: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.ui-button--secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.ui-button--text {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+}
+
+/* Bottom nav (64 px + safe area; items ≥ 48 × 48) */
+.ui-bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ui-bottom-nav__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.ui-bottom-nav__item {
+  display: flex;
+  min-width: 0;
+}
+.ui-bottom-nav__link,
+.ui-add-button {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--target-min);
+  min-height: var(--nav-height);
+  padding: var(--space-1) 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.ui-bottom-nav__label {
+  font: var(--font-small);
+  white-space: nowrap;
+}
+.ui-bottom-nav__link--current {
+  color: var(--primary);
+}
+.ui-bottom-nav__link--current .ui-bottom-nav__label {
+  font-weight: 600;
+}
+.ui-bottom-nav__link--current::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--primary);
+}
+.ui-add-button {
+  color: var(--text);
+}
+.ui-add-button__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nav-height);
+  height: var(--nav-height);
+  margin-top: -24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Sheet */
+.ui-sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ui-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  animation: ui-fade var(--motion-duration) ease-out;
+}
+.ui-sheet {
+  position: relative;
+  width: 100%;
+  max-width: var(--content-max);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 0 var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+  animation: ui-slide-up var(--motion-duration) ease-out;
+}
+.ui-sheet__handle {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) 0;
+}
+.ui-sheet__grip {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+.ui-sheet__title {
+  margin-bottom: var(--space-4);
+}
+.ui-sheet__body {
+  margin-bottom: var(--space-4);
+}
+.ui-sheet__close {
+  display: block;
+  width: 100%;
+}
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-sheet {
+    animation: ui-fade var(--motion-duration);
+  }
+}
+
+/* Empty state */
+.ui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--gutter);
+  text-align: center;
+  color: var(--text-muted);
+}
+.ui-empty-state__message {
+  max-width: 32ch;
+  color: var(--text);
+}
+
+/* List row */
+.ui-list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--gutter);
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.ui-list-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Segmented control */
+.ui-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ui-segmented__option {
+  flex: 1 1 auto;
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-input);
+  background: var(--surface-2);
+  color: var(--text);
+  font: var(--font-label);
+  font-weight: 400;
+  cursor: pointer;
+}
+.ui-segmented__option--checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+/* Chips */
+.ui-chip {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-input);
+  background: var(--surface-2);
+  color: var(--text);
+  font: var(--font-body);
+  cursor: pointer;
+}
+
+/* Scale picker: two rows of ≈ 56 × 52 cells; 4 per row at large text sizes is handled by wrapping. */
+.ui-scale__header,
+.ui-scale__anchors {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.ui-scale__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+.ui-scale__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(var(--target-min), 3.25rem), 1fr));
+  gap: var(--space-2);
+}
+.ui-scale__cell {
+  min-height: 52px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--text);
+  font: var(--font-label);
+  font-weight: 400;
+  cursor: pointer;
+}
+.ui-scale__cell--checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+.ui-scale__clear {
+  background: var(--surface-2);
+}
+
+/* Snackbar: above the nav */
+.ui-snackbar {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--text);
+  color: var(--bg);
+}
+.ui-snackbar .ui-button--text {
+  color: var(--bg);
+  text-decoration: underline;
+}
+
+/* Disclosure */
+.ui-disclosure__toggle {
+  min-height: var(--target-min);
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: var(--font-label);
+  cursor: pointer;
+}
+
+/* Sticky save bar */
+.ui-sticky-save {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.ui-sticky-save__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Save error banner (no red: calm wording, info style) */
+.ui-save-error {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--info-border);
+  border-radius: var(--radius-input);
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+/* Date/time field */
+.ui-datetime {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ui-datetime__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.ui-datetime__picker input {
+  min-height: var(--target-min);
+  font: var(--font-body);
+}
+
+/* Chip rows and selected chips (spec 004 item row) */
+.ui-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ui-chip--selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+.ui-field-error {
+  margin: var(--space-1) 0 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.ui-quantity,
+.ui-prep,
+.ui-prep__other {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ui-quantity__row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.ui-quantity__field {
+  width: 6rem;
+  text-align: center;
+}
+
+/* Alert card — stage note (info) variant */
+.ui-alert-card {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-input);
+}
+.ui-alert-card--info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+  border-left: 4px solid var(--info-border);
+}
+.ui-alert-card__body p {
+  margin: 0;
+}
+/* Alert card — care notice (red flag) variant: outline + left rule, compact (spec 005, UX §3.5) */
+.ui-alert-card--care {
+  background: var(--care-bg);
+  color: var(--care-fg);
+  border: 1px solid var(--care-border);
+  border-left: 4px solid var(--care-border);
+}
+.ui-alert-card__body {
+  flex: 1;
+}

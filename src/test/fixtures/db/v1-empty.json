@@ -1,0 +1,41 @@
+{
+  "fixture": "healthtracker-db",
+  "description": "Empty Dexie v1 database (all 16 tables, no rows). Golden: keep forever.",
+  "dbVersion": 1,
+  "stores": {
+    "profile": "id, updatedAt",
+    "settings": "id",
+    "dietStageEntries": "id, startedAt, updatedAt",
+    "foods": "id, nameKey, tolerance, lastUsedAt, seedKey, updatedAt",
+    "meals": "id, eatenAt, localDate, *foodIds, updatedAt",
+    "reactions": "id, observedAt, localDate, *mealIds, updatedAt",
+    "customSymptoms": "id, nameKey, updatedAt",
+    "dailyHealth": "id, localDate, updatedAt",
+    "exerciseSessions": "id, startedAt, localDate, updatedAt",
+    "goals": "id, status, updatedAt",
+    "alerts": "id, createdAt, status, kind, refinementStatus, [relatedType+relatedId], updatedAt",
+    "changes": "++seq, [entity+entityId], at",
+    "meta": "key",
+    "drafts": "key, updatedAt",
+    "secrets": "key",
+    "backups": "id, createdAt"
+  },
+  "tables": {
+    "profile": [],
+    "settings": [],
+    "dietStageEntries": [],
+    "foods": [],
+    "meals": [],
+    "reactions": [],
+    "customSymptoms": [],
+    "dailyHealth": [],
+    "exerciseSessions": [],
+    "goals": [],
+    "alerts": [],
+    "changes": [],
+    "meta": [],
+    "drafts": [],
+    "secrets": [],
+    "backups": []
+  }
+}

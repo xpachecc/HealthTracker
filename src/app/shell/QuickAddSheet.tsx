@@ -1,0 +1,55 @@
+import type { ComponentType } from 'react';
+import { useNavigate } from 'react-router-dom';
+import type { AddSheetRepeatContribution, AddSheetTile } from '../../application/modules/types';
+import { Icon, isIconName } from '../../ui/Icon';
+import { Sheet } from '../../ui/Sheet';
+import { useEnabledModules } from '../providers';
+import { appStrings } from '../strings';
+
+export interface QuickAddSheetProps {
+  open: boolean;
+  onClose(): void;
+}
+
+function TileStatus({ Status }: { Status: ComponentType }) {
+  return <Status />;
+}
+
+/** Quick-add sheet (UX §3.5): tiles from enabled modules' `addSheetTiles`, sorted by `order`; Repeat row slot (004). */
+export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
+  const navigate = useNavigate();
+  const modules = useEnabledModules();
+  const tiles: AddSheetTile[] = modules.flatMap((module) => module.addSheetTiles ?? []).sort((a, b) => a.order - b.order);
+  const repeats: AddSheetRepeatContribution[] = modules
+    .flatMap((module) => module.addSheetRepeat ?? [])
+    .sort((a, b) => a.order - b.order);
+
+  return (
+    <Sheet open={open} title={appStrings.quickAdd.title} closeLabel={appStrings.quickAdd.close} onClose={onClose}>
+      <div className="app-quick-add__tiles">
+        {tiles.map((tile) => (
+          <button
+            key={tile.id}
+            type="button"
+            className="app-quick-add__tile"
+            onClick={() => {
+              onClose();
+              tile.open((path) => navigate(path));
+            }}
+          >
+            {isIconName(tile.icon) && <Icon name={tile.icon} size={28} />}
+            <span className="t-label">{appStrings.quickAdd.tiles[tile.labelKey] ?? tile.labelKey}</span>
+            {tile.status !== undefined && <TileStatus Status={tile.status as ComponentType} />}
+          </button>
+        ))}
+      </div>
+      <div className="app-quick-add__repeat" data-slot="quick-add-repeat">
+        {open &&
+          repeats.map((repeat) => {
+            const Repeat = repeat.component as ComponentType<{ onClose(): void }>;
+            return <Repeat key={repeat.id} onClose={onClose} />;
+          })}
+      </div>
+    </Sheet>
+  );
+}

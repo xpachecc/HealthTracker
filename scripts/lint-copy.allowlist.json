@@ -1,0 +1,21 @@
+{
+  "//": "Reviewed exceptions for scripts/lint-copy.mjs. Each entry is a full sentence that may contain a banned word, with the reason it was approved (e.g. the About disclaimer that the app doesn't recommend foods).",
+  "entries": [
+    {
+      "text": "Something went wrong. Your saved data is safe.",
+      "reason": "Spec 001 error-boundary copy (UX §9 rule 5: say the data is safe). Refers to stored data, not food or medical safety."
+    },
+    {
+      "text": "It doesn't diagnose or recommend foods or treatments.",
+      "reason": "About disclaimer from UX §6.12 (the example named in spec 000 G-AC14): states the app does NOT recommend."
+    },
+    {
+      "text": "Regular backups keep it safe.",
+      "reason": "UX §7 storage-pressure note: about keeping stored data, not food or medical safety."
+    },
+    {
+      "text": "Your data is safe. Export a copy.",
+      "reason": "Spec 001 AC15 recovery-screen copy: about stored data, not food or medical safety."
+    }
+  ]
+}

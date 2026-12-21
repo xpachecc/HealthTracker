@@ -1,0 +1,111 @@
+{
+  "format": "healthtracker-export",
+  "exportVersion": 1,
+  "appVersion": "0.0.0",
+  "dbVersion": 1,
+  "exportedAt": "2026-10-24T13:05:00.000Z",
+  "exportedTz": "America/Chicago",
+  "includesDeleted": true,
+  "tables": {
+    "profile": [],
+    "settings": [
+      {
+        "id": "settings",
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "updatedAt": "2026-10-20T09:00:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "units": {
+          "weight": "lb",
+          "temperature": "f",
+          "fluid": "fl_oz",
+          "distance": "mi"
+        },
+        "theme": "system",
+        "reactionWindowMinutes": 360,
+        "hiddenSymptomCodes": [],
+        "modules": {},
+        "ai": {
+          "enabled": false,
+          "sendConstraints": false
+        }
+      }
+    ],
+    "dietStageEntries": [
+      {
+        "id": "0b7e1c52-1d3a-4f6e-8a10-2c4d6e8f0a01",
+        "createdAt": "2026-10-07T16:00:00.000Z",
+        "updatedAt": "2026-10-09T14:00:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "clear_liquid",
+        "startedAt": "2026-10-07T05:00:00.000Z",
+        "endedAt": "2026-10-09T05:00:00.000Z",
+        "direction": "start"
+      },
+      {
+        "id": "0b7e1c52-1d3a-4f6e-8a10-2c4d6e8f0a02",
+        "createdAt": "2026-10-09T14:00:00.000Z",
+        "updatedAt": "2026-10-12T15:00:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "full_liquid",
+        "startedAt": "2026-10-09T05:00:00.000Z",
+        "endedAt": "2026-10-12T05:00:00.000Z",
+        "direction": "advance"
+      },
+      {
+        "id": "0b7e1c52-1d3a-4f6e-8a10-2c4d6e8f0a03",
+        "createdAt": "2026-10-12T15:00:00.000Z",
+        "updatedAt": "2026-10-14T16:30:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "soft",
+        "startedAt": "2026-10-12T05:00:00.000Z",
+        "endedAt": "2026-10-14T05:00:00.000Z",
+        "direction": "advance"
+      },
+      {
+        "id": "0b7e1c52-1d3a-4f6e-8a10-2c4d6e8f0a04",
+        "createdAt": "2026-10-14T16:30:00.000Z",
+        "updatedAt": "2026-10-18T15:00:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "pureed",
+        "startedAt": "2026-10-14T05:00:00.000Z",
+        "endedAt": "2026-10-18T05:00:00.000Z",
+        "direction": "regress"
+      },
+      {
+        "id": "0b7e1c52-1d3a-4f6e-8a10-2c4d6e8f0a05",
+        "createdAt": "2026-10-18T15:00:00.000Z",
+        "updatedAt": "2026-10-20T15:05:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "soft",
+        "startedAt": "2026-10-18T05:00:00.000Z",
+        "direction": "advance",
+        "notes": "Dr. Rivera at follow-up"
+      },
+      {
+        "id": "0b7e1c52-1d3a-4f6e-8a10-2c4d6e8f0a06",
+        "createdAt": "2026-10-20T15:00:00.000Z",
+        "updatedAt": "2026-10-20T15:05:00.000Z",
+        "tz": "America/Chicago",
+        "schemaVersion": 1,
+        "stageCode": "low_residue",
+        "startedAt": "2026-10-20T15:00:00.000Z",
+        "direction": "advance",
+        "deletedAt": "2026-10-20T15:05:00.000Z"
+      }
+    ],
+    "foods": [],
+    "meals": [],
+    "reactions": [],
+    "customSymptoms": [],
+    "dailyHealth": [],
+    "exerciseSessions": [],
+    "goals": [],
+    "alerts": []
+  }
+}
