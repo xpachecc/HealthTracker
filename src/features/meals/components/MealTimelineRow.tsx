@@ -8,7 +8,7 @@ import type { Meal } from '../../../domain/schemas/meal';
 import { Sheet } from '../../../ui/Sheet';
 import { mealStrings as s } from '../strings';
 import { formatAmount } from './format';
-import { buttonClass, entryCardClass, iconButtonClass, metaClass } from '../../../ui/classes';
+import { buttonClass, entryLinkClass, iconButtonClass, metaClass, rowClass, tileClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 export const itemsLine = (meal: Meal) =>
@@ -31,8 +31,11 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
   const notes = useLiveQuery(async () => (await repos.alerts.listForMeal(meal)).length, [repos.alerts, meal]) ?? 0;
   const type = s.mealType[meal.mealType];
   return (
-    <li className="flex items-start gap-2">
-      <Link to={`/log/meal/${meal.id}`} className={entryCardClass}>
+    <li className={rowClass}>
+      <span className={tileClass}>
+        <Icon name="meal" size={20} />
+      </span>
+      <Link to={`/log/meal/${meal.id}`} className={entryLinkClass}>
         <span data-slot="entry-title" className="font-semibold">
           {mealTime(meal, env.locale)} · {type}
         </span>
@@ -41,7 +44,7 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
       </Link>
       <button
         type="button"
-        className={iconButtonClass}
+        className={`${iconButtonClass} relative z-1`}
         aria-label={s.today.actions(type)}
         onClick={() => setMenu(true)}
       >

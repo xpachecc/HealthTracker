@@ -40,7 +40,7 @@ export function CustomSymptomRow({ symptom, hidden, onMessage }: CustomSymptomRo
   return (
     <>
       <SymptomVisibilityRow code={`custom:${symptom.id}`} name={symptom.name} hidden={hidden} />
-      <li className="flex min-h-target flex-wrap items-center gap-2 border-b border-border pb-2">
+      <li className="flex min-h-target flex-wrap items-center gap-2 border-b border-border px-1 pb-2">
         {renaming ? (
           <>
             <label className={fieldGroupClass}>

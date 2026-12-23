@@ -6,7 +6,7 @@ import type { Tolerance } from '../../../domain/schemas/food';
 import { stageShortLabel } from '../../diet-stages';
 import type { LinkedReactionView } from '../hooks/useFoodEvidence';
 import { foodStrings as s } from '../strings';
-import { headingClass, labelClass, listClass, metaClass } from '../../../ui/classes';
+import { cardClass, headingClass, labelClass, listClass, metaClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 export interface FoodEvidenceProps {
@@ -22,7 +22,7 @@ export function FoodEvidence({ evidence, reactions, tolerance }: FoodEvidencePro
   const { n, lastEatenAt, linked, byStage } = evidence;
   const linkedViews = linked.flatMap((link) => link.reactionIds.flatMap((id) => reactions.get(id) ?? []));
   return (
-    <section aria-label={s.evidence.heading} className="flex flex-col gap-2">
+    <section aria-label={s.evidence.heading} className={`${cardClass} flex flex-col gap-2`}>
       <h2 className={headingClass}>{s.evidence.heading}</h2>
       <p>{lastEatenAt === undefined ? s.evidence.notEaten : s.evidence.eaten(n, day(lastEatenAt))}</p>
       {n > 0 && <p>{s.evidence.linked(linked.length, n)}</p>}

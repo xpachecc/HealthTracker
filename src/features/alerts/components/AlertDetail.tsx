@@ -27,15 +27,15 @@ export function AlertDetail() {
   if (alert === null) {
     return (
       <>
-        <ScreenHeading name={s.detail.title} />
+        <ScreenHeading name={s.detail.title} lead={{ parent: '/alerts' }} />
         <p>{s.detail.notFound}</p>
       </>
     );
   }
   if (alert.kind === 'red_flag') {
     return (
-      <div className="flex flex-col gap-3">
-        <ScreenHeading name={s.care.title} />
+      <div className="flex flex-col gap-4">
+        <ScreenHeading name={s.care.title} lead={{ parent: '/alerts' }} />
         <AlertCard variant="care" label={s.care.label}>
           <p>{alert.message}</p>
         </AlertCard>
@@ -46,8 +46,8 @@ export function AlertDetail() {
   }
   const mealId = relatedMealId(alert);
   return (
-    <div className="flex flex-col gap-3">
-      <ScreenHeading name={s.detail.title} />
+    <div className="flex flex-col gap-4">
+      <ScreenHeading name={s.detail.title} lead={{ parent: '/alerts' }} />
       <AlertCard variant="info" label={s.detail.title}>
         <p>{alert.message}</p>
       </AlertCard>

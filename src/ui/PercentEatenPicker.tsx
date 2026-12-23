@@ -1,4 +1,4 @@
-import { chipClass, chipRowClass } from './classes';
+import { chipClass, smallOptionGridClass } from './classes';
 
 export interface PercentEatenPickerProps {
   label: string;
@@ -11,7 +11,7 @@ export interface PercentEatenPickerProps {
 /** ¼ · ½ · ¾ · All; tapping the selected chip clears it (none = not recorded) (UX §3.5; spec 004 AC10). */
 export function PercentEatenPicker({ label, options, value, onChange }: PercentEatenPickerProps) {
   return (
-    <div className={chipRowClass} role="group" aria-label={label}>
+    <div className={smallOptionGridClass} role="group" aria-label={label}>
       {options.map((option) => {
         const selected = option.value === value;
         return (

@@ -16,7 +16,7 @@ export const reactionAddSheetTiles: AddSheetTile[] = [
     id: 'symptom',
     order: 3,
     labelKey: 'quickAdd.symptom',
-    icon: 'plus',
+    icon: 'symptom',
     open: (navigate) => navigate('/log/reaction/new'),
   },
 ];

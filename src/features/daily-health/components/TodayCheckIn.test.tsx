@@ -41,22 +41,22 @@ describe('T6 — Today card and Quick-add tile (AC1, AC6)', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Check-in · Oct 24' })).toBeInTheDocument();
   });
 
-  it('with a check-in: "☀ Checked in · Overall 6 · Pain 3 [Edit]", only set fields', async () => {
+  it('with a check-in: "Checked in · Overall 6 · Pain 3 [Edit]", only set fields', async () => {
     await test.services.dailyHealth.patch(D, { overall: 6, pain: 3, mood: 5 });
     const user = userEvent.setup();
     const { router } = renderApp(test, '/today');
     const card = await screen.findByRole('group', { name: 'Checked in' });
-    expect(card).toHaveTextContent('☀ Checked in · Overall 6 · Pain 3');
+    expect(card).toHaveTextContent('Checked in · Overall 6 · Pain 3');
     expect(card).not.toHaveTextContent('Mood');
     await user.click(within(card).getByRole('button', { name: 'Edit' }));
     await waitFor(() => expect(router.state.location.pathname).toBe(`/log/checkin/${D}`));
   });
 
-  it('only sleep set: "☀ Checked in" without scale values', async () => {
+  it('only sleep set: "Checked in" without scale values', async () => {
     await test.services.dailyHealth.patch(D, { sleepHours: 7 });
     renderApp(test, '/today');
     const card = await screen.findByRole('group', { name: 'Checked in' });
-    expect(card).toHaveTextContent(/^☀ Checked inEdit$/);
+    expect(card).toHaveTextContent(/^Checked inEdit$/);
   });
 
   it('Quick-add Check-in tile shows "Done ✓" once today’s row exists and still opens the form', async () => {

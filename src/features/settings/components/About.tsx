@@ -35,7 +35,7 @@ export function About() {
 
   return (
     <>
-      <ScreenHeading name={settingsStrings.screens.about} />
+      <ScreenHeading name={settingsStrings.screens.about} lead={{ parent: '/more' }} />
       <p>
         {copy.versionLabel} {import.meta.env.APP_VERSION ?? '0.0.0'}
       </p>

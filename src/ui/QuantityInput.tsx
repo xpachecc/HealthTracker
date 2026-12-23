@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { chipClass, chipRowClass, fieldErrorClass, inlineFieldClass, labelClass } from './classes';
+import { chipClass, fieldErrorClass, fieldClass, labelClass, smallOptionGridClass, stepperClass } from './classes';
 
 export interface QuantityInputProps {
   label: string;
@@ -60,7 +60,7 @@ export function QuantityInput(props: QuantityInputProps) {
       <label htmlFor={inputId} className={labelClass}>
         {label}
       </label>
-      <div className="flex items-center gap-2">
+      <div className={stepperClass}>
         <button
           type="button"
           className={chipClass()}
@@ -71,7 +71,7 @@ export function QuantityInput(props: QuantityInputProps) {
         </button>
         <input
           id={inputId}
-          className={`${inlineFieldClass} w-24 text-center`}
+          className={`${fieldClass} text-center`}
           inputMode="decimal"
           value={text}
           aria-invalid={error ? true : undefined}
@@ -90,7 +90,7 @@ export function QuantityInput(props: QuantityInputProps) {
           +
         </button>
       </div>
-      <div className={chipRowClass} role="group" aria-label={quickLabel}>
+      <div className={smallOptionGridClass} role="group" aria-label={quickLabel}>
         {quickChips.map((chip) => (
           <button
             key={chip.label}

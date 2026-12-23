@@ -19,7 +19,6 @@ import { MealItems } from './MealItems';
 import { StagePromptHeader } from './StagePromptHeader';
 import { failureReason, firstItemError, hasContent, isInFuture, toMealDraft, withEatenAt } from './meal-form-state';
 import { buttonClass, fieldClass, fieldGroupClass, formClass, labelClass, noteClass } from '../../../ui/classes';
-import { Icon } from '../../../ui/Icon';
 
 export type MealFormMode = { kind: 'new' } | { kind: 'edit'; mealId: string };
 
@@ -123,13 +122,10 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
 
   return (
     <div className={formClass}>
-      <div className="c-top-bar">
-        <button type="button" className={buttonClass('text')} onClick={cancel}>
-          <Icon name="close" size={18} />
-          {s.form.cancel}
-        </button>
-      </div>
-      <ScreenHeading name={title} />
+      <ScreenHeading
+        name={title}
+        lead={{ icon: 'close', label: s.form.cancel, onClick: cancel }}
+      />
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <MealDraftOffer
           updatedAt={draft.updatedAt}

@@ -39,7 +39,7 @@ export const dailyHealthAddSheetTiles: AddSheetTile[] = [
     id: 'checkin',
     order: 4,
     labelKey: 'quickAdd.checkIn',
-    icon: 'plus',
+    icon: 'sun',
     status: CheckInTileStatus,
     // `/log/checkin` (no date) resolves to today's check-in in the device zone, so the tile needs no clock.
     open: (navigate) => navigate(CHECKIN_TODAY_ROUTE),

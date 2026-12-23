@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import type { Food } from '../../../domain/schemas/food';
 import { useFoodSearch } from '../hooks/useFoodSearch';
 import { mealStrings as s } from '../strings';
+import { Icon } from '../../../ui/Icon';
 import { fieldClass, fieldGroupClass, labelClass, resultRowClass } from '../../../ui/classes';
 
 export interface FoodSearchProps {
@@ -21,15 +22,20 @@ export function FoodSearch({ disabled, onPick, onAddNew }: FoodSearchProps) {
       <label htmlFor={inputId} className={labelClass}>
         {s.add.searchLabel}
       </label>
-      <input
-        id={inputId}
-        className={fieldClass}
-        type="search"
-        autoComplete="off"
-        value={text}
-        disabled={disabled}
-        onChange={(event) => setText(event.target.value)}
-      />
+      <div className="relative">
+        <span className="pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-muted-foreground">
+          <Icon name="search" size={20} />
+        </span>
+        <input
+          id={inputId}
+          className={`${fieldClass} ps-11`}
+          type="search"
+          autoComplete="off"
+          value={text}
+          disabled={disabled}
+          onChange={(event) => setText(event.target.value)}
+        />
+      </div>
       {text.trim() !== '' && (
         <ul className="overflow-hidden rounded-panel bg-card shadow-panel" aria-label={s.add.results}>
           {results.map((food) => (

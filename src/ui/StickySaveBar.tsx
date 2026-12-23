@@ -23,7 +23,7 @@ export function StickySaveBar({ label, onSave, disabledReason, secondary, saveRe
       )}
       <div className="flex items-center gap-2">
         {secondary && (
-          <button type="button" className={buttonClass('text')} onClick={secondary.onClick}>
+          <button type="button" className={`${buttonClass('text')} max-w-1/2 flex-none`} onClick={secondary.onClick}>
             {secondary.label}
           </button>
         )}

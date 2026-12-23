@@ -44,7 +44,7 @@ export function CareTeamList() {
 
   return (
     <>
-      <ScreenHeading name={profileStrings.screens.careTeam} />
+      <ScreenHeading name={profileStrings.screens.careTeam} lead={{ parent: '/more' }} />
       <SaveErrorBanner failures={failures} />
       {team.length === 0 && editing === undefined && <EmptyState message={s.empty} />}
       <ul className={`${listClass} mb-4`}>

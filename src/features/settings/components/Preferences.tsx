@@ -7,7 +7,15 @@ import { DayCounterPrefs } from './DayCounterPrefs';
 import { LinkingWindowSetting } from './LinkingWindowSetting';
 import { TrackingSections } from './TrackingSections';
 import { settingsStrings } from '../strings';
-import { headingClass, labelClass, metaClass, sectionClass } from '../../../ui/classes';
+import {
+  cardClass,
+  headingClass,
+  labelClass,
+  listCardClass,
+  metaClass,
+  sectionClass,
+  settingClass,
+} from '../../../ui/classes';
 
 const UNIT_OPTIONS = {
   weight: ['kg', 'lb'],
@@ -31,7 +39,8 @@ export function Preferences() {
   const setTheme = (theme: Settings['theme']) => void services.settings.update({ theme });
 
   const unitControl = (key: UnitKey, label: string) => (
-    <div className="mb-2">
+    <div className={settingClass}>
+      <h3 className={labelClass}>{label}</h3>
       <SegmentedControl
         label={label}
         options={UNIT_OPTIONS[key].map((value) => ({ value, label: copy.unitLabels[value] ?? value }))}
@@ -43,32 +52,33 @@ export function Preferences() {
 
   return (
     <>
-      <ScreenHeading name={settingsStrings.screens.preferences} />
+      <ScreenHeading name={settingsStrings.screens.preferences} lead={{ parent: '/more' }} />
       <section className={sectionClass} aria-labelledby="prefs-units">
         <h2 id="prefs-units" className={headingClass}>
           {copy.unitsHeading}
         </h2>
         <p className={metaClass}>{copy.unitsHint}</p>
-        <h3 className={labelClass}>{copy.weight}</h3>
-        {unitControl('weight', copy.weight)}
-        <h3 className={labelClass}>{copy.temperature}</h3>
-        {unitControl('temperature', copy.temperature)}
-        <h3 className={labelClass}>{copy.fluids}</h3>
-        {unitControl('fluid', copy.fluids)}
+        <div className={listCardClass}>
+          {unitControl('weight', copy.weight)}
+          {unitControl('temperature', copy.temperature)}
+          {unitControl('fluid', copy.fluids)}
+        </div>
       </section>
       <section className={sectionClass} aria-labelledby="prefs-theme">
         <h2 id="prefs-theme" className={headingClass}>
           {copy.theme}
         </h2>
-        <SegmentedControl<Settings['theme']>
-          label={copy.theme}
-          options={(['system', 'light', 'dark'] as const).map((value) => ({
-            value,
-            label: copy.themeLabels[value] ?? value,
-          }))}
-          value={settings?.theme}
-          onChange={setTheme}
-        />
+        <div className={cardClass}>
+          <SegmentedControl<Settings['theme']>
+            label={copy.theme}
+            options={(['system', 'light', 'dark'] as const).map((value) => ({
+              value,
+              label: copy.themeLabels[value] ?? value,
+            }))}
+            value={settings?.theme}
+            onChange={setTheme}
+          />
+        </div>
       </section>
       <LinkingWindowSetting />
       <DayCounterPrefs />

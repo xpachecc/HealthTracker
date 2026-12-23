@@ -18,7 +18,7 @@ export function DataScreen() {
   const [deleting, setDeleting] = useState(false);
   return (
     <>
-      <ScreenHeading name={s.screens.data} />
+      <ScreenHeading name={s.screens.data} lead={{ parent: '/more' }} />
       <p>{s.intro}</p>
       <ExportSection />
       <section className={sectionClass} aria-labelledby="data-restore">
@@ -42,7 +42,7 @@ export function DataScreen() {
         </h2>
         <button
           type="button"
-          className={`${buttonClass('danger-text')} self-start`}
+          className={`${buttonClass('danger-text')} c-flush`}
           onClick={() => setDeleting(true)}
         >
           {s.deleteAll.button}

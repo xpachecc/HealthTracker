@@ -2,6 +2,7 @@
 export const uiStrings = {
   clear: 'Clear',
   dismiss: 'Dismiss',
+  notSet: 'Not set',
   scaleWords: {
     symptom: ['None', 'Mild', 'Mild', 'Mild', 'Moderate', 'Moderate', 'Moderate', 'Severe', 'Severe', 'Very severe', 'Very severe'],
     positive: ['Very low', 'Low', 'Low', 'Low', 'OK', 'OK', 'OK', 'Good', 'Good', 'Very good', 'Very good'],
@@ -11,7 +12,9 @@ export const uiStrings = {
     today: 'Today',
     yesterday: 'Yesterday',
     minutesAgo30: '30 min ago',
+    minutesAgo30Short: '30 min',
     hourAgo1: '1 h ago',
+    hourAgo1Short: '1 h',
     earlier: 'Earlier…',
     pickLabel: 'Date and time',
   },

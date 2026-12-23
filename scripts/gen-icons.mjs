@@ -18,6 +18,18 @@ const ICONS = {
   calendar: 'Calendar03Icon',
   info: 'InformationCircleIcon',
   care: 'FavouriteIcon',
+  back: 'ArrowLeft01Icon',
+  sun: 'Sun03Icon',
+  moon: 'Moon02Icon',
+  user: 'User03Icon',
+  meal: 'Restaurant01Icon',
+  fluid: 'DropletIcon',
+  symptom: 'Pulse01Icon',
+  search: 'Search01Icon',
+  team: 'UserGroupIcon',
+  data: 'DatabaseIcon',
+  settings: 'PreferenceHorizontalIcon',
+  book: 'BookOpen01Icon',
 };
 const STROKE_WIDTH = '2';
 

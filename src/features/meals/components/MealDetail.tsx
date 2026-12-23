@@ -61,25 +61,21 @@ export function MealDetail() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="c-top-bar">
-        <button type="button" className={buttonClass('text')} onClick={goBack}>
-          <span aria-hidden="true">‹ </span>
-          {s.detail.back}
-        </button>
-        <Link to={`/log/meal/${meal.id}/edit`} className={buttonClass('text')}>
+      <ScreenHeading name={type} lead={{ label: s.detail.back, onClick: goBack }} />
+      <div className="flex items-center justify-between gap-2">
+        <p className={metaClass}>
+          {when} · {stage === undefined ? s.detail.noStage : stageShortLabel(stage.stageCode)}
+        </p>
+        <Link to={`/log/meal/${meal.id}/edit`} className={`${buttonClass('text')} me-[-13px] flex-none`}>
           {s.detail.edit}
         </Link>
       </div>
-      <ScreenHeading name={type} />
-      <p className={metaClass}>
-        {when} · {stage === undefined ? s.detail.noStage : stageShortLabel(stage.stageCode)}
-      </p>
       <ul className={listClass}>
         {meal.items.map((item) => {
           const food = foods.get(item.foodId);
           return (
             <li key={item.id} className={`${cardClass} flex flex-col gap-2`}>
-              <Link to={`/progress/foods/${item.foodId}`} className="flex min-h-target items-center">
+              <Link to={`/progress/foods/${item.foodId}`} className="-mt-3 -mb-2 flex min-h-target items-center font-semibold">
                 {item.foodName}
               </Link>
               {food?.deletedAt !== undefined && <span className={metaClass}>{s.detail.deletedFood}</span>}

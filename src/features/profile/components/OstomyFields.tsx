@@ -5,7 +5,7 @@ import { OSTOMY_TYPES, type OstomyType, type PatientProfile } from '../../../dom
 import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { profileStrings as s } from '../strings';
 import { LocalDateField } from './LocalDateField';
-import { choiceRowClass, fieldGroupClass, labelClass } from '../../../ui/classes';
+import { choiceRowClass, fieldGroupClass, labelClass, listCardClass } from '../../../ui/classes';
 
 export interface OstomyValues {
   ostomy?: OstomyType;
@@ -16,7 +16,11 @@ export interface OstomyValues {
 export type OstomyErrors = Partial<Record<'plannedReversalDate', string>>;
 
 export function ostomyValuesFrom(profile: PatientProfile | null): OstomyValues {
-  return { ostomy: profile?.ostomy, temporary: profile?.ostomyTemporary, plannedReversalDate: profile?.plannedReversalDate ?? '' };
+  return {
+    ostomy: profile?.ostomy,
+    temporary: profile?.ostomyTemporary,
+    plannedReversalDate: profile?.plannedReversalDate ?? '',
+  };
 }
 
 const hasStoma = (ostomy: OstomyType | undefined) => ostomy === 'colostomy' || ostomy === 'ileostomy';
@@ -25,7 +29,9 @@ const hasStoma = (ostomy: OstomyType | undefined) => ostomy === 'colostomy' || o
 export function ostomyErrors(values: OstomyValues, surgeryDate: string | undefined, today: string): OstomyErrors {
   const patch = ostomyPatch(values);
   const issues = validateProfileAgainstToday({ surgeryDate, plannedReversalDate: patch.plannedReversalDate }, today);
-  return issues.includes(PROFILE_DATE_ISSUES.reversalBeforeSurgery) ? { plannedReversalDate: s.errors.reversalBeforeSurgery } : {};
+  return issues.includes(PROFILE_DATE_ISSUES.reversalBeforeSurgery)
+    ? { plannedReversalDate: s.errors.reversalBeforeSurgery }
+    : {};
 }
 
 /** Profile patch; fields that no longer apply become `undefined` (removed, AC9). */
@@ -48,12 +54,20 @@ export function OstomyFields({ values, onChange, errors }: OstomyFieldsProps) {
     <>
       <fieldset className="min-w-0">
         <legend className={labelClass}>{s.ostomy.heading}</legend>
-        {OSTOMY_TYPES.map((type) => (
-          <label key={type} className={choiceRowClass}>
-            <input type="radio" name={name} value={type} checked={values.ostomy === type} onChange={() => set({ ostomy: type })} />
-            <span>{s.ostomy.options[type]}</span>
-          </label>
-        ))}
+        <div className={listCardClass}>
+          {OSTOMY_TYPES.map((type) => (
+            <label key={type} className={choiceRowClass}>
+              <input
+                type="radio"
+                name={name}
+                value={type}
+                checked={values.ostomy === type}
+                onChange={() => set({ ostomy: type })}
+              />
+              <span>{s.ostomy.options[type]}</span>
+            </label>
+          ))}
+        </div>
       </fieldset>
       {hasStoma(values.ostomy) && (
         <div className={fieldGroupClass}>

@@ -26,7 +26,7 @@ export function CareTeamCard({ member, isFirst, isLast, onEdit, onMove, onRemove
       <span data-slot="member-name" className={labelClass}>{member.name}</span>
       <span className={metaClass}>{roleLabel(member.role)}</span>
       <span>{member.phone}</span>
-      <div className={actionsClass}>
+      <div className={`${actionsClass} -mb-2 ms-[-13px]`}>
         {button(s.edit, onEdit)}
         {button(s.moveUp, () => onMove('up'), isFirst)}
         {button(s.moveDown, () => onMove('down'), isLast)}

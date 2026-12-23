@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { formatMinutes } from '../../../domain/reactions/onset';
 import { REACTION_LIMITS } from '../../../domain/schemas/reaction';
 import { reactionStrings as s } from '../strings';
-import { buttonClass, fieldClass, fieldGroupClass, labelClass } from '../../../ui/classes';
+import { fieldClass, fieldGroupClass, flushTextButtonClass, labelClass } from '../../../ui/classes';
 
 export interface OnsetFieldProps {
   minutes: number | undefined;
@@ -40,7 +40,7 @@ export function OnsetField({ minutes, mealLabel, onChange }: OnsetFieldProps) {
       ) : (
         <button
           type="button"
-          className={buttonClass('text')}
+          className={flushTextButtonClass}
           onClick={() => {
             setText(minutes === undefined ? '' : String(minutes));
             setEditing(true);

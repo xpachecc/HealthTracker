@@ -13,7 +13,7 @@ import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { useSettings } from '../../settings';
 import type { CheckInSection, CheckInSectionProps } from '../components/check-in-section';
 import { dailyHealthStrings as s } from '../strings';
-import { chipRowClass, fieldClass, fieldErrorClass, fieldGroupClass, labelClass, metaClass } from '../../../ui/classes';
+import { fieldClass, fieldErrorClass, fieldGroupClass, labelClass, metaClass } from '../../../ui/classes';
 
 interface MeasureFieldProps<U extends string> {
   label: string;
@@ -60,7 +60,7 @@ function MeasureField<U extends string>(props: MeasureFieldProps<U>) {
       <label className={labelClass} htmlFor={inputId}>
         {label}
       </label>
-      <div className={chipRowClass}>
+      <div className="flex flex-wrap items-center gap-2 [&>*]:min-w-0 [&>*]:flex-[1_1_8.5rem]">
         <input
           id={inputId}
           className={fieldClass}

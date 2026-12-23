@@ -1,4 +1,4 @@
-import { chipClass, chipRowClass } from '../../../ui/classes';
+import { chipClass, wideOptionGridClass } from '../../../ui/classes';
 // Single-choice chips for optional check-in questions (spec 006 AC9, AC10, AC12, AC13): tapping the selected chip
 // again clears the answer (`undefined`); there is never a "Not sure" chip (D18). Selection is shown by fill, ✓ and
 // bold, never colour alone.
@@ -16,7 +16,7 @@ export function ToggleChips<T extends string | number | boolean>({
   onChange,
 }: ToggleChipsProps<T>) {
   return (
-    <div className={chipRowClass} role="group" aria-label={label}>
+    <div className={wideOptionGridClass} role="group" aria-label={label}>
       {options.map((option) => {
         const selected = option.value === value;
         return (

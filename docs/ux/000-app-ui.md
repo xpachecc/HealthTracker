@@ -150,6 +150,7 @@ Minimum readable text is 16 px (rule). Use tabular numerals for quantities and t
 
 - Spacing scale (4-pt): `4, 8, 12, 16, 24, 32, 48`. Screen side gutter **16**. Card padding 16. Between
   stacked fields 16; between sections 24.
+- Page content starts at 16 px and card content at 32 px. Options in one group have equal widths.
 - Radius: 19 px for cards, buttons, and sheets (top corners), 16 px for inputs and chips, 14 px for notes, and pill for
   badges.
 - Elevation: cards have a soft shadow in light mode and a thin edge in dark mode.
@@ -170,6 +171,14 @@ Minimum readable text is 16 px (rule). Use tabular numerals for quantities and t
 Shared presentational components live in `src/ui/`. Names below are suggested component names.
 Components use Tailwind classes copied from shadcn preset `bMBtakqna`. Keep the app's own focus, keyboard, and size
 rules when adding a new piece. Icons come from Hugeicons' free set.
+
+#### `AppHeader` (`ScreenHeading`, spec 015)
+Sticky, at least 64 px. Title, then the light/dark button and the avatar. Sub-screens start with Back. Full-screen forms
+show Cancel or Back and a centered title only. The title shows no focus ring, because it isn't a control.
+
+#### `ProfileMenu` (`HeaderTools`, spec 015)
+A sheet from the avatar: Your profile, Preferences, Care team, Your data. The avatar is a person icon; no name or photo is
+stored. The light/dark button switches to the opposite of what is showing and saves it as the Theme setting.
 
 #### `ScalePicker` (0–10)
 Used for: severity, overall, energy, pain, mood, appetite, pain-during-exercise.
@@ -324,9 +333,11 @@ closes. Focus moves to sheet title on open and returns to Add on close.
   left ("Cancel"). Always enabled once minimum data exists; shows inline reason otherwise ("Add at least one food").
 - `Snackbar`: bottom, above nav, ≥ 10 s, pauses while focused/hovered, `role="status"`; one action max
   ("Undo", "View").
-- `SegmentedControl`: for Progress sub-sections and small option sets (≤ 4).
+- `SegmentedControl`: for Progress sub-sections and small option sets. Up to 4 options share one track in equal parts; more
+  go in equal columns.
 - `DateTimeField`: shows relative label ("Now", "Today 12:40 PM", "Yesterday 7:10 PM"); tap opens native
-  date/time picker; quick chips "Now · 30 min ago · 1 h ago · Earlier…".
+  date/time picker; one track "Now · 30 min · 1 h · Earlier…"
+  (read out as "30 min ago" and "1 h ago").
 - `YesNo`: two chips Yes / No; tapping the selected chip clears it (unanswered). No "Not sure" (D18).
 - `Disclosure`: "More details ▾" — remembers state per form type.
 - `EmptyState`: icon, one calm sentence, one primary action.
@@ -733,9 +744,13 @@ unless the browser shows one.
 ### 6.2 `/today`
 ```
 +----------------------------------------+
-| Saturday, Oct 24                       |
-| Day 12 since surgery · Day 7 at home   |
-| [ ⑤ Soft foods ▸ ]                     |
+| Today                          ☾  (👤) |
+| Saturday, October 24                   |
+|----------------------------------------|
+| +------------------------------------+ |
+| | ⑤ Soft foods                     ▸ | |
+| | Day 12 since surgery · Day 7 at home |
+| +------------------------------------+ |
 |                                        |
 | +------------------+-----------------+ |
 | | 🍽 Meals today   | 💧 Fluids       | |
@@ -744,16 +759,10 @@ unless the browser shows one.
 | +------------------+-----------------+ |
 |                                        |
 | +------------------------------------+ |
-| | ☀ How are you today?               | |
-| |   A quick check-in takes ~20 sec.  | |
-| |                    [ Check in ▸ ]  | |
+| | ☀ How are you today?    Check in ▸ | |
 | +------------------------------------+ |
 |                                        |
-| +------------------------------------+ |
-| |ⓘ 2 notes to look at        [View]| |
-| +------------------------------------+ |
-|                                        |
-| Today                                  |
+| Entries                       2 notes  |
 | 12:40 PM 🍽 Lunch                    ⋯ |
 |   Chicken broth 1 cup · Saltines 4 pc  |
 |   ⓘ 1 note                             |
@@ -771,8 +780,8 @@ unless the browser shows one.
   Missing dates → counter omitted; one dismissible card "Add your surgery date to see day counts".
 - Tally tiles: neutral counts only; no targets or progress bars in v1 (no guilt). Under "Meals" a `meta` line
   "small meals" echoes the reference tip without judging. Tap Fluids → list of today's fluid items.
-- Check-in card: after completion becomes compact "☀ Checked in · Overall 6 · Pain 3 [Edit]".
-- Alerts card: shows only if unread notes exist. **Red-flag notices** that haven't been dismissed appear as the
+- Check-in card: after completion becomes "Checked in · Overall 6 · Pain 3 [Edit]" beside the sun icon.
+- "2 notes" link beside "Entries": shows only if unread notes exist. **Red-flag notices** that haven't been dismissed appear as the
   compact, dismissible Care notice (§6.6) *above* everything else — never a full card or modal.
 - Timeline: today's entries, newest first. Each row ⋯ → Edit · Log again (meal/drink) · Log symptom after this
   (meal/drink) · Delete.

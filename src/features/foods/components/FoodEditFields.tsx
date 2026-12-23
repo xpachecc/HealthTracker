@@ -10,7 +10,7 @@ import { stageShortLabel } from '../../diet-stages';
 import { mealStrings } from '../../meals';
 import { foodStrings as s } from '../strings';
 import type { FoodEditErrors, FoodEditValues } from './food-edit-values';
-import { checkRowClass, chipClass, chipRowClass, fieldClass, fieldErrorClass, fieldGroupClass, labelClass, metaClass, selectClass } from '../../../ui/classes';
+import { cardClass, checkRowClass, chipClass, fieldClass, fieldErrorClass, fieldGroupClass, labelClass, metaClass, selectClass, wideOptionGridClass } from '../../../ui/classes';
 
 function Field({
   label,
@@ -88,7 +88,7 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
   const toggleTag = (tag: (typeof FOOD_TAG_CODES)[number]) =>
     change({ tags: v.tags.includes(tag) ? v.tags.filter((t) => t !== tag) : [...v.tags, tag] });
   return (
-    <>
+    <div className={`${cardClass} flex flex-col gap-4`}>
       <Field label={s.edit.name} error={errors.name}>
         {input(v.name, (name) => change({ name }), errors.name)}
       </Field>
@@ -101,7 +101,7 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
           (category) => change({ category }),
         )}
       </Field>
-      <div className={chipRowClass} role="group" aria-label={s.edit.tags}>
+      <div className={wideOptionGridClass} role="group" aria-label={s.edit.tags}>
         {FOOD_TAG_CODES.map((tag) => (
           <button
             key={tag}
@@ -110,6 +110,7 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
             aria-pressed={v.tags.includes(tag)}
             onClick={() => toggleTag(tag)}
           >
+            {v.tags.includes(tag) && <span aria-hidden="true">✓</span>}
             {s.tag[tag]}
           </button>
         ))}
@@ -157,6 +158,6 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
         {select(v.earliestStage, STAGE_CODES, stageShortLabel, (earliestStage) => change({ earliestStage }))}
       </Field>
       {fromGuide && <p className={metaClass}>{s.edit.fromGuide}</p>}
-    </>
+    </div>
   );
 }

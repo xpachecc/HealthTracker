@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Sheet } from './Sheet';
-import { chipClass, chipRowClass, labelClass } from './classes';
+import { chipClass, optionGridClass, labelClass } from './classes';
 import { Icon } from './Icon';
 
 export interface UnitOption<U extends string> {
@@ -53,7 +53,7 @@ export function UnitPicker<U extends string>({
   );
   return (
     <div>
-      <div className={chipRowClass} role="group" aria-label={label}>
+      <div className={optionGridClass} role="group" aria-label={label}>
         {chips.map((unit) => chip(unit))}
         <button type="button" className={chipClass()} aria-haspopup="dialog" onClick={() => setOpen(true)}>
           {moreLabel} <Icon name="chevron-down" size={18} />
@@ -63,7 +63,7 @@ export function UnitPicker<U extends string>({
         {groups.map((group) => (
           <section key={group.title} aria-label={group.title}>
             <h3 className={`${labelClass} mb-2`}>{group.title}</h3>
-            <div className={chipRowClass}>{group.units.map((unit) => chip(unit, () => setOpen(false)))}</div>
+            <div className={optionGridClass}>{group.units.map((unit) => chip(unit, () => setOpen(false)))}</div>
           </section>
         ))}
       </Sheet>

@@ -6,7 +6,7 @@ import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { profileStrings as s } from '../strings';
 import { LocalDateField } from './LocalDateField';
 import { TextField } from './TextField';
-import { buttonClass, fieldGroupClass, labelClass, metaClass } from '../../../ui/classes';
+import { fieldGroupClass, flushTextButtonClass, labelClass, metaClass } from '../../../ui/classes';
 
 export interface SurgeryValues {
   procedureType?: Procedure;
@@ -79,7 +79,7 @@ export function SurgeryFields({ values, onChange, errors, today, focusSurgeryDat
           // The chips can't be unselected; Clear removes the optional procedure (review 002 #4).
           <button
             type="button"
-            className={buttonClass('text')}
+            className={flushTextButtonClass}
             aria-label={s.surgery.clearProcedureLabel}
             onClick={() => set({ procedureType: undefined, procedureOther: '' })}
           >

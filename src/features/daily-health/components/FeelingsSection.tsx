@@ -27,6 +27,7 @@ export function FeelingsSection({ values, set }: CheckInSectionProps) {
 export const feelingsSection: CheckInSection = {
   heading: s.feelings.heading,
   Component: FeelingsSection,
+  fullWidth: true,
   summary: (values) => {
     const parts = SCALES.filter((key) => values[key] !== undefined).map((key) => `${s.feelings[key]} ${values[key]}`);
     return parts.length === 0 ? undefined : parts.join(' · ');

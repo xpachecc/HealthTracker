@@ -11,7 +11,18 @@ import { summaryOf, useFoodsList, type FoodFilter, type FoodSort } from '../hook
 import { foodStrings as s } from '../strings';
 import { FoodUndoSnackbar } from './FoodUndoSnackbar';
 import { ToleranceBadge } from './ToleranceBadge';
-import { checkRowClass, chipClass, chipRowClass, entryCardClass, fieldGroupClass, labelClass, listClass, metaClass, selectClass } from '../../../ui/classes';
+import {
+  chipClass,
+  choiceRowClass,
+  entryLinkClass,
+  fieldGroupClass,
+  labelClass,
+  listCardClass,
+  metaClass,
+  rowClass,
+  selectClass,
+  wideOptionGridClass,
+} from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 const SORTS: FoodSort[] = ['recent', 'most', 'az', 'status', 'symptoms'];
@@ -26,7 +37,7 @@ export function FoodsList() {
   const foods = data?.foods;
   return (
     <ProgressFrame segmentId="foods">
-      <div className={chipRowClass} role="group" aria-label={s.list.filter}>
+      <div className={wideOptionGridClass} role="group" aria-label={s.list.filter}>
         {FILTERS.map((value) => (
           <button
             key={value}
@@ -35,6 +46,7 @@ export function FoodsList() {
             aria-pressed={value === filter}
             onClick={() => setFilter(value)}
           >
+            {value === filter && <span aria-hidden="true">✓</span>}
             {value === 'all' ? s.list.all : s.tolerance.label[value]}
           </button>
         ))}
@@ -53,19 +65,21 @@ export function FoodsList() {
           ))}
         </select>
       </label>
-      <label className={checkRowClass}>
-        <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
-        {s.list.showHidden}
-      </label>
-      <label className={checkRowClass}>
-        <input type="checkbox" checked={includeBuiltIn} onChange={(e) => setIncludeBuiltIn(e.target.checked)} />
-        {s.list.includeBuiltIn}
-      </label>
+      <div className={listCardClass}>
+        <label className={choiceRowClass}>
+          <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
+          {s.list.showHidden}
+        </label>
+        <label className={choiceRowClass}>
+          <input type="checkbox" checked={includeBuiltIn} onChange={(e) => setIncludeBuiltIn(e.target.checked)} />
+          {s.list.includeBuiltIn}
+        </label>
+      </div>
       {foods !== undefined && foods.length === 0 && (
         <EmptyState message={filter === 'all' ? s.list.empty : s.list.noMatch} />
       )}
       {foods !== undefined && foods.length > 0 && (
-        <ul className={listClass} aria-label={s.list.listLabel}>
+        <ul className={listCardClass} aria-label={s.list.listLabel}>
           {foods.map((food) => (
             <FoodRow key={food.id} food={food} summary={summaryOf(data?.summary ?? new Map(), food.id)} />
           ))}
@@ -93,8 +107,8 @@ function FoodRow({ food, summary }: { food: Food; summary: FoodSummary }) {
           new Date(food.lastUsedAt),
         );
   return (
-    <li>
-      <Link to={`/progress/foods/${food.id}`} className={entryCardClass}>
+    <li className={`${rowClass} pe-4`}>
+      <Link to={`/progress/foods/${food.id}`} className={entryLinkClass}>
         <span className="flex flex-wrap justify-between gap-2">
           <span data-slot="entry-title" className="font-semibold">
             {food.brand === undefined ? food.name : `${food.name} · ${food.brand}`}

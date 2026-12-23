@@ -14,7 +14,7 @@ import { ConstraintListEditor } from './ConstraintListEditor';
 import { OstomyFields, ostomyErrors, ostomyPatch, ostomyValuesFrom, type OstomyValues } from './OstomyFields';
 import { ProfileDraftOffer } from './ProfileDraftOffer';
 import { SurgeryFields, surgeryErrors, surgeryPatch, surgeryValuesFrom, type SurgeryValues } from './SurgeryFields';
-import { headingClass, sectionClass } from '../../../ui/classes';
+import { cardClass, headingClass, sectionClass } from '../../../ui/classes';
 
 export const PROFILE_EDIT_DRAFT = 'profile-edit';
 
@@ -33,7 +33,11 @@ function valuesFrom(profile: PatientProfile | null): ProfileEditValues {
   return {
     surgery: surgeryValuesFrom(profile),
     ostomy: ostomyValuesFrom(profile),
-    constraints: { allergies: profile?.allergies ?? [], intolerances: profile?.intolerances ?? [], preferences: profile?.preferences ?? [] },
+    constraints: {
+      allergies: profile?.allergies ?? [],
+      intolerances: profile?.intolerances ?? [],
+      preferences: profile?.preferences ?? [],
+    },
   };
 }
 
@@ -42,7 +46,7 @@ export function ProfileScreen() {
   const draft = useDraft<ProfileEditValues>(PROFILE_EDIT_DRAFT);
   return (
     <>
-      <ScreenHeading name={s.screens.profile} />
+      <ScreenHeading name={s.screens.profile} lead={{ parent: '/more' }} />
       {profile !== undefined && draft.loaded && <ProfileForm profile={profile} draft={draft} />}
     </>
   );
@@ -75,7 +79,11 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
     const found = errorsFor(values);
     if (Object.keys(found.surgery).length + Object.keys(found.ostomy).length > 0) return;
     try {
-      const result = await services.profile.update({ ...surgeryPatch(values.surgery), ...ostomyPatch(values.ostomy), ...values.constraints });
+      const result = await services.profile.update({
+        ...surgeryPatch(values.surgery),
+        ...ostomyPatch(values.ostomy),
+        ...values.constraints,
+      });
       await draft.discard();
       const extra = result.checkInsNowAskAbout ? ` ${s.edit.checkInsNowAskAbout[result.checkInsNowAskAbout]}` : '';
       navigate('/more', { state: { snackbar: `${s.edit.saved}${extra}` } });
@@ -86,7 +94,7 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
 
   const focusSurgeryDate = (location.state as ProfileLocationState | null)?.focus === 'surgeryDate';
   return (
-    <div className="flex flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter)">
+    <div className="flex flex-col [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-6">
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <ProfileDraftOffer
           updatedAt={draft.updatedAt}
@@ -106,32 +114,40 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
         <h2 id="profile-surgery" className={headingClass}>
           {s.edit.sections.surgery}
         </h2>
-        <SurgeryFields
-          values={values.surgery}
-          onChange={(surgery) => change({ ...values, surgery })}
-          errors={errors.surgery}
-          today={today}
-          focusSurgeryDate={focusSurgeryDate}
-        />
+        <div className={`${cardClass} flex flex-col gap-4`}>
+          <SurgeryFields
+            values={values.surgery}
+            onChange={(surgery) => change({ ...values, surgery })}
+            errors={errors.surgery}
+            today={today}
+            focusSurgeryDate={focusSurgeryDate}
+          />
+        </div>
       </section>
       <section className={sectionClass} aria-labelledby="profile-ostomy">
         <h2 id="profile-ostomy" className={headingClass}>
           {s.edit.sections.ostomy}
         </h2>
-        <OstomyFields values={values.ostomy} onChange={(ostomy) => change({ ...values, ostomy })} errors={errors.ostomy} />
+        <OstomyFields
+          values={values.ostomy}
+          onChange={(ostomy) => change({ ...values, ostomy })}
+          errors={errors.ostomy}
+        />
       </section>
       <section className={sectionClass} aria-labelledby="profile-constraints">
         <h2 id="profile-constraints" className={headingClass}>
           {s.edit.sections.constraints}
         </h2>
-        {CONSTRAINT_LISTS.map((list) => (
-          <ConstraintListEditor
-            key={list}
-            label={s.constraints.lists[list]}
-            list={values.constraints[list]}
-            onChange={(entries) => change({ ...values, constraints: { ...values.constraints, [list]: entries } })}
-          />
-        ))}
+        <div className={`${cardClass} flex flex-col gap-4`}>
+          {CONSTRAINT_LISTS.map((list) => (
+            <ConstraintListEditor
+              key={list}
+              label={s.constraints.lists[list]}
+              list={values.constraints[list]}
+              onChange={(entries) => change({ ...values, constraints: { ...values.constraints, [list]: entries } })}
+            />
+          ))}
+        </div>
       </section>
       <StickySaveBar label={s.edit.save} onSave={() => void save()} />
     </div>

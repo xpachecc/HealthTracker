@@ -64,7 +64,7 @@ function EditForm({ entry, isSole }: { entry: DietStageEntry; isSole: boolean })
 
   return (
     <div className="flex flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter)">
-      <ScreenHeading name={s.edit.title} />
+      <ScreenHeading name={s.edit.title} lead={{ to: '/progress/stage' }} />
       <SaveErrorBanner failures={failures} />
       <div className={fieldGroupClass}>
         <p className={labelClass}>{s.edit.stage}</p>
@@ -95,7 +95,7 @@ function EditForm({ entry, isSole }: { entry: DietStageEntry; isSole: boolean })
       {isSole ? (
         <p className={metaClass}>{s.edit.soleEntry}</p>
       ) : (
-        <button type="button" className={`${buttonClass('danger-text')} self-start`} onClick={() => void remove()}>
+        <button type="button" className={`${buttonClass('danger-text')} c-flush`} onClick={() => void remove()}>
           {s.edit.delete}
         </button>
       )}

@@ -2,7 +2,7 @@
 // with the ostomy module (a stored Stoma value still shows when the module is off, B9).
 import { PAIN_LOCATIONS, type PainLocation } from '../../../domain/reference/symptoms';
 import { reactionStrings as s } from '../strings';
-import { chipClass, chipRowClass, fieldGroupClass, labelClass } from '../../../ui/classes';
+import { chipClass, fieldGroupClass, labelClass, wideOptionGridClass } from '../../../ui/classes';
 
 export function PainLocationChips({
   value,
@@ -17,7 +17,7 @@ export function PainLocationChips({
   return (
     <div role="radiogroup" aria-label={s.details.whereLabel} className={fieldGroupClass}>
       <p className={labelClass}>{s.details.whereLabel}</p>
-      <div className={chipRowClass}>
+      <div className={wideOptionGridClass}>
         {options.map(({ code }) => (
           <button
             key={code}

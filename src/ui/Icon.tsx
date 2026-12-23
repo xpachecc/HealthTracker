@@ -11,6 +11,18 @@ import infoIcon from './icons/info.svg';
 import journalIcon from './icons/journal.svg';
 import moreIcon from './icons/more.svg';
 import progressIcon from './icons/progress.svg';
+import backIcon from './icons/back.svg';
+import sunIcon from './icons/sun.svg';
+import moonIcon from './icons/moon.svg';
+import userIcon from './icons/user.svg';
+import mealIcon from './icons/meal.svg';
+import fluidIcon from './icons/fluid.svg';
+import symptomIcon from './icons/symptom.svg';
+import searchIcon from './icons/search.svg';
+import teamIcon from './icons/team.svg';
+import dataIcon from './icons/data.svg';
+import settingsIcon from './icons/settings.svg';
+import bookIcon from './icons/book.svg';
 
 const ICONS = {
   home: homeIcon,
@@ -25,6 +37,18 @@ const ICONS = {
   info: infoIcon,
   care: careIcon,
   calendar: calendarIcon,
+  back: backIcon,
+  sun: sunIcon,
+  moon: moonIcon,
+  user: userIcon,
+  meal: mealIcon,
+  fluid: fluidIcon,
+  symptom: symptomIcon,
+  search: searchIcon,
+  team: teamIcon,
+  data: dataIcon,
+  settings: settingsIcon,
+  book: bookIcon,
 } as const;
 
 export type IconName = keyof typeof ICONS;

@@ -65,7 +65,7 @@ function ItemList({
     update((f) => ({ ...f, items: f.items.map((i) => (i.id === next.id ? next : i)) }));
   const remove = (id: string) => update((f) => ({ ...f, items: f.items.filter((i) => i.id !== id) }));
   return (
-    <section aria-label={s.form.itemsHeading(form.items.length)}>
+    <section aria-label={s.form.itemsHeading(form.items.length)} className="flex flex-col gap-2">
       <h2 className={headingClass}>{s.form.itemsHeading(form.items.length)}</h2>
       <ul className={listClass}>
         {form.items.map((item) => (

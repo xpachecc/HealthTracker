@@ -9,7 +9,7 @@ import type { Reaction } from '../../../domain/schemas/reaction';
 import { Sheet } from '../../../ui/Sheet';
 import { reactionStrings as s } from '../strings';
 import { entryRowText, orderedMembers, storedSymptomLabel } from './reaction-entry';
-import { buttonClass, entryCardClass, iconButtonClass, metaClass } from '../../../ui/classes';
+import { buttonClass, entryLinkClass, iconButtonClass, metaClass, rowClass, tileClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 export interface ReactionTimelineRowProps {
@@ -32,14 +32,17 @@ export function ReactionTimelineRow({ members, liveMeals, customs, onDelete }: R
     new Date(first.observedAt),
   );
   return (
-    <li className="flex items-start gap-2">
-      <Link to={`/log/reaction/${first.id}`} className={entryCardClass}>
+    <li className={rowClass}>
+      <span className={tileClass}>
+        <Icon name="symptom" size={20} />
+      </span>
+      <Link to={`/log/reaction/${first.id}`} className={entryLinkClass}>
         <span data-slot="entry-title" className="font-semibold">{entryRowText(members, liveMeals, customs)}</span>
         <span className={metaClass}>{time}</span>
       </Link>
       <button
         type="button"
-        className={iconButtonClass}
+        className={`${iconButtonClass} relative z-1`}
         aria-label={s.entry.actions(symptoms)}
         onClick={() => setMenu(true)}
       >

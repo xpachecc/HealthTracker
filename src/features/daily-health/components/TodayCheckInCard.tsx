@@ -1,5 +1,5 @@
 // Today check-in card (spec 006 AC1, AC6; UX §6.2): "How are you today? [Check in ▸]" until today's check-in exists,
-// then the compact "☀ Checked in · Overall 6 · Pain 3 [Edit]" (fields shown only if set). Both open today's check-in
+// then the compact "Checked in · Overall 6 · Pain 3 [Edit]" (fields shown only if set). Both open today's check-in
 // and return to Today. Neutral copy: never mentions a missed day (AC33).
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
@@ -8,7 +8,7 @@ import { useToday } from '../../_shared';
 import { checkInPath } from '../routes';
 import { dailyHealthStrings as s } from '../strings';
 import type { CheckInRouteState } from './CheckInForm';
-import { buttonClass, cardClass, labelClass, metaClass } from '../../../ui/classes';
+import { buttonClass, labelClass, listCardClass, metaClass, rowClass, tileClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 export function TodayCheckInCard() {
@@ -22,11 +22,14 @@ export function TodayCheckInCard() {
 
   if (row === undefined) {
     return (
-      <div className={`${cardClass} flex flex-col items-start gap-3`} role="group" aria-label={s.today.prompt}>
-        <span className={labelClass}>{s.today.prompt}</span>
-        <button type="button" className={buttonClass('primary')} onClick={open}>
-          {s.today.checkIn} <Icon name="chevron-right" size={18} />
-        </button>
+      <div className={listCardClass} role="group" aria-label={s.today.prompt}>
+        <div className={rowClass}>
+          <SunTile />
+          <span className={`${labelClass} min-w-0 flex-1`}>{s.today.prompt}</span>
+          <button type="button" className={`${buttonClass('text')} c-cover`} onClick={open}>
+            {s.today.checkIn} <Icon name="chevron-right" size={18} />
+          </button>
+        </div>
       </div>
     );
   }
@@ -34,17 +37,23 @@ export function TodayCheckInCard() {
   if (row.overall !== undefined) parts.push(s.today.field(s.feelings.overall, row.overall));
   if (row.pain !== undefined) parts.push(s.today.field(s.feelings.pain, row.pain));
   return (
-    <div className={`${cardClass} flex flex-col items-start gap-3`} role="group" aria-label={s.today.checkedIn}>
-      <span>
-        <span aria-hidden="true">☀ </span>
-        {parts.join(' · ')}
-      </span>
-      <button type="button" className={buttonClass('text')} onClick={open}>
-        {s.today.edit}
-      </button>
+    <div className={listCardClass} role="group" aria-label={s.today.checkedIn}>
+      <div className={rowClass}>
+        <SunTile />
+        <span className="min-w-0 flex-1">{parts.join(' · ')}</span>
+        <button type="button" className={`${buttonClass('text')} c-cover`} onClick={open}>
+          {s.today.edit}
+        </button>
+      </div>
     </div>
   );
 }
+
+const SunTile = () => (
+  <span className={tileClass}>
+    <Icon name="sun" size={20} />
+  </span>
+);
 
 /** Quick-add Check-in tile status (AC6): "Done ✓" when today's check-in exists; the tile still opens the form. */
 export function CheckInTileStatus() {

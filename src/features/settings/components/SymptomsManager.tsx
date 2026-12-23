@@ -12,7 +12,7 @@ import { useSettings } from '../hooks/useSettings';
 import { settingsStrings } from '../strings';
 import { CustomSymptomRow } from './CustomSymptomRow';
 import { SymptomVisibilityRow } from './SymptomVisibilityRow';
-import { headingClass, listClass, metaClass, sectionClass } from '../../../ui/classes';
+import { headingClass, listCardClass, metaClass, sectionClass } from '../../../ui/classes';
 
 export function SymptomsManager() {
   const { repos } = useServices();
@@ -26,13 +26,13 @@ export function SymptomsManager() {
 
   return (
     <>
-      <ScreenHeading name={copy.title} />
+      <ScreenHeading name={copy.title} lead={{ parent: '/more' }} />
       <p className={metaClass}>{copy.hint}</p>
       {message !== undefined && <p role="status">{message}</p>}
       {SYMPTOM_GROUPS.map((group) => (
         <section key={group.code} className={sectionClass} aria-label={reactionStrings.group[group.code]}>
           <h2 className={headingClass}>{reactionStrings.group[group.code]}</h2>
-          <ul className={listClass}>
+          <ul className={listCardClass}>
             {group.symptoms.map((code) => (
               <SymptomVisibilityRow
                 key={code}
@@ -47,7 +47,7 @@ export function SymptomsManager() {
       <section className={sectionClass} aria-label={reactionStrings.yours}>
         <h2 className={headingClass}>{reactionStrings.yours}</h2>
         {sorted.length === 0 && <p className={metaClass}>{copy.noCustom}</p>}
-        <ul className={listClass}>
+        <ul className={listCardClass}>
           {sorted.map((custom) => (
             <CustomSymptomRow
               key={custom.id}

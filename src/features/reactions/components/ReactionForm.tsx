@@ -19,7 +19,6 @@ import { SymptomSection } from './SymptomSection';
 import { WhenChips } from './WhenChips';
 import { hasContent, saveBlock, toReactionDraft } from './reaction-form-state';
 import { buttonClass, fieldClass, fieldGroupClass, formClass, labelClass, metaClass, noteClass } from '../../../ui/classes';
-import { Icon } from '../../../ui/Icon';
 
 export type ReactionFormMode = { kind: 'new' } | { kind: 'edit'; reactionId: string };
 
@@ -93,13 +92,10 @@ export function ReactionForm(props: ReactionFormProps) {
 
   return (
     <div className={formClass}>
-      <div className="c-top-bar">
-        <button type="button" className={buttonClass('text')} onClick={cancel}>
-          <Icon name="close" size={18} />
-          {s.form.cancel}
-        </button>
-      </div>
-      <ScreenHeading name={mode.kind === 'edit' ? s.form.titleEdit : s.form.title} />
+      <ScreenHeading
+        name={mode.kind === 'edit' ? s.form.titleEdit : s.form.title}
+        lead={{ icon: 'close', label: s.form.cancel, onClick: cancel }}
+      />
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <ReactionDraftOffer
           updatedAt={draft.updatedAt}
@@ -129,7 +125,7 @@ export function ReactionForm(props: ReactionFormProps) {
           returnPath={returnPath}
         />
       )}
-      <section className={fieldGroupClass} aria-labelledby="reaction-feeling">
+      <section className="flex flex-col gap-4" aria-labelledby="reaction-feeling">
         <h2 id="reaction-feeling" className={labelClass}>
           {s.form.feelingHeading} <span className={metaClass}>{s.form.chooseAny}</span>
         </h2>

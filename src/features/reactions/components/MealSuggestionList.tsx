@@ -8,7 +8,7 @@ import { mealStrings } from '../../meals';
 import type { MealSuggestions } from '../hooks/useMealSuggestions';
 import { reactionStrings as s } from '../strings';
 import { NotFoodRelatedChip } from './NotFoodRelatedChip';
-import { cardClass, chipClass, chipRowClass, fieldGroupClass, labelClass, listClass, metaClass } from '../../../ui/classes';
+import { cardClass, chipClass, fieldGroupClass, labelClass, listClass, metaClass, wideOptionGridClass } from '../../../ui/classes';
 
 export interface MealSuggestionListProps {
   observedAt: string;
@@ -38,7 +38,7 @@ export function MealSuggestionList(props: MealSuggestionListProps) {
           <MealCard key={meal.id} meal={meal} {...props} checked outside />
         ))}
       </ul>
-      <div className={chipRowClass}>
+      <div className={wideOptionGridClass}>
         <button type="button" className={chipClass()} onClick={props.onEarlierMeal}>
           {s.form.earlierMeal}
         </button>

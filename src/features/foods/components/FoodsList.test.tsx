@@ -112,7 +112,7 @@ describe('Foods list (T27, AC32)', () => {
       within(filters)
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['All', 'Tolerated', 'Caution', 'Avoid for now', 'Not tried']);
+    ).toEqual(['✓All', 'Tolerated', 'Caution', 'Avoid for now', 'Not tried']);
     await userEvent.click(within(filters).getByRole('button', { name: 'Avoid for now' }));
     await waitFor(() => expect(rows()).toEqual(['Milk']));
     await userEvent.click(within(filters).getByRole('button', { name: 'Tolerated' }));

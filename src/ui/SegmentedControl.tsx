@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent } from 'react';
-import { chipClass, chipRowClass } from './classes';
+import { chipClass, wideOptionGridClass } from './classes';
 
 export interface SegmentOption<V extends string> {
   value: V;
@@ -13,7 +13,7 @@ export interface SegmentedControlProps<V extends string> {
   onChange(value: V): void;
 }
 
-/** Small single-choice control (≤ 4 options): radiogroup semantics, arrow keys move the selection (UX §3.5). */
+/** Small single-choice control (≤ 4 options share one track, more go in columns): radiogroup semantics, arrow keys move the selection (UX §3.5). */
 export function SegmentedControl<V extends string>({ label, options, value, onChange }: SegmentedControlProps<V>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const selectedIndex = Math.max(
@@ -38,7 +38,7 @@ export function SegmentedControl<V extends string>({ label, options, value, onCh
   };
 
   return (
-    <div className={chipRowClass} role="radiogroup" aria-label={label}>
+    <div className={options.length > 4 ? wideOptionGridClass : 'c-segments'} role="radiogroup" aria-label={label}>
       {options.map((option, index) => {
         const checked = option.value === value;
         return (
@@ -51,7 +51,7 @@ export function SegmentedControl<V extends string>({ label, options, value, onCh
             role="radio"
             aria-checked={checked}
             tabIndex={index === selectedIndex ? 0 : -1}
-            className={`${chipClass(checked)} flex-auto`}
+            className={chipClass(checked)}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
           >

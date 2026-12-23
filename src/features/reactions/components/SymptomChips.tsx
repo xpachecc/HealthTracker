@@ -5,7 +5,7 @@ import type { ReactionFormSymptom } from '../hooks/useReactionDraft';
 import { reactionStrings as s } from '../strings';
 import type { SymptomChipOption } from './symptom-options';
 import { symptomKey } from './reaction-form-state';
-import { chipClass, chipRowClass, fieldGroupClass, metaClass } from '../../../ui/classes';
+import { chipClass, fieldGroupClass, metaClass, wideOptionGridClass } from '../../../ui/classes';
 
 export interface SymptomChipsProps {
   groups: { heading: string; options: SymptomChipOption[] }[];
@@ -21,7 +21,7 @@ export function SymptomChips({ groups, selected, onToggle, onAdd }: SymptomChips
       {groups.map((group, index) => (
         <div key={group.heading} role="group" aria-label={group.heading} data-slot="symptom-group" className={fieldGroupClass}>
           <p className={metaClass}>{group.heading}</p>
-          <div className={chipRowClass}>
+          <div className={wideOptionGridClass}>
             {group.options.map((option) => (
               <SymptomChip
                 key={option.key}

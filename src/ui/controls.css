@@ -29,6 +29,35 @@
 .c-option-on {
   @apply border-primary bg-primary text-primary-foreground hover:bg-primary;
 }
+/* Options of one group sit in equal columns; fewer fit at large text sizes. The names give the narrowest column. */
+.c-options {
+  @apply grid gap-2 [&_.c-option]:w-full [&_.c-option]:px-1;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6rem), 1fr));
+}
+.c-options-small {
+  grid-template-columns: repeat(auto-fit, minmax(max(48px, 3rem), 1fr));
+}
+.c-options-wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+}
+/* 2 to 4 choices in one track, all the same width */
+.c-segments {
+  @apply grid gap-1 rounded-control border border-input bg-track p-[3px];
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+}
+.c-segments:has(> :nth-child(4)) {
+  grid-template-columns: repeat(auto-fit, minmax(4.125rem, 1fr));
+}
+.c-segments > .c-option {
+  @apply rounded-[12px] border-transparent px-1;
+}
+.c-segments > .c-option:not(.c-option-on) {
+  @apply bg-transparent;
+}
+/* − value + */
+.c-stepper {
+  @apply grid grid-cols-[56px_minmax(0,1fr)_56px] items-center gap-2 text-center;
+}
 .c-option-cell {
   @apply min-h-13 px-0;
 }
@@ -55,6 +84,32 @@ textarea.c-field {
 .c-card {
   @apply rounded-panel bg-card p-4 text-foreground shadow-panel;
 }
+/* A card of rows. Its content starts 16 px in, like any card. */
+.c-list {
+  @apply overflow-hidden rounded-panel bg-card text-foreground shadow-panel [&>:last-child]:border-b-0;
+}
+.c-row {
+  @apply relative flex min-h-16 items-center gap-3 border-b border-border py-2 ps-4 pe-1 last:border-b-0;
+}
+/* A field or control inside a list card */
+.c-setting {
+  @apply flex flex-col gap-2 border-b border-border px-4 py-3.5;
+}
+.c-tile {
+  @apply inline-flex size-10 flex-none items-center justify-center rounded-[12px] bg-track text-primary;
+}
+/* Makes a link or button cover its whole row or card. */
+.c-cover {
+  @apply no-underline after:absolute after:inset-0 after:rounded-[inherit];
+}
+/* Today's two totals in one card, with a line between them */
+.c-tallies {
+  @apply grid gap-px bg-border;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+.c-tallies > * {
+  @apply flex flex-col items-start gap-1 bg-card p-4 text-start;
+}
 /* A calm blue note (stage notes, offers). Never used for care notices. */
 .c-note {
   @apply rounded-note border-s-4 border-info-border bg-info px-4 py-3 text-info-foreground;
@@ -70,7 +125,7 @@ textarea.c-field {
 }
 /* A whole-row label around a radio button, checkbox, or switch */
 .c-choice-row {
-  @apply flex min-h-action cursor-pointer items-center gap-3 border-b border-border px-3 py-2;
+  @apply flex min-h-action cursor-pointer items-center gap-3 border-b border-border px-4 py-2;
 }
 /* The bar that holds a screen's main action. Moving to a field leaves room for the bar and its message, which wrap at
    large text sizes. The bar's own buttons and sheets need no room: with it, the page would jump. */
@@ -87,9 +142,30 @@ html:has(.c-save-bar) :is(.c-save-bar, .c-sheet) :where(a, button, input, select
   @apply inline-flex min-h-target min-w-target flex-none cursor-pointer items-center justify-center rounded-control text-muted-foreground hover:bg-secondary;
 }
 
-/* Cancel or Back at the top of a form or detail screen. The offset is in px so it never passes the 16 px margin. */
-.c-top-bar {
-  @apply mx-[-12px] flex items-center justify-between;
+/* A text button that starts a line: its words, not its edge, line up with the page. */
+.c-flush {
+  @apply ms-[-13px] self-start;
+}
+
+/* The bar at the top of every screen. A field reached by keyboard stops below it. */
+.c-header {
+  @apply sticky top-0 z-10 mx-[calc(-1*var(--gutter))] mb-4 flex min-h-16 items-center gap-1 border-b border-border bg-card ps-4 pe-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2;
+}
+.c-header:has(> :first-child.c-icon-button) {
+  @apply ps-1;
+}
+.flex-col > .c-header {
+  margin-bottom: 0;
+}
+.c-section {
+  margin-top: 24px;
+}
+.c-header + .c-section,
+.c-header + div > .c-section:first-child {
+  margin-top: 0;
+}
+:where(main) :where(a, button, input, select, textarea) {
+  scroll-margin-top: 6rem;
 }
 /* Six columns on a 360 px phone, fewer at large text sizes */
 .c-scale-row {
@@ -98,7 +174,7 @@ html:has(.c-save-bar) :is(.c-save-bar, .c-sheet) :where(a, button, input, select
 }
 /* The ring is drawn inside the row, because rounded lists cut off anything outside it. */
 .c-list-row {
-  @apply -outline-offset-3 flex min-h-action items-center gap-3 border-b border-border px-4 py-2 text-foreground no-underline hover:bg-secondary;
+  @apply -outline-offset-3 flex min-h-16 items-center gap-3 border-b border-border px-4 py-2 text-foreground no-underline hover:bg-secondary;
 }
 
 /* Bottom tabs: the current one also has a bar above it */

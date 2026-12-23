@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { dist, listDist, skipWithoutDist } from './build-output';
 
 const KB = 1000;
-const LIMITS = { css: 15 * KB, js: 244.1 * KB };
+const LIMITS = { css: 15 * KB, js: 248 * KB };
 
 const gzipTotal = (extension: string) => {
   const files = listDist()

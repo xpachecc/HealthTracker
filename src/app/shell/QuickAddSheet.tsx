@@ -5,7 +5,7 @@ import { Icon, isIconName } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
-import { labelClass } from '../../ui/classes';
+import { labelClass, tileClass } from '../../ui/classes';
 
 export interface QuickAddSheetProps {
   open: boolean;
@@ -41,9 +41,15 @@ export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
               tile.open((path) => navigate(path));
             }}
           >
-            {isIconName(tile.icon) && <Icon name={tile.icon} size={28} />}
-            <span className={labelClass}>{appStrings.quickAdd.tiles[tile.labelKey] ?? tile.labelKey}</span>
-            {tile.status !== undefined && <TileStatus Status={tile.status as ComponentType} />}
+            {isIconName(tile.icon) && (
+              <span className={tileClass}>
+                <Icon name={tile.icon} size={20} />
+              </span>
+            )}
+            <span className="flex min-w-0 flex-col items-start gap-1">
+              <span className={labelClass}>{appStrings.quickAdd.tiles[tile.labelKey] ?? tile.labelKey}</span>
+              {tile.status !== undefined && <TileStatus Status={tile.status as ComponentType} />}
+            </span>
           </button>
         ))}
       </div>

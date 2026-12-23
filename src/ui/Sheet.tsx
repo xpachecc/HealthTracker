@@ -90,7 +90,7 @@ export function Sheet({ open, title, closeLabel, onClose, children }: SheetProps
         >
           <span className="h-1 w-10 rounded-full bg-input" />
         </div>
-        <h2 id={titleId} ref={titleRef} className="mb-4 text-title" tabIndex={-1}>
+        <h2 id={titleId} ref={titleRef} className="mb-4 text-title outline-none" tabIndex={-1}>
           {title}
         </h2>
         <div className="mb-4 flex flex-col gap-4">{children}</div>

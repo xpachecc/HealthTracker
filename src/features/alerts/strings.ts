@@ -38,7 +38,8 @@ export const alertStrings = {
     noContactsEnd: '.',
   },
   today: {
+    notes: (count: number) => `${count} ${plural(count, 'note', 'notes')}`,
+    /** Read out for the link above. */
     card: (count: number) => `${count} ${plural(count, 'note', 'notes')} to look at`,
-    view: 'View',
   },
 };

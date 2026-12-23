@@ -3,7 +3,7 @@ import { DURATION_BUCKETS } from '../../../domain/reactions/onset';
 import { REACTION_LIMITS } from '../../../domain/schemas/reaction';
 import type { ReactionFormState } from '../hooks/useReactionDraft';
 import { reactionStrings as s } from '../strings';
-import { chipClass, chipRowClass, fieldClass, fieldGroupClass, labelClass } from '../../../ui/classes';
+import { chipClass, fieldClass, fieldGroupClass, labelClass, optionGridClass } from '../../../ui/classes';
 
 type Duration = ReactionFormState['duration'];
 
@@ -12,7 +12,7 @@ export function DurationChips({ value, onChange }: { value: Duration; onChange(v
   return (
     <div role="radiogroup" aria-label={s.details.durationLabel} className={fieldGroupClass}>
       <p className={labelClass}>{s.details.durationLabel}</p>
-      <div className={chipRowClass}>
+      <div className={optionGridClass}>
         {DURATION_BUCKETS.map((bucket) => {
           const checked = value !== undefined && 'bucket' in value && value.bucket === bucket.code;
           return (

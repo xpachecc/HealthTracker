@@ -32,8 +32,8 @@ export function AlertsInbox() {
   ];
   const now = clock.now();
   return (
-    <div className="flex flex-col gap-3">
-      <ScreenHeading name={s.inbox.title} />
+    <div className="flex flex-col gap-4">
+      <ScreenHeading name={s.inbox.title} lead={{ parent: '/today' }} />
       <SegmentedControl<Filter>
         label={s.inbox.filter}
         options={[
@@ -47,7 +47,7 @@ export function AlertsInbox() {
       {groups
         .filter((group) => group.items.length > 0)
         .map((group) => (
-          <section key={group.title} aria-label={group.title}>
+          <section key={group.title} aria-label={group.title} className="flex flex-col gap-2">
             <h2 className={headingClass}>{group.title}</h2>
             <ul className={listClass}>
               {group.items.map((alert) => (

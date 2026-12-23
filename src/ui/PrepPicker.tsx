@@ -1,5 +1,5 @@
 import { forwardRef, useId, type ForwardedRef, type ReactElement, type Ref } from 'react';
-import { chipClass, chipRowClass, fieldClass, fieldErrorClass, labelClass } from './classes';
+import { chipClass, optionGridClass, fieldClass, fieldErrorClass, labelClass } from './classes';
 
 export interface PrepOption<V extends string> {
   value: V;
@@ -44,7 +44,7 @@ export const PrepPicker = forwardRef(function PrepPicker<V extends string>(
   const otherId = useId();
   return (
     <div className="flex flex-col gap-2">
-      <div role="group" aria-label={label} aria-describedby={error ? errorId : undefined} className={chipRowClass}>
+      <div role="group" aria-label={label} aria-describedby={error ? errorId : undefined} className={optionGridClass}>
         {options.map((option, index) => (
           <button
             key={option.value}

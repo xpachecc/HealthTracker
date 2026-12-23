@@ -6,7 +6,7 @@ import { DIET_STAGES, type StageCode } from '../../../domain/reference/diet-stag
 import { dietStageStrings as s } from '../strings';
 import { StageAbout } from './StageAbout';
 import { stageShortLabel } from './stage-labels';
-import { buttonClass, metaClass } from '../../../ui/classes';
+import { buttonClass, listCardClass, metaClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 export interface StagePickerProps {
@@ -34,8 +34,8 @@ function StageRow({
   const panelId = useId();
   const label = stageShortLabel(code);
   return (
-    <div className="border-b border-border">
-      <div className="flex min-h-action items-center justify-between gap-2">
+    <div className="border-b border-border ps-4 pe-1 last:border-b-0">
+      <div className="flex min-h-action flex-wrap items-center justify-between gap-x-2">
         <label className="flex min-h-action flex-1 cursor-pointer items-center gap-3">
           <input type="radio" name={name} value={code} checked={checked} disabled={isCurrent} onChange={onSelect} />
           <span>
@@ -46,7 +46,7 @@ function StageRow({
         </label>
         <button
           type="button"
-          className={buttonClass('text')}
+          className={`${buttonClass('text')} ms-auto`}
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={s.picker.aboutLabel(label)}
@@ -55,7 +55,7 @@ function StageRow({
           {s.picker.about} <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} />
         </button>
       </div>
-      <div id={panelId} hidden={!open} className="pb-3">
+      <div id={panelId} hidden={!open} className="pe-3 pb-3">
         {open && <StageAbout code={code} />}
       </div>
     </div>
@@ -65,7 +65,7 @@ function StageRow({
 export function StagePicker({ value, onChange, currentCode }: StagePickerProps) {
   const name = useId();
   return (
-    <fieldset className="flex min-w-0 flex-col" role="radiogroup" aria-label={s.picker.label}>
+    <fieldset className={`${listCardClass} min-w-0`} role="radiogroup" aria-label={s.picker.label}>
       <legend className="sr-only">{s.picker.label}</legend>
       {DIET_STAGES.map(({ code }) => (
         <StageRow

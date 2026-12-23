@@ -2,7 +2,7 @@
 
 | Status | Approved by | Approved on | Size |
 |---|---|---|---|
-| Draft | | | Medium |
+| Approved | User | 2026-12-23 | Medium |
 
 Medium: it touches shared `src/ui/` styles and most screens, but no stored data, dependency, or network use changes.
 014 is the login and sync spec, on its own branch.

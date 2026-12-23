@@ -10,7 +10,7 @@ import { formatAmount } from './format';
 import { ItemFields } from './ItemFields';
 import { ItemMoreDetails } from './ItemMoreDetails';
 import type { ItemError } from './meal-form-state';
-import { buttonClass, cardClass, fieldErrorClass, metaClass } from '../../../ui/classes';
+import { buttonClass, cardClass, fieldErrorClass, iconButtonClass, metaClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
 export interface ItemRowProps {
@@ -78,7 +78,7 @@ export function ItemRow({
         </button>
         <button
           type="button"
-          className={buttonClass('text')}
+          className={`${iconButtonClass} me-[-12px]`}
           aria-label={s.form.removeItem(item.foodName)}
           onClick={onRemove}
         >

@@ -48,17 +48,13 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
 
   return (
     <div data-slot="scale">
-      <div className="flex items-end justify-between gap-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span id={labelId} className={labelClass}>
           {label}
         </span>
-        <span className="text-numeral" aria-hidden="true">
-          {value ?? ''}
+        <span className={value === undefined ? metaClass : 'font-semibold text-primary'} aria-live="polite">
+          {value === undefined ? uiStrings.notSet : `${value} · ${wordFor(value)}`}
         </span>
-      </div>
-      <div className={`${metaClass} mt-1 flex justify-between gap-2`}>
-        <span>{low}</span>
-        <span>{high}</span>
       </div>
       <div className="my-2 flex flex-col gap-2" role="radiogroup" aria-labelledby={labelId}>
         {ROWS.map((row, rowIndex) => (
@@ -93,9 +89,10 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
           </div>
         ))}
       </div>
-      <p className={metaClass} aria-live="polite">
-        {value === undefined ? '' : `${value} · ${wordFor(value)}`}
-      </p>
+      <div className={`${metaClass} flex justify-between gap-2`}>
+        <span>{low}</span>
+        <span className="text-end">{high}</span>
+      </div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
 import { ScreenHeading } from './ScreenHeading';
-import { chipRowClass, labelClass, metaClass, sectionClass } from '../../ui/classes';
+import { chipRowClass, labelClass, sectionClass } from '../../ui/classes';
 
 type DayComponent = ComponentType<{ date: LocalDateString }>;
 
@@ -43,8 +43,7 @@ export function JournalScreen() {
   }).format(new Date(Date.UTC(year, month - 1, dayOfMonth)));
   return (
     <>
-      <ScreenHeading name={appStrings.screens.journal} />
-      <p className={`${metaClass} mb-4`}>{heading}</p>
+      <ScreenHeading name={appStrings.screens.journal} subtitle={heading} lead={{ parent: '/journal' }} />
       {day.map(({ id, Component }) => (
         <Component key={id} date={date} />
       ))}

@@ -4,10 +4,10 @@ import { dietStageStrings as s } from '../strings';
 import { stageShortLabel } from './stage-labels';
 import { Icon } from '../../../ui/Icon';
 
-const PILL =
-  'inline-flex min-h-target items-center gap-1 rounded-full border px-4 py-2 font-semibold text-foreground no-underline';
-const BADGE = `${PILL} border-transparent bg-card shadow-panel`;
-const EMPTY_BADGE = `${PILL} border-dashed border-input`;
+const ROW = 'c-cover flex min-h-target items-center justify-between gap-3 font-semibold text-foreground';
+/** Covers its card, which also shows the day counts. */
+const BADGE = `${ROW} bg-card px-4 py-3`;
+const EMPTY_BADGE = `${ROW} m-2 rounded-control border border-dashed border-input px-2 py-2`;
 
 /** Today header badge (spec 003 AC5, AC6; UX §3.5 `StageBadge`): `[ ⑤ Soft foods ▸ ]` or dashed "Set diet stage ▸". */
 export function StageBadgeContainer() {

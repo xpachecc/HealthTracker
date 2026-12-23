@@ -11,7 +11,7 @@ export function SetupDone() {
   const counters = dayCountersLine(useDayCounters());
   const stage = useCurrentStageLabel();
   return (
-    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
+    <div className="flex min-h-[calc(100dvh-1.5rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
       <ScreenHeading name={s.screens.setup} text={s.done.title} />
       {counters !== undefined && <p>{counters}</p>}
       {stage !== undefined && <p>{s.done.stage(stage)}</p>}

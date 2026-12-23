@@ -8,7 +8,7 @@ import { Disclosure } from '../../../ui/Disclosure';
 import type { MealFormItem } from '../hooks/useMealDraft';
 import { mealStrings as s } from '../strings';
 import { formatQuantity } from './format';
-import { buttonClass, checkRowClass, fieldClass, labelClass } from '../../../ui/classes';
+import { checkRowClass, fieldClass, flushTextButtonClass, labelClass } from '../../../ui/classes';
 
 export interface ItemMoreDetailsProps {
   item: MealFormItem;
@@ -81,7 +81,7 @@ export function ItemMoreDetails({ item, food, onChange }: ItemMoreDetailsProps) 
         {food !== undefined && food.deletedAt === undefined && (
           <button
             type="button"
-            className={buttonClass('text')}
+            className={flushTextButtonClass}
             aria-pressed={food.isFavorite}
             onClick={() => void services.foods.setFavorite(food.id, !food.isFavorite).catch(() => undefined)}
           >

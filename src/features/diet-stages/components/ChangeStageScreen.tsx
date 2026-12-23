@@ -9,8 +9,7 @@ import { ChangeStageSheet } from './ChangeStageSheet';
 import { StagePicker } from './StagePicker';
 import { offerStageUndo, type StageLocationState } from './stage-undo';
 import { stageShortLabel } from './stage-labels';
-import { buttonClass, labelClass } from '../../../ui/classes';
-import { Icon } from '../../../ui/Icon';
+import { labelClass } from '../../../ui/classes';
 
 /** `/progress/stage/change` (AC8; UX §6.10): "Current: …" and the picker; picking a stage opens the confirm sheet. */
 export function ChangeStageScreen() {
@@ -21,14 +20,11 @@ export function ChangeStageScreen() {
 
   return (
     <>
-      <div className="c-top-bar">
-        <button type="button" className={buttonClass('text')} onClick={() => navigate('/progress/stage')}>
-          <Icon name="close" size={18} />
-          {s.change.cancel}
-        </button>
-      </div>
-      <ScreenHeading name={s.change.title} />
-      {current !== null && <p className={labelClass}>{s.change.current(stageShortLabel(current.stageCode))}</p>}
+      <ScreenHeading
+        name={s.change.title}
+        lead={{ icon: 'close', label: s.change.cancel, onClick: () => navigate('/progress/stage') }}
+      />
+      {current !== null && <p className={`${labelClass} mb-3`}>{s.change.current(stageShortLabel(current.stageCode))}</p>}
       <StagePicker
         value={target}
         currentCode={current?.stageCode}

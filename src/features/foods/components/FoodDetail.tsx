@@ -29,7 +29,7 @@ export function FoodDetail() {
   if (food === null) {
     return (
       <>
-        <ScreenHeading name={s.detail.back} />
+        <ScreenHeading name={s.detail.back} lead={{ to: '/progress/foods' }} />
         <p>{s.detail.notFound}</p>
       </>
     );
@@ -51,19 +51,18 @@ export function FoodDetail() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="c-top-bar">
-        <Link to="/progress/foods" className={buttonClass('text')}>
-          <span aria-hidden="true">‹ </span>
-          {s.detail.back}
-        </Link>
+      <ScreenHeading
+        name={food.brand === undefined ? food.name : `${food.name} · ${food.brand}`}
+        lead={{ label: s.detail.back, to: '/progress/foods' }}
+      />
+      <div className="flex items-center justify-between gap-2">
+        <p className={metaClass}>{facts.join(' · ')}</p>
         {!deleted && (
-          <Link to={`/progress/foods/${food.id}/edit`} className={buttonClass('text')}>
+          <Link to={`/progress/foods/${food.id}/edit`} className={`${buttonClass('text')} me-[-13px] flex-none`}>
             {s.detail.edit}
           </Link>
         )}
       </div>
-      <ScreenHeading name={food.brand === undefined ? food.name : `${food.name} · ${food.brand}`} />
-      {facts.length > 0 && <p className={metaClass}>{facts.join(' · ')}</p>}
       <SaveErrorBanner failures={failed} />
       {deleted ? (
         <p>{s.detail.deleted}</p>

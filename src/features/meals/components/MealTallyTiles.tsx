@@ -1,5 +1,6 @@
 // Today tally tiles (spec 004 AC41–AC43; UX §6.2): meal count and fluids, neutral counts only (no targets).
 import { useState } from 'react';
+import { Icon, type IconName } from '../../../ui/Icon';
 import { Sheet } from '../../../ui/Sheet';
 import { useToday } from '../../_shared';
 import { useSettings } from '../../settings';
@@ -7,7 +8,7 @@ import { useDailyAggregate } from '../hooks/useDailyAggregate';
 import { mealStrings as s } from '../strings';
 import { FluidsList } from './FluidsList';
 import { formatFluid } from './fluid-format';
-import { cardClass, labelClass, metaClass } from '../../../ui/classes';
+import { labelClass, metaClass } from '../../../ui/classes';
 
 export function MealTallyTiles() {
   const today = useToday();
@@ -18,14 +19,14 @@ export function MealTallyTiles() {
   const unit = settings?.units.fluid ?? 'ml';
   const { aggregate } = day;
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3">
-      <div className={`${cardClass} flex flex-col items-start gap-1 text-start`} role="group" aria-label={s.today.mealsTile}>
-        <span className={labelClass}>{s.today.mealsTile}</span>
+    <div className="c-list c-tallies">
+      <div role="group" aria-label={s.today.mealsTile}>
+        <TileLabel icon="meal">{s.today.mealsTile}</TileLabel>
         <span className="text-numeral">{aggregate.mealsCount}</span>
         <span className={metaClass}>{s.today.mealsMeta}</span>
       </div>
-      <button type="button" className={`${cardClass} flex flex-col items-start gap-1 text-start`} aria-haspopup="dialog" onClick={() => setShowFluids(true)}>
-        <span className={labelClass}>{s.today.fluidsTile}</span>
+      <button type="button" className="hover:bg-secondary" aria-haspopup="dialog" onClick={() => setShowFluids(true)}>
+        <TileLabel icon="fluid">{s.today.fluidsTile}</TileLabel>
         <span className="text-numeral">{formatFluid(aggregate.fluidMl, unit)}</span>
         <span className={metaClass}>{s.today.fluidsMeta(aggregate.fluidContributingItems)}</span>
       </button>
@@ -38,5 +39,16 @@ export function MealTallyTiles() {
         <FluidsList meals={day.meals} unit={unit} />
       </Sheet>
     </div>
+  );
+}
+
+function TileLabel({ icon, children }: { icon: IconName; children: string }) {
+  return (
+    <span className={`${labelClass} flex items-center gap-2`}>
+      <span className="flex text-primary">
+        <Icon name={icon} size={20} />
+      </span>
+      {children}
+    </span>
   );
 }

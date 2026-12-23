@@ -54,7 +54,7 @@ export function BowelSection({ values, set }: CheckInSectionProps) {
           </span>
           <button
             type="button"
-            className={chipClass()}
+            className={`${chipClass()} w-full justify-between text-start`}
             aria-labelledby="checkin-stool-type checkin-stool-type-value"
             aria-haspopup="dialog"
             onClick={() => setSheetOpen(true)}

@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
-import { buttonClass } from './classes';
+import { flushTextButtonClass } from './classes';
 import { Icon } from './Icon';
 
 export interface DisclosureProps {
@@ -22,7 +22,7 @@ export function Disclosure({ summary, children, defaultOpen = false, onToggle }:
     <div className="flex flex-col items-start">
       <button
         type="button"
-        className={`${buttonClass('text')} ms-[-12px]`}
+        className={flushTextButtonClass}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}
