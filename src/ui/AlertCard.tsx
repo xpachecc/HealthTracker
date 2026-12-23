@@ -15,7 +15,7 @@ export interface AlertCardProps {
 const VARIANTS = {
   info: 'border-s-4 border-info-border bg-info text-info-foreground',
   // The outline is part of the care style; the extra end padding leaves room for the notice's Dismiss button.
-  care: 'border border-s-4 border-care-border bg-care text-care-foreground [.alerts-care-notice_&]:pe-14',
+  care: 'border border-s-4 border-care-border bg-care text-care-foreground [[data-slot=care-notice]_&]:pe-14',
 } as const;
 
 /** Informative note card; never blocks anything (UX §3.5 AlertCard). */
@@ -25,7 +25,7 @@ export function AlertCard({ variant, label, children }: AlertCardProps) {
       <span className="mt-0.5 flex-none">
         <Icon name={variant} size={20} />
       </span>
-      <div className="ui-alert-card__body min-w-0 flex-1">
+      <div data-slot="alert-body" className="min-w-0 flex-1">
         <span className="sr-only">{label}: </span>
         {children}
       </div>

@@ -101,15 +101,15 @@ styles 15 KB at most, scripts 5 KB more at most.
 **Delivers:** Log meal, meal detail, foods list, and food screens in the new style.
 **Files:** `src/features/meals/`, `src/features/foods/`
 
-- [ ] **4.1** Convert the meal form, item rows, food search, and recent chips.
-- [ ] **4.2** Convert the timeline rows, meal detail, and daily totals.
-- [ ] **4.3** Convert the foods list, detail, evidence, and edit screens. Keep an icon and a word on every status.
-- [ ] **4.4** Test: add these routes and sheets to `layout.spec.ts`.
+- [x] **4.1** Convert the meal form, item rows, food search, and recent chips.
+- [x] **4.2** Convert the timeline rows, meal detail, and daily totals.
+- [x] **4.3** Convert the foods list, detail, evidence, and edit screens. Keep an icon and a word on every status.
+- [x] **4.4** Test: add these routes and sheets to `layout.spec.ts`.
 
 **Checks**
-- [ ] The existing test for repeating a known food passes at 3 taps or fewer
-- [ ] A failed save shows the same calm message and keeps the draft (E1)
-- [ ] `bash scripts/check.sh all` passes
+- [x] The existing test for repeating a known food passes at 3 taps or fewer
+- [x] A failed save shows the same calm message and keeps the draft (E1)
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commits.
 
@@ -117,18 +117,18 @@ styles 15 KB at most, scripts 5 KB more at most.
 **Delivers:** all remaining screens in the new style.
 **Files:** `src/features/reactions/`, `daily-health/`, `ostomy/`, `diet-stages/`, `alerts/`, `data-transfer/`
 
-- [ ] **5.1** Convert the symptom form and timeline row.
-- [ ] **5.2** Convert the check-in sections, including bowel, fluids, and ostomy.
-- [ ] **5.3** Convert the stage picker, badge, history, and edit screens.
-- [ ] **5.4** Convert Notes & prompts and the care notice.
-- [ ] **5.5** Convert Your data. Red stays on delete actions only.
-- [ ] **5.6** Test: add these routes and sheets to `layout.spec.ts`. The existing tap-count
+- [x] **5.1** Convert the symptom form and timeline row.
+- [x] **5.2** Convert the check-in sections, including bowel, fluids, and ostomy.
+- [x] **5.3** Convert the stage picker, badge, history, and edit screens.
+- [x] **5.4** Convert Notes & prompts and the care notice.
+- [x] **5.5** Convert Your data. Red stays on delete actions only.
+- [x] **5.6** Test: add these routes and sheets to `layout.spec.ts`. The existing tap-count
       tests for a symptom (5 taps) and a minimal check-in (6 taps) must pass unchanged.
 
 **Checks**
-- [ ] A care notice does not block the screen, has no call link, and is not red
-- [ ] The stage-change test still takes 4 taps
-- [ ] `bash scripts/check.sh all` passes
+- [x] A care notice does not block the screen, has no call link, and is not red
+- [x] The stage-change test still takes 4 taps
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commits.
 
@@ -137,12 +137,12 @@ styles 15 KB at most, scripts 5 KB more at most.
 **Files:** `src/app/app.css`, `src/ui/ui.css`, `src/ui/typography.css`, `src/ui/theme.css`, tests that look up old class
 names, `docs/ux/000-app-ui.md`, `docs/platform/`, `docs/USER_GUIDE.md`
 
-- [ ] **6.1** Change tests that find elements by old class names to use roles, text, or test ids. The known files are
+- [x] **6.1** Change tests that find elements by old class names to use roles, text, or test ids. The known files are
       `QuickAddSheet`, `ReactionTimelineRow`, `FoodsList`, `StageEntryEdit`, `StageBadge`, `RedFlagNotice`, and
       `CareTeamList` tests, plus `reaction-offline` and `checkin-offline`. Keep what each test proves, and list each
       change for the review.
 - [ ] **6.2** Delete the old style rules and the `legacy` layer.
-- [ ] **6.3** Test: a script fails if a class from the old files is still used in `src/`.
+- [x] **6.3** Test: a script fails if a class from the old files is still used in `src/`.
 - [ ] **6.4** Take the screenshots from 1.2 again and compare each pair by eye. Show them to the user for acceptance.
 - [ ] **6.5** Update old data safely: open the old build, add made-up entries, serve the new build at the same address,
       and confirm they still show. Restore a backup made in the old build. Then serve the old build again and confirm
@@ -256,3 +256,14 @@ for each component stay as they are.
     because five labels need about 400 px and the phone has 360 px.
   - Dropdowns draw their own arrow. Safari ignored the 48 px minimum height on the built-in look.
   - 3.5: `a11y.spec.ts` runs every check in both themes. Its checks are unchanged.
+- 2026-12-23, during phases 4 and 5 (built together, because they share the same styles):
+  - Several check-in class names had no styles behind them. Those screens now have proper spacing.
+  - Selected symptom chips were marked only by a check mark. They now also get the filled style, like other chips.
+  - The 0 to 10 scale keeps two rows on a 360 px phone. It was three rows before.
+  - The Save button on the meal form now stays at the bottom of the screen, as in the approved mockup.
+  - 6.1 was done here, because the names changed here. Tests now find elements by `data-slot`: `QuickAddSheet`,
+    `RedFlagNotice`, `CheckInForm`, `FoodsList`, `ItemRow`, `CareTeamList`, `ReactionTimelineRow`, `SymptomSection`,
+    `checkin-offline`, and `reaction-offline`. `StageBadge` and `StageEntryEdit` check the new class names.
+    `FoodPicker` skips menu buttons by their empty text, because they now show an icon and not `⋯`. `StageBadge` no
+    longer checks for the `▸` symbol, and now also checks that two stages look the same.
+  - 6.3 is `src/ui/class-names.test.ts`.

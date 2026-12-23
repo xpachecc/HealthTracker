@@ -13,8 +13,8 @@ export function StageGuide() {
     <>
       <ScreenHeading name={s.guide.title} />
       {DIET_STAGES.map((stage) => (
-        <section key={stage.code} className="stage-guide__stage" aria-labelledby={`stage-guide-${stage.code}`}>
-          <h2 id={`stage-guide-${stage.code}`} className="t-title">
+        <section key={stage.code} className="flex flex-col gap-2 border-b border-border py-4" aria-labelledby={`stage-guide-${stage.code}`}>
+          <h2 id={`stage-guide-${stage.code}`} className="text-title">
             {stageFullLabel(stage.code)}
           </h2>
           <StageAbout code={stage.code} showTips={false} />

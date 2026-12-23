@@ -10,7 +10,7 @@ import { stageShortLabel } from '../../diet-stages';
 import { mealStrings } from '../../meals';
 import { foodStrings as s } from '../strings';
 import type { FoodEditErrors, FoodEditValues } from './food-edit-values';
-import { selectClass } from '../../../ui/classes';
+import { checkRowClass, chipClass, chipRowClass, fieldClass, fieldErrorClass, fieldGroupClass, labelClass, metaClass, selectClass } from '../../../ui/classes';
 
 function Field({
   label,
@@ -24,13 +24,13 @@ function Field({
   const id = useId();
   const errorId = useId();
   return (
-    <div className="profile-field">
-      <label htmlFor={id} className="t-label">
+    <div className={fieldGroupClass}>
+      <label htmlFor={id} className={labelClass}>
         {label}
       </label>
       {children(id, errorId)}
       {error && (
-        <p id={errorId} className="ui-field-error">
+        <p id={errorId} className={fieldErrorClass}>
           {error}
         </p>
       )}
@@ -43,7 +43,7 @@ const input = (value: string, onChange: (v: string) => void, error?: string) =>
     return (
       <input
         id={id}
-        className="profile-input"
+        className={fieldClass}
         value={value}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
@@ -101,12 +101,12 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
           (category) => change({ category }),
         )}
       </Field>
-      <div className="ui-chip-row" role="group" aria-label={s.edit.tags}>
+      <div className={chipRowClass} role="group" aria-label={s.edit.tags}>
         {FOOD_TAG_CODES.map((tag) => (
           <button
             key={tag}
             type="button"
-            className={`ui-chip${v.tags.includes(tag) ? ' ui-chip--selected' : ''}`}
+            className={chipClass(v.tags.includes(tag))}
             aria-pressed={v.tags.includes(tag)}
             onClick={() => toggleTag(tag)}
           >
@@ -140,7 +140,7 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
       <Field label={s.edit.fiber} error={errors.fiber}>
         {input(v.fiber, (fiber) => change({ fiber }), errors.fiber)}
       </Field>
-      <label className="meal-item__check">
+      <label className={checkRowClass}>
         <input
           type="checkbox"
           checked={v.isFluidDefault}
@@ -156,7 +156,7 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
       <Field label={s.edit.introducedAt}>
         {select(v.earliestStage, STAGE_CODES, stageShortLabel, (earliestStage) => change({ earliestStage }))}
       </Field>
-      {fromGuide && <p className="t-meta">{s.edit.fromGuide}</p>}
+      {fromGuide && <p className={metaClass}>{s.edit.fromGuide}</p>}
     </>
   );
 }

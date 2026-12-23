@@ -14,7 +14,7 @@ export function CareTeamEditor({ initial = EMPTY_MEMBER, onSave, onCancel }: { i
     if (Object.keys(memberErrors(values)).length === 0) onSave(values);
   };
   return (
-    <div className="flex flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter)">
+    <div className="flex flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter)">
       <CareTeamMemberForm values={values} onChange={setValues} errors={attempted ? memberErrors(values) : {}} />
       <div className={actionsClass}>
         <button type="button" className={buttonClass('text')} onClick={onCancel}>

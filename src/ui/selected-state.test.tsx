@@ -91,8 +91,8 @@ describe('selected options (FR-6)', () => {
         ]}
       />,
     );
-    expect(screen.getByRole('link', { name: 'Today' })).toHaveClass('before:h-[3px]', 'font-bold');
-    expect(screen.getByRole('link', { name: 'More' })).not.toHaveClass('before:h-[3px]');
+    expect(screen.getByRole('link', { name: 'Today' })).toHaveClass('c-tab-current', 'font-bold');
+    expect(screen.getByRole('link', { name: 'More' })).not.toHaveClass('c-tab-current');
     expect(screen.getByRole('link', { name: 'More' })).not.toHaveClass('font-bold');
   });
 });

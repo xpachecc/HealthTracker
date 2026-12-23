@@ -7,6 +7,7 @@ import { Sheet } from '../../../ui/Sheet';
 import { Snackbar } from '../../../ui/Snackbar';
 import { displayInstantDate } from '../format-date';
 import { dataTransferStrings as s } from '../strings';
+import { buttonClass } from '../../../ui/classes';
 
 export function UndoRestoreRow() {
   const { services, clock } = useServices();
@@ -28,13 +29,13 @@ export function UndoRestoreRow() {
   return (
     <>
       {backup !== undefined && (
-        <button type="button" className="ui-button ui-button--secondary" onClick={() => setConfirming(true)}>
+        <button type="button" className={buttonClass('secondary')} onClick={() => setConfirming(true)}>
           {s.undo.row(displayInstantDate(backup.createdAt, clock.tz()))}
         </button>
       )}
       <Sheet open={confirming} title={s.undo.title} closeLabel={s.undo.cancel} onClose={() => setConfirming(false)}>
         <p>{s.undo.body}</p>
-        <button type="button" className="ui-button ui-button--primary" disabled={busy} onClick={() => void undo()}>
+        <button type="button" className={buttonClass('primary')} disabled={busy} onClick={() => void undo()}>
           {s.undo.confirm}
         </button>
       </Sheet>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { formatMinutes } from '../../../domain/reactions/onset';
 import { REACTION_LIMITS } from '../../../domain/schemas/reaction';
 import { reactionStrings as s } from '../strings';
+import { buttonClass, fieldClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface OnsetFieldProps {
   minutes: number | undefined;
@@ -16,14 +17,14 @@ export function OnsetField({ minutes, mealLabel, onChange }: OnsetFieldProps) {
   // The typed text while editing (an empty field falls back to the computed onset without fighting the input).
   const [text, setText] = useState('');
   return (
-    <div className="reaction-symptoms__group">
-      <p className="t-label">{s.details.onsetLabel}</p>
+    <div className={fieldGroupClass}>
+      <p className={labelClass}>{s.details.onsetLabel}</p>
       {minutes !== undefined && <p>{s.details.onsetAfter(formatMinutes(minutes), mealLabel)}</p>}
       {editing ? (
-        <label className="meal-form__notes">
-          <span className="t-label">{s.details.onsetMinutesLabel}</span>
+        <label className={fieldGroupClass}>
+          <span className={labelClass}>{s.details.onsetMinutesLabel}</span>
           <input
-            className="profile-input"
+            className={fieldClass}
             type="number"
             inputMode="numeric"
             min={0}
@@ -39,7 +40,7 @@ export function OnsetField({ minutes, mealLabel, onChange }: OnsetFieldProps) {
       ) : (
         <button
           type="button"
-          className="ui-button ui-button--text"
+          className={buttonClass('text')}
           onClick={() => {
             setText(minutes === undefined ? '' : String(minutes));
             setEditing(true);

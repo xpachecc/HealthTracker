@@ -3,6 +3,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useServices } from '../../../app/providers';
 import { reactionStrings as s } from '../strings';
+import { fieldGroupClass, labelClass, listClass, metaClass } from '../../../ui/classes';
 
 export function ReactionDetail({ mealIds }: { mealIds: readonly string[] }) {
   const { repos } = useServices();
@@ -14,11 +15,11 @@ export function ReactionDetail({ mealIds }: { mealIds: readonly string[] }) {
   }, [repos.meals, key]);
   if (deleted === undefined || deleted === 0) return null;
   return (
-    <section aria-label={s.entry.linkedMeals} className="reaction-symptoms__group">
-      <p className="t-label">{s.entry.linkedMeals}</p>
-      <ul className="reaction-meals">
+    <section aria-label={s.entry.linkedMeals} className={fieldGroupClass}>
+      <p className={labelClass}>{s.entry.linkedMeals}</p>
+      <ul className={listClass}>
         {Array.from({ length: deleted }, (_, index) => (
-          <li key={index} className="t-meta">
+          <li key={index} className={metaClass}>
             {s.entry.mealDeleted}
           </li>
         ))}

@@ -12,6 +12,7 @@ import { UnitPicker, type UnitOption } from '../../../ui/UnitPicker';
 import type { MealFormItem } from '../hooks/useMealDraft';
 import { mealStrings as s } from '../strings';
 import type { ItemError } from './meal-form-state';
+import { fieldGroupClass, labelClass } from '../../../ui/classes';
 
 const UNIT_GROUPS: { key: keyof typeof s.units.groups; units: QuantityUnit[] }[] = [
   { key: 'volume', units: ['cup', 'tbsp', 'tsp', 'fl_oz', 'ml'] },
@@ -47,7 +48,7 @@ export function ItemFields({ item, onChange, foodUsage, globalUsage, error, prep
     onChange(next);
   };
   return (
-    <div className="meal-item__fields">
+    <div className="flex flex-col gap-4 py-2">
       <PrepPicker
         ref={prepRef}
         label={s.item.preparationLabel}
@@ -92,8 +93,8 @@ export function ItemFields({ item, onChange, foodUsage, globalUsage, error, prep
         moreLabel={s.item.unitMore}
         closeLabel={s.item.close}
       />
-      <div className="meal-item__percent">
-        <span className="t-label">{s.item.percentLabel}</span>
+      <div className={fieldGroupClass}>
+        <span className={labelClass}>{s.item.percentLabel}</span>
         <PercentEatenPicker
           label={s.item.percentLabel}
           options={PERCENTS}

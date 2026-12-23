@@ -26,7 +26,7 @@ test('log Bleeding with the network off: non-modal care notice, no requests, con
   await page.getByRole('button', { name: 'Save' }).click();
 
   await expect(page.locator('main h1')).toHaveText('Today');
-  const notice = page.locator('.alerts-care-notice');
+  const notice = page.locator('[data-slot="care-notice"]');
   await expect(notice).toHaveAttribute('role', 'status');
   await expect(notice).toContainText('Noted: bleeding. Consider mentioning it to your care team.');
   await expect(notice).toContainText('Saved to Notes & prompts.');

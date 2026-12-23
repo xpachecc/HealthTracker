@@ -10,6 +10,8 @@ import { formatAmount } from './format';
 import { ItemFields } from './ItemFields';
 import { ItemMoreDetails } from './ItemMoreDetails';
 import type { ItemError } from './meal-form-state';
+import { buttonClass, cardClass, fieldErrorClass, metaClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export interface ItemRowProps {
   item: MealFormItem;
@@ -59,28 +61,28 @@ export function ItemRow({
   }, [focusRequest]);
 
   return (
-    <li className="meal-item meal-item--row">
-      <div className="meal-item__head">
+    <li data-slot="meal-item" className={`${cardClass} flex flex-col gap-2`}>
+      <div className="flex items-center justify-between gap-2">
         <button
           type="button"
-          className="meal-item__toggle"
+          className="flex min-h-target min-w-0 flex-1 flex-col items-start justify-center text-start"
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={() => setExpanded(!expanded)}
         >
-          <span className="ui-visually-hidden">{s.item.expandPrefix}</span>{' '}
-          <span className="meal-item__name">{item.foodName}</span> <span className="t-meta">{summaryOf(item)}</span>
+          <span className="sr-only">{s.item.expandPrefix}</span>{' '}
+          <span className="font-semibold">{item.foodName}</span> <span className={metaClass}>{summaryOf(item)}</span>
         </button>
         <button
           type="button"
-          className="ui-button ui-button--text"
+          className={buttonClass('text')}
           aria-label={s.form.removeItem(item.foodName)}
           onClick={onRemove}
         >
-          ✕
+          <Icon name="close" size={20} />
         </button>
       </div>
-      {!expanded && error !== undefined && <p className="ui-field-error">{error.message}</p>}
+      {!expanded && error !== undefined && <p className={fieldErrorClass}>{error.message}</p>}
       <div id={panelId} hidden={!expanded}>
         {expanded && (
           <>
@@ -93,7 +95,7 @@ export function ItemRow({
               prepRef={prepRef}
             />
             <ItemMoreDetails item={item} food={food} onChange={onChange} />
-            <button type="button" className="ui-button ui-button--secondary" onClick={() => setExpanded(false)}>
+            <button type="button" className={buttonClass('secondary')} onClick={() => setExpanded(false)}>
               {s.item.done}
             </button>
           </>

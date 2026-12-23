@@ -18,6 +18,8 @@ import { MealFormHeader } from './MealFormHeader';
 import { MealItems } from './MealItems';
 import { StagePromptHeader } from './StagePromptHeader';
 import { firstItemError, hasContent, toMealDraft, withEatenAt } from './meal-form-state';
+import { buttonClass, fieldClass, fieldGroupClass, formClass, labelClass, noteClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export type MealFormMode = { kind: 'new' } | { kind: 'edit'; mealId: string };
 
@@ -116,10 +118,10 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   };
 
   return (
-    <div className="meal-form">
-      <div className="meal-form__bar">
-        <button type="button" className="ui-button ui-button--text" onClick={cancel}>
-          <span aria-hidden="true">✕ </span>
+    <div className={formClass}>
+      <div className="c-top-bar">
+        <button type="button" className={buttonClass('text')} onClick={cancel}>
+          <Icon name="close" size={18} />
           {s.form.cancel}
         </button>
       </div>
@@ -138,7 +140,7 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
         />
       )}
       {failed && (
-        <div className="meal-note meal-note--info" role="alert">
+        <div className={noteClass} role="alert">
           {s.form.saveError}
         </div>
       )}
@@ -152,17 +154,15 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
       {banner}
       <MealItems form={form} update={update} showErrors={attempted} focusRequest={focusRequest} />
       <MealNotesField value={form.notes ?? ''} onChange={(notes) => change({ ...form, notes })} />
-      <div>
-        <StickySaveBar
-          saveRef={saveRef}
-          label={mode.kind === 'edit' ? s.form.saveChanges : s.form.save(form.items.length)}
-          onSave={() => void save()}
-          disabledReason={disabledReason}
-        />
-      </div>
+      <StickySaveBar
+        saveRef={saveRef}
+        label={mode.kind === 'edit' ? s.form.saveChanges : s.form.save(form.items.length)}
+        onSave={() => void save()}
+        disabledReason={disabledReason}
+      />
       {/* The sheet's own close control is "Keep draft": closing keeps the autosaved draft and leaves the form. */}
       <Sheet open={confirmCancel} title={s.form.keepDraftTitle} closeLabel={s.form.keepDraft} onClose={goBack}>
-        <button type="button" className="ui-button ui-button--text" onClick={() => void draft.discard().then(goBack)}>
+        <button type="button" className={buttonClass('text')} onClick={() => void draft.discard().then(goBack)}>
           {s.form.discard}
         </button>
       </Sheet>
@@ -172,10 +172,10 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
 
 function MealNotesField({ value, onChange }: { value: string; onChange(value: string): void }) {
   return (
-    <label className="meal-form__notes">
-      <span className="t-label">{s.form.notesLabel}</span>
+    <label className={fieldGroupClass}>
+      <span className={labelClass}>{s.form.notesLabel}</span>
       <textarea
-        className="profile-input"
+        className={fieldClass}
         value={value}
         maxLength={2000}
         onChange={(event) => onChange(event.target.value)}

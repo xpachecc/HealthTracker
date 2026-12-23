@@ -22,7 +22,7 @@ export function Disclosure({ summary, children, defaultOpen = false, onToggle }:
     <div className="flex flex-col items-start">
       <button
         type="button"
-        className={`${buttonClass('text')} -ms-3`}
+        className={`${buttonClass('text')} ms-[-12px]`}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}

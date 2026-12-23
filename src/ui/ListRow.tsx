@@ -16,8 +16,7 @@ const defaultLink = ({ children, ...props }: LinkRenderProps) => <a {...props}>{
 export function ListRow({ title, meta, href, renderLink = defaultLink }: ListRowProps) {
   return renderLink({
     href,
-    className:
-      'flex min-h-action items-center gap-3 border-b border-border px-4 py-2 text-foreground no-underline hover:bg-secondary',
+    className: 'c-list-row',
     children: (
       <>
         <span className="flex min-w-0 flex-1 flex-col gap-1">

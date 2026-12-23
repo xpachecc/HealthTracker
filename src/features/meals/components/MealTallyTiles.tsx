@@ -7,6 +7,7 @@ import { useDailyAggregate } from '../hooks/useDailyAggregate';
 import { mealStrings as s } from '../strings';
 import { FluidsList } from './FluidsList';
 import { formatFluid } from './fluid-format';
+import { cardClass, labelClass, metaClass } from '../../../ui/classes';
 
 export function MealTallyTiles() {
   const today = useToday();
@@ -17,16 +18,16 @@ export function MealTallyTiles() {
   const unit = settings?.units.fluid ?? 'ml';
   const { aggregate } = day;
   return (
-    <div className="meal-tiles">
-      <div className="meal-tile" role="group" aria-label={s.today.mealsTile}>
-        <span className="t-label">{s.today.mealsTile}</span>
-        <span className="meal-tile__value">{aggregate.mealsCount}</span>
-        <span className="t-meta">{s.today.mealsMeta}</span>
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3">
+      <div className={`${cardClass} flex flex-col items-start gap-1 text-start`} role="group" aria-label={s.today.mealsTile}>
+        <span className={labelClass}>{s.today.mealsTile}</span>
+        <span className="text-numeral">{aggregate.mealsCount}</span>
+        <span className={metaClass}>{s.today.mealsMeta}</span>
       </div>
-      <button type="button" className="meal-tile" aria-haspopup="dialog" onClick={() => setShowFluids(true)}>
-        <span className="t-label">{s.today.fluidsTile}</span>
-        <span className="meal-tile__value">{formatFluid(aggregate.fluidMl, unit)}</span>
-        <span className="t-meta">{s.today.fluidsMeta(aggregate.fluidContributingItems)}</span>
+      <button type="button" className={`${cardClass} flex flex-col items-start gap-1 text-start`} aria-haspopup="dialog" onClick={() => setShowFluids(true)}>
+        <span className={labelClass}>{s.today.fluidsTile}</span>
+        <span className="text-numeral">{formatFluid(aggregate.fluidMl, unit)}</span>
+        <span className={metaClass}>{s.today.fluidsMeta(aggregate.fluidContributingItems)}</span>
       </button>
       <Sheet
         open={showFluids}

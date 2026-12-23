@@ -16,7 +16,7 @@ export const AddButton = forwardRef<HTMLButtonElement, AddButtonProps>(function 
     <button
       ref={ref}
       type="button"
-      className="relative flex min-h-nav min-w-target flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1 text-foreground"
+      className="c-tab text-foreground"
       onClick={onClick}
       aria-haspopup="dialog"
       aria-expanded={expanded}

@@ -13,6 +13,7 @@ import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { useSettings } from '../../settings';
 import type { CheckInSection, CheckInSectionProps } from '../components/check-in-section';
 import { dailyHealthStrings as s } from '../strings';
+import { chipRowClass, fieldClass, fieldErrorClass, fieldGroupClass, labelClass, metaClass } from '../../../ui/classes';
 
 interface MeasureFieldProps<U extends string> {
   label: string;
@@ -55,14 +56,14 @@ function MeasureField<U extends string>(props: MeasureFieldProps<U>) {
   };
 
   return (
-    <div className="checkin-field">
-      <label className="t-label" htmlFor={inputId}>
+    <div className={fieldGroupClass}>
+      <label className={labelClass} htmlFor={inputId}>
         {label}
       </label>
-      <div className="ui-chip-row">
+      <div className={chipRowClass}>
         <input
           id={inputId}
-          className="profile-input"
+          className={fieldClass}
           inputMode="decimal"
           aria-invalid={invalid}
           aria-describedby={hint === undefined ? undefined : hintId}
@@ -85,12 +86,12 @@ function MeasureField<U extends string>(props: MeasureFieldProps<U>) {
         />
       </div>
       {hint !== undefined && (
-        <p id={hintId} className="t-meta">
+        <p id={hintId} className={metaClass}>
           {hint}
         </p>
       )}
       {invalid && (
-        <p className="ui-field-error" role="alert">
+        <p className={fieldErrorClass} role="alert">
           {s.checkValue}
         </p>
       )}

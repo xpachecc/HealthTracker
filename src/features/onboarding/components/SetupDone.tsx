@@ -11,12 +11,12 @@ export function SetupDone() {
   const counters = dayCountersLine(useDayCounters());
   const stage = useCurrentStageLabel();
   return (
-    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter) [&>.ui-sticky-save]:mt-auto">
+    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
       <ScreenHeading name={s.screens.setup} text={s.done.title} />
       {counters !== undefined && <p>{counters}</p>}
       {stage !== undefined && <p>{s.done.stage(stage)}</p>}
       <p>{s.done.tip}</p>
-      <div className={`ui-sticky-save ${saveBarClass} flex flex-col gap-2`}>
+      <div className={`${saveBarClass} flex flex-col gap-2`}>
         <button type="button" className={buttonClass('primary')} onClick={() => navigate('/today')}>
           {s.done.goToToday}
         </button>

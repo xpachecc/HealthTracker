@@ -5,6 +5,7 @@ import type { ReactionFormSymptom } from '../hooks/useReactionDraft';
 import { reactionStrings as s } from '../strings';
 import type { SymptomChipOption } from './symptom-options';
 import { symptomKey } from './reaction-form-state';
+import { chipClass, chipRowClass, fieldGroupClass, metaClass } from '../../../ui/classes';
 
 export interface SymptomChipsProps {
   groups: { heading: string; options: SymptomChipOption[] }[];
@@ -16,11 +17,11 @@ export interface SymptomChipsProps {
 export function SymptomChips({ groups, selected, onToggle, onAdd }: SymptomChipsProps) {
   const keys = new Set(selected.map(symptomKey));
   return (
-    <div className="reaction-symptoms">
+    <div className="flex flex-col gap-4">
       {groups.map((group, index) => (
-        <div key={group.heading} role="group" aria-label={group.heading} className="reaction-symptoms__group">
-          <p className="t-meta">{group.heading}</p>
-          <div className="reaction-form__chips">
+        <div key={group.heading} role="group" aria-label={group.heading} data-slot="symptom-group" className={fieldGroupClass}>
+          <p className={metaClass}>{group.heading}</p>
+          <div className={chipRowClass}>
             {group.options.map((option) => (
               <SymptomChip
                 key={option.key}
@@ -30,7 +31,7 @@ export function SymptomChips({ groups, selected, onToggle, onAdd }: SymptomChips
               />
             ))}
             {index === groups.length - 1 && (
-              <button type="button" className="ui-chip" onClick={onAdd}>
+              <button type="button" className={chipClass()} onClick={onAdd}>
                 {s.details.addSymptom}
               </button>
             )}
@@ -54,7 +55,7 @@ function SymptomChip({
   return (
     <button
       type="button"
-      className="ui-chip"
+      className={chipClass(pressed)}
       aria-pressed={pressed}
       aria-describedby={option.description === undefined ? undefined : descriptionId}
       onClick={() => onToggle(option.symptom)}
@@ -62,7 +63,7 @@ function SymptomChip({
       {pressed && <span aria-hidden="true">✓ </span>}
       {option.label}
       {option.description !== undefined && (
-        <span id={descriptionId} className="ui-visually-hidden">
+        <span id={descriptionId} className="sr-only">
           {option.description}
         </span>
       )}

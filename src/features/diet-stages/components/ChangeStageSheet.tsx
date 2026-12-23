@@ -11,6 +11,7 @@ import { DietStageError, type StageChangeResult } from '../../../application/ser
 import { dietStageStrings as s } from '../strings';
 import { monthDayOf } from './format';
 import { stageShortLabel } from './stage-labels';
+import { buttonClass, fieldClass, fieldGroupClass, labelClass, metaClass } from '../../../ui/classes';
 
 export const STAGE_CHANGE_NOTE_DRAFT = 'stage-change-note';
 
@@ -74,13 +75,13 @@ export function ChangeStageSheet({ code, onClose, onSaved }: ChangeStageSheetPro
         }}
       />
       {before !== undefined && <BeforeCurrentMessage entryId={before.entryId} startedAt={before.date} />}
-      <div className="profile-field">
-        <label htmlFor={noteId} className="t-label">
+      <div className={fieldGroupClass}>
+        <label htmlFor={noteId} className={labelClass}>
           {s.change.note}
         </label>
         <textarea
           id={noteId}
-          className="profile-input stage-note-input"
+          className={`${fieldClass} min-h-24`}
           maxLength={TEXT_LIMITS.notes}
           placeholder={s.change.notePlaceholder}
           value={noteValue}
@@ -90,7 +91,7 @@ export function ChangeStageSheet({ code, onClose, onSaved }: ChangeStageSheetPro
           }}
         />
       </div>
-      <button type="button" className="ui-button ui-button--primary stage-wide-button" onClick={() => void save()}>
+      <button type="button" className={buttonClass('primary')} onClick={() => void save()}>
         {s.change.save}
       </button>
     </Sheet>
@@ -100,7 +101,7 @@ export function ChangeStageSheet({ code, onClose, onSaved }: ChangeStageSheetPro
 function BeforeCurrentMessage({ entryId, startedAt }: { entryId: string; startedAt: string }) {
   const { clock } = useServices();
   return (
-    <p className="t-meta" role="alert">
+    <p className={metaClass} role="alert">
       {s.change.beforeCurrent(monthDayOf(startedAt, clock.tz()))}{' '}
       <Link to={`/progress/stage/entry/${entryId}`}>{s.change.editHistory}</Link>
     </p>

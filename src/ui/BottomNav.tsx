@@ -27,11 +27,9 @@ export interface BottomNavProps {
   renderLink?: (props: LinkRenderProps) => ReactNode;
 }
 
-const LINK =
-  'relative flex min-h-nav min-w-target flex-1 flex-col items-center justify-center gap-0.5 py-1 no-underline';
-const NOT_CURRENT = `${LINK} font-medium text-muted-foreground`;
+const NOT_CURRENT = 'c-tab font-medium text-muted-foreground';
 /** Bold label plus a 3 px bar at the top: never colour alone (FR-6). */
-const CURRENT = `${LINK} font-bold text-primary before:absolute before:inset-x-[20%] before:top-0 before:h-[3px] before:rounded-b-[3px] before:bg-primary`;
+const CURRENT = 'c-tab c-tab-current font-bold text-primary';
 
 const defaultLink = ({ children, ...props }: LinkRenderProps) => <a {...props}>{children}</a>;
 

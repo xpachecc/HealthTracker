@@ -10,6 +10,8 @@ import { NumberStepper } from '../../components/NumberStepper';
 import { ToggleChips } from '../../components/ToggleChips';
 import { dailyHealthStrings as s } from '../../strings';
 import { BristolSheet } from './BristolSheet';
+import { chipClass, labelClass } from '../../../../ui/classes';
+import { Icon } from '../../../../ui/Icon';
 
 export const GAS_OPTIONS = [
   { value: 'yes' as const, label: s.bowel.yes },
@@ -21,7 +23,7 @@ export function GasQuestion({ values, set }: Pick<CheckInSectionProps, 'values' 
   const choice = gasChoiceOf(values.gasPassed);
   return (
     <>
-      <span className="t-label">{s.bowel.gas}</span>
+      <span className={labelClass}>{s.bowel.gas}</span>
       <ToggleChips
         label={s.bowel.gas}
         options={GAS_OPTIONS}
@@ -47,12 +49,12 @@ export function BowelSection({ values, set }: CheckInSectionProps) {
       />
       {values.bmCount !== 0 && (
         <>
-          <span className="t-label" id="checkin-stool-type">
+          <span className={labelClass} id="checkin-stool-type">
             {s.bowel.stoolType}
           </span>
           <button
             type="button"
-            className="ui-chip"
+            className={chipClass()}
             aria-labelledby="checkin-stool-type checkin-stool-type-value"
             aria-haspopup="dialog"
             onClick={() => setSheetOpen(true)}
@@ -62,7 +64,7 @@ export function BowelSection({ values, set }: CheckInSectionProps) {
                 ? s.bowel.typeOption(bristol, s.bristol[bristol])
                 : s.bowel.choose}
             </span>{' '}
-            <span aria-hidden="true">▾</span>
+            <Icon name="chevron-down" size={18} />
           </button>
           <BristolSheet
             open={sheetOpen}

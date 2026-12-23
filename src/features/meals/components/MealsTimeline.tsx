@@ -10,6 +10,7 @@ import { useToday } from '../../_shared';
 import { useDailyAggregate } from '../hooks/useDailyAggregate';
 import { mealStrings as s } from '../strings';
 import { MealTimelineRow } from './MealTimelineRow';
+import { listClass } from '../../../ui/classes';
 
 export function MealsTimeline() {
   const { services } = useServices();
@@ -31,7 +32,7 @@ export function MealsTimeline() {
       {day.meals.length === 0 ? (
         <EmptyState message={appStrings.today.empty} />
       ) : (
-        <ul className="meal-entries">
+        <ul className={listClass}>
           {day.meals.map((meal) => (
             <MealTimelineRow key={meal.id} meal={meal} onDelete={remove} />
           ))}

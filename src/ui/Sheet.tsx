@@ -80,13 +80,7 @@ export function Sheet({ open, title, closeLabel, onClose, children }: SheetProps
         onClick={onClose}
         aria-hidden="true"
       />
-      <div
-        ref={panelRef}
-        className="relative max-h-[90dvh] w-full max-w-content animate-sheet overflow-y-auto rounded-t-panel bg-card px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] text-foreground shadow-xl motion-reduce:animate-fade"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-      >
+      <div ref={panelRef} className="c-sheet" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div
           className="flex justify-center py-3"
           data-testid="sheet-handle"
@@ -99,7 +93,7 @@ export function Sheet({ open, title, closeLabel, onClose, children }: SheetProps
         <h2 id={titleId} ref={titleRef} className="mb-4 text-title" tabIndex={-1}>
           {title}
         </h2>
-        <div className="mb-4">{children}</div>
+        <div className="mb-4 flex flex-col gap-4">{children}</div>
         <button type="button" className={`${buttonClass('secondary')} w-full`} onClick={onClose}>
           {closeLabel}
         </button>

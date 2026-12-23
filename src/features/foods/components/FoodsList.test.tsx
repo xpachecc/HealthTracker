@@ -74,7 +74,7 @@ async function setup() {
 const rows = () =>
   within(screen.getByRole('list', { name: 'Foods' }))
     .getAllByRole('link')
-    .map((link) => link.querySelector('.meal-entry__title')?.textContent);
+    .map((link) => link.querySelector('[data-slot="entry-title"]')?.textContent);
 
 async function open() {
   renderApp(test, '/progress/foods');

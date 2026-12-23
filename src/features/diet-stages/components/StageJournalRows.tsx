@@ -7,6 +7,7 @@ import type { LocalDateString } from '../../../domain/schemas/common';
 import { useStageHistory } from '../hooks/useStageHistory';
 import { dietStageStrings as s } from '../strings';
 import { stageShortLabel } from './stage-labels';
+import { listClass, metaClass } from '../../../ui/classes';
 
 /** Stage entries that started on local day `date`: "⑤ Moved to Soft foods" (first entry: "⑤ Started Soft foods"). */
 export function StageJournalRows({ date }: { date: LocalDateString }) {
@@ -17,7 +18,7 @@ export function StageJournalRows({ date }: { date: LocalDateString }) {
   const rows = history.filter((entry) => localDateOf(entry.startedAt, tz) === date);
   if (rows.length === 0) return null;
   return (
-    <ul className="stage-journal-rows">
+    <ul className={listClass}>
       {rows.map((entry) => {
         const glyph = s.stage.glyph[entry.stageCode];
         const name = s.stage.short[entry.stageCode];
@@ -37,5 +38,5 @@ export function StageDayLabel({ date }: { date: LocalDateString }) {
   const history = useStageHistory();
   if (history === undefined) return null;
   const entry = stageOnDate(history, date, clock.tz(), clock.now());
-  return entry === undefined ? null : <span className="t-meta">{stageShortLabel(entry.stageCode)}</span>;
+  return entry === undefined ? null : <span className={metaClass}>{stageShortLabel(entry.stageCode)}</span>;
 }

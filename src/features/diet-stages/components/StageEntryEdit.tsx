@@ -16,6 +16,7 @@ import { dietStageStrings as s } from '../strings';
 import { monthDayOf } from './format';
 import { offerStageUndo, type StageLocationState } from './stage-undo';
 import { stageShortLabel } from './stage-labels';
+import { buttonClass, fieldClass, fieldGroupClass, labelClass, metaClass } from '../../../ui/classes';
 
 /** AC20 copy for an `out_of_bounds` refusal (variants without a predecessor drop that clause). */
 function boundsMessage(error: Extract<PlanError, { code: 'out_of_bounds' }>, tz: string): string {
@@ -62,11 +63,11 @@ function EditForm({ entry, isSole }: { entry: DietStageEntry; isSole: boolean })
   };
 
   return (
-    <div className="profile-form">
+    <div className="flex flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter)">
       <ScreenHeading name={s.edit.title} />
       <SaveErrorBanner failures={failures} />
-      <div className="profile-field">
-        <p className="t-label">{s.edit.stage}</p>
+      <div className={fieldGroupClass}>
+        <p className={labelClass}>{s.edit.stage}</p>
         <p>{stageShortLabel(entry.stageCode)}</p>
       </div>
       <LocalDateField
@@ -79,22 +80,22 @@ function EditForm({ entry, isSole }: { entry: DietStageEntry; isSole: boolean })
           setError(undefined);
         }}
       />
-      <div className="profile-field">
-        <label htmlFor={noteId} className="t-label">
+      <div className={fieldGroupClass}>
+        <label htmlFor={noteId} className={labelClass}>
           {s.edit.note}
         </label>
         <textarea
           id={noteId}
-          className="profile-input stage-note-input"
+          className={`${fieldClass} min-h-24`}
           maxLength={TEXT_LIMITS.notes}
           value={note}
           onChange={(event) => setNote(event.target.value)}
         />
       </div>
       {isSole ? (
-        <p className="t-meta">{s.edit.soleEntry}</p>
+        <p className={metaClass}>{s.edit.soleEntry}</p>
       ) : (
-        <button type="button" className="ui-button ui-button--text stage-danger-button" onClick={() => void remove()}>
+        <button type="button" className={`${buttonClass('danger-text')} self-start`} onClick={() => void remove()}>
           {s.edit.delete}
         </button>
       )}

@@ -44,7 +44,7 @@ export function JournalScreen() {
   return (
     <>
       <ScreenHeading name={appStrings.screens.journal} />
-      <p className={metaClass}>{heading}</p>
+      <p className={`${metaClass} mb-4`}>{heading}</p>
       {day.map(({ id, Component }) => (
         <Component key={id} date={date} />
       ))}

@@ -10,6 +10,7 @@ import { ExportSection } from './ExportSection';
 import { RestorePreviewSheet } from './RestorePreviewSheet';
 import { RestoreStatus, useRestoreRunner } from './RestoreRunner';
 import { UndoRestoreRow } from './UndoRestoreRow';
+import { buttonClass, headingClass, sectionClass } from '../../../ui/classes';
 
 export function DataScreen() {
   const preview = useImportPreview();
@@ -20,13 +21,13 @@ export function DataScreen() {
       <ScreenHeading name={s.screens.data} />
       <p>{s.intro}</p>
       <ExportSection />
-      <section className="settings-section" aria-labelledby="data-restore">
-        <h2 id="data-restore" className="t-heading">
+      <section className={sectionClass} aria-labelledby="data-restore">
+        <h2 id="data-restore" className={headingClass}>
           {s.restore.heading}
         </h2>
         <button
           type="button"
-          className="ui-button ui-button--secondary"
+          className={buttonClass('secondary')}
           disabled={runner.status.kind === 'running'}
           onClick={() => void preview.pick()}
         >
@@ -35,13 +36,13 @@ export function DataScreen() {
         <RestoreStatus status={runner.status} onDismiss={runner.dismiss} />
         <UndoRestoreRow />
       </section>
-      <section className="settings-section" aria-labelledby="data-delete">
-        <h2 id="data-delete" className="t-heading">
+      <section className={sectionClass} aria-labelledby="data-delete">
+        <h2 id="data-delete" className={headingClass}>
           {s.deleteAll.heading}
         </h2>
         <button
           type="button"
-          className="ui-button ui-button--text data-danger-button"
+          className={`${buttonClass('danger-text')} self-start`}
           onClick={() => setDeleting(true)}
         >
           {s.deleteAll.button}

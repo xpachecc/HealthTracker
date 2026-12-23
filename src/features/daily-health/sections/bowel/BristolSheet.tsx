@@ -4,6 +4,7 @@ import { BRISTOL_TYPES, type BristolType } from '../../../../domain/reference/br
 import { Sheet } from '../../../../ui/Sheet';
 import { uiStrings } from '../../../../ui/strings';
 import { dailyHealthStrings as s } from '../../strings';
+import { buttonClass, chipClass } from '../../../../ui/classes';
 
 export interface BristolSheetProps {
   open: boolean;
@@ -19,7 +20,7 @@ export function BristolSheet({ open, value, onChange, onClose }: BristolSheetPro
   };
   return (
     <Sheet open={open} title={s.bowel.stoolType} closeLabel={s.bowel.close} onClose={onClose}>
-      <div role="radiogroup" aria-label={s.bowel.stoolType} className="checkin-bristol">
+      <div role="radiogroup" aria-label={s.bowel.stoolType} className="flex flex-col gap-2">
         {BRISTOL_TYPES.map((type) => {
           const checked = value === type;
           return (
@@ -28,7 +29,7 @@ export function BristolSheet({ open, value, onChange, onClose }: BristolSheetPro
               type="button"
               role="radio"
               aria-checked={checked}
-              className={`ui-chip${checked ? ' ui-chip--selected' : ''}`}
+              className={chipClass(checked)}
               onClick={() => choose(type)}
             >
               {checked && <span aria-hidden="true">✓ </span>}
@@ -38,7 +39,7 @@ export function BristolSheet({ open, value, onChange, onClose }: BristolSheetPro
         })}
       </div>
       {value !== undefined && (
-        <button type="button" className="ui-button ui-button--text" onClick={() => choose(undefined)}>
+        <button type="button" className={buttonClass('text')} onClick={() => choose(undefined)}>
           {uiStrings.clear}
         </button>
       )}

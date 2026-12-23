@@ -36,6 +36,9 @@
 .c-field {
   @apply min-h-target min-w-0 rounded-control border border-input bg-card px-3.5 text-base text-foreground placeholder:text-muted-foreground aria-invalid:border-2 aria-invalid:border-foreground;
 }
+textarea.c-field {
+  @apply min-h-20 resize-y py-3;
+}
 /* Safari ignores min-height on a dropdown with its built-in look, so the arrow is drawn here. */
 .c-select {
   @apply appearance-none pe-10;
@@ -72,4 +75,38 @@
 /* The bar that holds a screen's main action */
 .c-save-bar {
   @apply sticky bottom-0 z-5 border-t border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))];
+}
+.c-icon-button {
+  @apply inline-flex min-h-target min-w-target flex-none cursor-pointer items-center justify-center rounded-control text-muted-foreground hover:bg-secondary;
+}
+
+/* Cancel or Back at the top of a form or detail screen. The offset is in px so it never passes the 16 px margin. */
+.c-top-bar {
+  @apply mx-[-12px] flex items-center justify-between;
+}
+/* Six columns on a 360 px phone, fewer at large text sizes */
+.c-scale-row {
+  @apply grid gap-[8px];
+  grid-template-columns: repeat(auto-fit, minmax(max(48px, 2.5rem), 1fr));
+}
+.c-list-row {
+  @apply flex min-h-action items-center gap-3 border-b border-border px-4 py-2 text-foreground no-underline hover:bg-secondary;
+}
+
+/* Bottom tabs: the current one also has a bar above it */
+.c-tab {
+  @apply relative flex min-h-nav min-w-target flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 py-1 no-underline;
+}
+.c-tab-current {
+  @apply before:absolute before:inset-x-[20%] before:top-0 before:h-[3px] before:rounded-b-[3px] before:bg-primary;
+}
+
+.c-sheet {
+  @apply relative max-h-[90dvh] w-full max-w-content animate-sheet overflow-y-auto rounded-t-panel bg-card px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] text-foreground shadow-xl motion-reduce:animate-fade;
+}
+.c-snackbar {
+  @apply fixed inset-x-4 bottom-[calc(var(--nav-height)+1rem+env(safe-area-inset-bottom,0px))] z-15 mx-auto flex max-w-content animate-fade items-center justify-between gap-4 rounded-panel bg-foreground px-4 py-2 text-background shadow-lg;
+}
+.c-snackbar-action {
+  @apply min-h-target min-w-target flex-none cursor-pointer rounded-control px-3 text-base font-semibold underline underline-offset-4;
 }

@@ -4,6 +4,7 @@ import type { DietStageEntry } from '../../../domain/schemas/diet-stage-entry';
 import { dietStageStrings as s } from '../strings';
 import { periodRange, periodShort } from './format';
 import { stageShortLabel } from './stage-labels';
+import { labelClass, metaClass } from '../../../ui/classes';
 
 /** History (AC15, AC16): one row per period, newest first, never merged; each row opens the entry edit screen. */
 export function StageHistory({ entries }: { entries: readonly DietStageEntry[] }) {
@@ -13,22 +14,22 @@ export function StageHistory({ entries }: { entries: readonly DietStageEntry[] }
   const newestFirst = [...entries].sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt));
   return (
     <section aria-labelledby="stage-history-heading">
-      <h2 id="stage-history-heading" className="t-title">
+      <h2 id="stage-history-heading" className="text-title">
         {s.screen.historyHeading}
       </h2>
-      <ol className="stage-history">
+      <ol className="flex flex-col">
         {newestFirst.map((entry) => {
           const label = stageShortLabel(entry.stageCode);
           const range = periodRange(entry, tz);
           return (
             <li key={entry.id}>
-              <Link to={`/progress/stage/entry/${entry.id}`} className="stage-history__row">
-                <span className="stage-history__line">
-                  <span className="t-label">{label}</span>
-                  <span className="t-meta">{range}</span>
-                  <span className="t-meta">{periodShort(entry, now, tz)}</span>
+              <Link to={`/progress/stage/entry/${entry.id}`} className="flex min-h-action flex-col justify-center gap-1 border-b border-border py-2 text-foreground no-underline">
+                <span className="flex flex-wrap gap-x-3 gap-y-1">
+                  <span className={labelClass}>{label}</span>
+                  <span className={metaClass}>{range}</span>
+                  <span className={metaClass}>{periodShort(entry, now, tz)}</span>
                 </span>
-                {entry.notes !== undefined && <span className="stage-history__note">{s.screen.note(entry.notes)}</span>}
+                {entry.notes !== undefined && <span className="text-muted-foreground">{s.screen.note(entry.notes)}</span>}
               </Link>
             </li>
           );

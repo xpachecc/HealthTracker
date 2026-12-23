@@ -5,6 +5,7 @@ import { useServices } from '../../../app/providers';
 import { Snackbar } from '../../../ui/Snackbar';
 import { useLastBackupLine } from '../hooks/useLastBackup';
 import { dataTransferStrings as s } from '../strings';
+import { buttonClass, headingClass, metaClass, sectionClass } from '../../../ui/classes';
 
 type Status = 'idle' | 'preparing' | 'failed';
 
@@ -28,40 +29,40 @@ export function ExportSection() {
   const busy = status === 'preparing';
 
   return (
-    <section className="settings-section" aria-labelledby="data-backup">
-      <h2 id="data-backup" className="t-heading">
+    <section className={sectionClass} aria-labelledby="data-backup">
+      <h2 id="data-backup" className={headingClass}>
         {s.backUp.heading}
       </h2>
       <button
         type="button"
-        className="ui-button ui-button--secondary"
+        className={buttonClass('secondary')}
         disabled={busy}
         aria-describedby="data-json-hint"
         onClick={() => void run('json')}
       >
         {s.backUp.json}
       </button>
-      <p id="data-json-hint" className="t-meta">
+      <p id="data-json-hint" className={metaClass}>
         {s.backUp.jsonHint}
       </p>
       <button
         type="button"
-        className="ui-button ui-button--secondary"
+        className={buttonClass('secondary')}
         disabled={busy}
         aria-describedby="data-csv-hint"
         onClick={() => void run('csv')}
       >
         {s.backUp.csv}
       </button>
-      <p id="data-csv-hint" className="t-meta">
+      <p id="data-csv-hint" className={metaClass}>
         {s.backUp.csvHint}
       </p>
-      <p role="status" className="t-meta">
+      <p role="status" className={metaClass}>
         {busy ? s.backUp.preparing : ''}
       </p>
       {status === 'failed' && <p role="alert">{s.backUp.failed}</p>}
-      {lastBackup !== undefined && <p className="t-meta">{lastBackup}</p>}
-      <p className="t-meta">{s.backUp.sharing}</p>
+      {lastBackup !== undefined && <p className={metaClass}>{lastBackup}</p>}
+      <p className={metaClass}>{s.backUp.sharing}</p>
       {ready && <Snackbar message={s.backUp.ready} onDismiss={() => setReady(false)} />}
     </section>
   );

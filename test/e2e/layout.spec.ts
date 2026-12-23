@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { completeOnboarding, PROFILE_ROUTES, SETUP_ROUTES, SHELL_ROUTES, STAGE_ROUTES } from './helpers';
+import { completeOnboarding, PROFILE_ROUTES, setFirstStage, SETUP_ROUTES, SHELL_ROUTES, STAGE_ROUTES } from './helpers';
 
 // Spec 013: on the narrowest supported phone (360 px), at normal and 200% text size, nothing scrolls sideways, no text is
 // cut off, and every control is at least 48 × 48 px.
@@ -91,6 +91,81 @@ for (const size of TEXT_SIZES) {
         await expectGoodLayout(page);
       });
     }
+
+    for (const route of [
+      '/log/meal/new',
+      '/log/reaction/new',
+      '/log/checkin/2026-10-24',
+      '/journal/2026-10-24',
+      '/alerts',
+      '/more/data',
+      '/more/symptoms',
+    ]) {
+      test(`layout: ${route}`, async ({ page }) => {
+        await completeOnboarding(page);
+        await page.goto(route);
+        await expect(page.locator('main h1')).toBeVisible();
+        await setTextSize(page, size);
+        await expectGoodLayout(page);
+      });
+    }
+
+    test('layout: a meal with an item, its sheets, and the saved meal', async ({ page }) => {
+      await completeOnboarding(page);
+      await setFirstStage(page, '③ Full liquid', '2026-10-18');
+      await expectGoodLayout(page);
+      await page.goto('/log/meal/new');
+      await setTextSize(page, size);
+      await page.getByLabel('Search or add a food').fill('apple');
+      await expectGoodLayout(page);
+      await page
+        .getByRole('button', { name: /^Applesauce/ })
+        .first()
+        .click();
+      await expectGoodLayout(page);
+      const unit = page.getByRole('group', { name: 'Unit' });
+      if (!(await unit.isVisible())) await page.getByRole('button', { name: /^Details for Applesauce/ }).click();
+      await expectGoodLayout(page);
+      await page.getByRole('group', { name: 'Unit' }).getByRole('button', { name: /More/ }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectGoodLayout(page);
+      await page.keyboard.press('Escape');
+      await page.getByRole('button', { name: /^Save meal/ }).click();
+      await expect(page).toHaveURL(/\/today$/);
+      await expectGoodLayout(page);
+
+      await page.locator('a[href^="/log/meal/"]').first().click();
+      await expect(page.getByRole('link', { name: 'Edit' })).toBeVisible();
+      await expectGoodLayout(page);
+      await page.goto('/progress/foods');
+      await setTextSize(page, size);
+      await expectGoodLayout(page);
+      await page.getByRole('link', { name: /Applesauce/ }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Applesauce' })).toBeVisible();
+      await expectGoodLayout(page);
+      await page.getByRole('link', { name: 'Edit' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Edit food' })).toBeVisible();
+      await expectGoodLayout(page);
+    });
+
+    test('layout: a filled symptom form, the care notice, and the delete sheet', async ({ page }) => {
+      await completeOnboarding(page);
+      await page.goto('/log/reaction/new');
+      await setTextSize(page, size);
+      await page.getByRole('button', { name: 'Bleeding' }).click();
+      await page.getByRole('radio', { name: '2, mild' }).click();
+      await page.getByRole('button', { name: 'Not food-related' }).click();
+      await expectGoodLayout(page);
+      await page.getByRole('button', { name: 'Save' }).click();
+      await expect(page.getByText(/Noted: bleeding/)).toBeVisible();
+      await expectGoodLayout(page);
+
+      await page.goto('/more/data');
+      await setTextSize(page, size);
+      await page.getByRole('button', { name: 'Delete all my data' }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectGoodLayout(page);
+    });
 
     test('layout: Quick-add sheet and the add-person form', async ({ page }) => {
       await completeOnboarding(page);

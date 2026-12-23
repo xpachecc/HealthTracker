@@ -9,6 +9,7 @@ import { Sheet } from '../../../ui/Sheet';
 import { mealStrings } from '../../meals';
 import { reactionStrings as s } from '../strings';
 import { dayHeading, endOfLocalDate } from './earlier-meals';
+import { buttonClass, cardClass, fieldGroupClass, labelClass, listClass, metaClass } from '../../../ui/classes';
 
 const DAYS_PER_PAGE = 7;
 
@@ -59,15 +60,15 @@ export function EarlierMealSheet({ open, before, onAdd, onLogMeal, onClose }: Ea
 
   return (
     <Sheet open={open} title={s.earlier.title} closeLabel={s.earlier.close} onClose={onClose}>
-      <label className="reaction-earlier__jump">
-        <span className="t-label">{s.earlier.jumpLabel}</span>
+      <label className={fieldGroupClass}>
+        <span className={labelClass}>{s.earlier.jumpLabel}</span>
         <input type="date" onChange={(event) => jump(event.target.value)} />
       </label>
-      {days.length === 0 && <p className="t-meta">{s.earlier.none}</p>}
+      {days.length === 0 && <p className={metaClass}>{s.earlier.none}</p>}
       {days.map((day) => (
         <section key={day.localDate} aria-label={dayHeading(day.localDate, env.locale)}>
-          <h3 className="t-label">{dayHeading(day.localDate, env.locale)}</h3>
-          <ul className="reaction-meals">
+          <h3 className={labelClass}>{dayHeading(day.localDate, env.locale)}</h3>
+          <ul className={listClass}>
             {day.meals.map((meal) => (
               <EarlierMealRow
                 key={meal.id}
@@ -81,14 +82,14 @@ export function EarlierMealSheet({ open, before, onAdd, onLogMeal, onClose }: Ea
         </section>
       ))}
       {next !== undefined && (
-        <button type="button" className="ui-button ui-button--text" onClick={() => void more()}>
+        <button type="button" className={buttonClass('text')} onClick={() => void more()}>
           {s.earlier.showMore}
         </button>
       )}
-      <button type="button" className="ui-button ui-button--text" onClick={onLogMeal}>
+      <button type="button" className={buttonClass('text')} onClick={onLogMeal}>
         {s.earlier.logThatMeal}
       </button>
-      <button type="button" className="ui-button ui-button--primary" onClick={() => onAdd(picked)}>
+      <button type="button" className={buttonClass('primary')} onClick={() => onAdd(picked)}>
         {s.earlier.add(picked.length)}
       </button>
     </Sheet>
@@ -107,11 +108,11 @@ function EarlierMealRow({
   onToggle(): void;
 }) {
   return (
-    <li className="reaction-meal reaction-earlier">
-      <label className="reaction-meal__card">
+    <li className="min-w-0">
+      <label className={`${cardClass} grid cursor-pointer grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1`}>
         <input type="checkbox" checked={checked} onChange={onToggle} />
-        <span className="reaction-meal__title">{title}</span>
-        <span className="reaction-meal__items t-meta">{meal.items.map((item) => item.foodName).join(', ')}</span>
+        <span className="font-semibold">{title}</span>
+        <span className={`${metaClass} col-start-2`}>{meal.items.map((item) => item.foodName).join(', ')}</span>
       </label>
     </li>
   );

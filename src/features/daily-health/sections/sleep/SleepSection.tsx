@@ -11,6 +11,7 @@ import type { CheckInSection, CheckInSectionProps } from '../../components/check
 import { NumberStepper } from '../../components/NumberStepper';
 import { ToggleChips } from '../../components/ToggleChips';
 import { dailyHealthStrings as s } from '../../strings';
+import { chipClass, labelClass } from '../../../../ui/classes';
 
 const QUALITY_OPTIONS = ([1, 2, 3, 4] as const).map((value) => ({ value, label: s.sleepQuality[value] }));
 
@@ -42,11 +43,11 @@ export function SleepSection({ date, values, set }: CheckInSectionProps) {
         typed={{ isValid: isValidSleepHours }}
       />
       {last !== undefined && last !== null && (
-        <button type="button" className="ui-chip" onClick={() => set({ sleepHours: last.sleepHours })}>
+        <button type="button" className={chipClass()} onClick={() => set({ sleepHours: last.sleepHours })}>
           {s.sleep.sameAsLast(String(last.sleepHours))}
         </button>
       )}
-      <span className="t-label">{s.sleep.quality}</span>
+      <span className={labelClass}>{s.sleep.quality}</span>
       <ToggleChips
         label={s.sleep.quality}
         options={QUALITY_OPTIONS}

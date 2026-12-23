@@ -13,6 +13,7 @@ import { useFoodEvidence } from '../hooks/useFoodEvidence';
 import { foodStrings as s } from '../strings';
 import { FoodEvidence } from './FoodEvidence';
 import { ToleranceChips } from './ToleranceChips';
+import { buttonClass, headingClass, metaClass } from '../../../ui/classes';
 
 export function FoodDetail() {
   const { foodId = '' } = useParams();
@@ -49,28 +50,28 @@ export function FoodDetail() {
   };
 
   return (
-    <div className="meal-detail">
-      <div className="meal-form__bar">
-        <Link to="/progress/foods" className="ui-button ui-button--text">
+    <div className="flex flex-col gap-4">
+      <div className="c-top-bar">
+        <Link to="/progress/foods" className={buttonClass('text')}>
           <span aria-hidden="true">‹ </span>
           {s.detail.back}
         </Link>
         {!deleted && (
-          <Link to={`/progress/foods/${food.id}/edit`} className="ui-button ui-button--text">
+          <Link to={`/progress/foods/${food.id}/edit`} className={buttonClass('text')}>
             {s.detail.edit}
           </Link>
         )}
       </div>
       <ScreenHeading name={food.brand === undefined ? food.name : `${food.name} · ${food.brand}`} />
-      {facts.length > 0 && <p className="t-meta">{facts.join(' · ')}</p>}
+      {facts.length > 0 && <p className={metaClass}>{facts.join(' · ')}</p>}
       <SaveErrorBanner failures={failed} />
       {deleted ? (
         <p>{s.detail.deleted}</p>
       ) : (
         <section aria-label={s.detail.statusHeading}>
-          <h2 className="t-heading">{s.detail.statusHeading}</h2>
+          <h2 className={headingClass}>{s.detail.statusHeading}</h2>
           <ToleranceChips value={food.tolerance} onChange={setStatus} />
-          <p className="t-meta">
+          <p className={metaClass}>
             {food.toleranceUpdatedAt === undefined ? s.detail.decide : s.detail.updated(day(food.toleranceUpdatedAt))}
           </p>
         </section>

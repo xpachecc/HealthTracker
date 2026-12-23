@@ -8,6 +8,7 @@ import { mealStrings } from '../../meals';
 import type { MealSuggestions } from '../hooks/useMealSuggestions';
 import { reactionStrings as s } from '../strings';
 import { NotFoodRelatedChip } from './NotFoodRelatedChip';
+import { cardClass, chipClass, chipRowClass, fieldGroupClass, labelClass, listClass, metaClass } from '../../../ui/classes';
 
 export interface MealSuggestionListProps {
   observedAt: string;
@@ -22,14 +23,14 @@ export interface MealSuggestionListProps {
 export function MealSuggestionList(props: MealSuggestionListProps) {
   const { data, selectedMealIds, notFoodRelated } = props;
   return (
-    <fieldset className="reaction-form__meals">
-      <legend className="t-label">
-        {s.form.mealsHeading} <span className="t-meta">{s.form.chooseAny}</span>
+    <fieldset className={fieldGroupClass}>
+      <legend className={labelClass}>
+        {s.form.mealsHeading} <span className={metaClass}>{s.form.chooseAny}</span>
       </legend>
       {data.suggestions.length === 0 && (
-        <p className="t-meta">{s.form.noMealsInWindow(Math.round(data.windowMinutes / 60))}</p>
+        <p className={metaClass}>{s.form.noMealsInWindow(Math.round(data.windowMinutes / 60))}</p>
       )}
-      <ul className="reaction-meals">
+      <ul className={listClass}>
         {data.suggestions.map((meal) => (
           <MealCard key={meal.id} meal={meal} {...props} checked={selectedMealIds.includes(meal.id)} />
         ))}
@@ -37,8 +38,8 @@ export function MealSuggestionList(props: MealSuggestionListProps) {
           <MealCard key={meal.id} meal={meal} {...props} checked outside />
         ))}
       </ul>
-      <div className="reaction-form__chips">
-        <button type="button" className="ui-chip" onClick={props.onEarlierMeal}>
+      <div className={chipRowClass}>
+        <button type="button" className={chipClass()} onClick={props.onEarlierMeal}>
           {s.form.earlierMeal}
         </button>
         <NotFoodRelatedChip pressed={notFoodRelated} onToggle={props.onToggleNotFoodRelated} />
@@ -60,13 +61,13 @@ function MealCard({
   );
   const title = s.form.mealCard(mealStrings.mealType[meal.mealType], time, relativeAgoLabel(meal.eatenAt, observedAt));
   return (
-    <li className="reaction-meal">
-      <label className="reaction-meal__card">
+    <li className="min-w-0">
+      <label className={`${cardClass} flex cursor-pointer items-start gap-3`}>
         <input type="checkbox" checked={checked} onChange={() => onToggleMeal(meal.id)} />
-        <span className="reaction-meal__text">
-          <span className="reaction-meal__title">{title}</span>
-          <span className="t-meta">{meal.items.map((item) => item.foodName).join(', ')}</span>
-          {outside && <span className="t-meta">{s.form.outsideWindow}</span>}
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="font-semibold">{title}</span>
+          <span className={metaClass}>{meal.items.map((item) => item.foodName).join(', ')}</span>
+          {outside && <span className={metaClass}>{s.form.outsideWindow}</span>}
         </span>
       </label>
     </li>

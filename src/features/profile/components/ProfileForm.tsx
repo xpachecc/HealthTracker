@@ -86,7 +86,7 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
 
   const focusSurgeryDate = (location.state as ProfileLocationState | null)?.focus === 'surgeryDate';
   return (
-    <div className="flex flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter)">
+    <div className="flex flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter)">
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <ProfileDraftOffer
           updatedAt={draft.updatedAt}

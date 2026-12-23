@@ -47,7 +47,7 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
   };
 
   return (
-    <div className="ui-scale">
+    <div data-slot="scale">
       <div className="flex items-end justify-between gap-2">
         <span id={labelId} className={labelClass}>
           {label}
@@ -62,7 +62,7 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
       </div>
       <div className="my-2 flex flex-col gap-2" role="radiogroup" aria-labelledby={labelId}>
         {ROWS.map((row, rowIndex) => (
-          <div key={rowIndex} className="grid grid-cols-[repeat(auto-fit,minmax(max(48px,3.25rem),1fr))] gap-2">
+          <div key={rowIndex} className="c-scale-row">
             {row.map((n) => {
               const checked = value === n;
               return (

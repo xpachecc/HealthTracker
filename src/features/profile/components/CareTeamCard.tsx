@@ -23,7 +23,7 @@ export function CareTeamCard({ member, isFirst, isLast, onEdit, onMove, onRemove
   );
   return (
     <li className={`${cardClass} flex flex-col gap-1 select-text`}>
-      <span className={`t-label ${labelClass}`}>{member.name}</span>
+      <span data-slot="member-name" className={labelClass}>{member.name}</span>
       <span className={metaClass}>{roleLabel(member.role)}</span>
       <span>{member.phone}</span>
       <div className={actionsClass}>

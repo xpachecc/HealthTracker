@@ -8,6 +8,8 @@ import { useToday } from '../../_shared';
 import { checkInPath } from '../routes';
 import { dailyHealthStrings as s } from '../strings';
 import type { CheckInRouteState } from './CheckInForm';
+import { buttonClass, cardClass, labelClass, metaClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export function TodayCheckInCard() {
   const { repos } = useServices();
@@ -20,10 +22,10 @@ export function TodayCheckInCard() {
 
   if (row === undefined) {
     return (
-      <div className="meal-tile checkin-today" role="group" aria-label={s.today.prompt}>
-        <span className="t-label">{s.today.prompt}</span>
-        <button type="button" className="ui-button ui-button--primary" onClick={open}>
-          {s.today.checkIn} <span aria-hidden="true">▸</span>
+      <div className={`${cardClass} flex flex-col items-start gap-3`} role="group" aria-label={s.today.prompt}>
+        <span className={labelClass}>{s.today.prompt}</span>
+        <button type="button" className={buttonClass('primary')} onClick={open}>
+          {s.today.checkIn} <Icon name="chevron-right" size={18} />
         </button>
       </div>
     );
@@ -32,12 +34,12 @@ export function TodayCheckInCard() {
   if (row.overall !== undefined) parts.push(s.today.field(s.feelings.overall, row.overall));
   if (row.pain !== undefined) parts.push(s.today.field(s.feelings.pain, row.pain));
   return (
-    <div className="meal-tile checkin-today" role="group" aria-label={s.today.checkedIn}>
+    <div className={`${cardClass} flex flex-col items-start gap-3`} role="group" aria-label={s.today.checkedIn}>
       <span>
         <span aria-hidden="true">☀ </span>
         {parts.join(' · ')}
       </span>
-      <button type="button" className="ui-button ui-button--text" onClick={open}>
+      <button type="button" className={buttonClass('text')} onClick={open}>
         {s.today.edit}
       </button>
     </div>
@@ -51,7 +53,7 @@ export function CheckInTileStatus() {
   const row = useLiveQuery(async () => (await repos.dailyHealth.getByLocalDate(today)) ?? null, [repos, today]);
   if (row === undefined || row === null) return null;
   return (
-    <span className="t-meta">
+    <span className={metaClass}>
       {s.today.tileDone} <span aria-hidden="true">✓</span>
     </span>
   );

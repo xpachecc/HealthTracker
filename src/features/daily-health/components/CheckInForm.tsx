@@ -16,6 +16,7 @@ import { CheckInRoute } from '../routes';
 import { dailyHealthStrings as s } from '../strings';
 import type { CheckInSection, CheckInSummaryContext } from './check-in-section';
 import { SectionSummary } from './SectionSummary';
+import { formClass, labelClass, metaClass, noteClass } from '../../../ui/classes';
 
 /** Router state accepted by the check-in route: where Done returns to (a path, never entry content). */
 export interface CheckInRouteState {
@@ -87,11 +88,11 @@ export function CheckInForm({ date, onFinish }: CheckInFormProps) {
     });
 
   return (
-    <div className="meal-form checkin-form">
+    <div className={formClass}>
       <ScreenHeading name={s.form.title} text={s.form.heading(monthDay(date, env.locale))} />
-      <p className="t-meta">{s.form.intro}</p>
+      <p className={metaClass}>{s.form.intro}</p>
       {checkIn.saveFailed && (
-        <div className="meal-note meal-note--info" role="alert">
+        <div className={noteClass} role="alert">
           {s.form.saveError}
         </div>
       )}
@@ -99,14 +100,14 @@ export function CheckInForm({ date, onFinish }: CheckInFormProps) {
         const summary = section.summary(checkIn.values, context);
         const headingId = `checkin-section-${id}`;
         return (
-          <section key={id} className="checkin-section" aria-labelledby={headingId}>
+          <section key={id} className="flex flex-col gap-4 border-t border-border pt-4" aria-labelledby={headingId}>
             {collapsed.has(id) && summary !== undefined ? (
-              <h2 id={headingId} className="t-label">
+              <h2 id={headingId} className={labelClass}>
                 <SectionSummary heading={section.heading} summary={summary} onExpand={() => expand(id)} />
               </h2>
             ) : (
               <>
-                <h2 id={headingId} className="t-label">
+                <h2 id={headingId} className={labelClass}>
                   {section.heading}
                 </h2>
                 <section.Component date={date} values={checkIn.values} set={checkIn.set} />

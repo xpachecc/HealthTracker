@@ -12,6 +12,7 @@ import { useSettings } from '../../settings';
 import type { CheckInSection, CheckInSectionProps } from '../components/check-in-section';
 import { FluidOverride } from '../components/FluidOverride';
 import { dailyHealthStrings as s } from '../strings';
+import { buttonClass, chipRowClass, metaClass } from '../../../ui/classes';
 
 /** "1,200 ml" / "40.5 fl oz" (display rounding only). */
 export function formatFluidAmount(ml: number, unit: FluidDisplayUnit, locale = 'en-US'): string {
@@ -48,25 +49,25 @@ export function FluidsSection({ date, values, set }: CheckInSectionProps) {
           onCancel={() => setEditing(false)}
         />
       ) : override === undefined ? (
-        <p className="ui-chip-row">
+        <p className={chipRowClass}>
           <span>{s.fluids.auto(format(auto.ml), auto.contributingItems)}</span>
-          <button type="button" className="ui-button ui-button--text" onClick={() => setEditing(true)}>
+          <button type="button" className={buttonClass('text')} onClick={() => setEditing(true)}>
             {s.fluids.edit}
           </button>
         </p>
       ) : (
-        <p className="ui-chip-row">
+        <p className={chipRowClass}>
           <span>{s.fluids.edited(format(override), format(auto.ml))}</span>
           <button
             type="button"
-            className="ui-button ui-button--text"
+            className={buttonClass('text')}
             onClick={() => set({ fluidMlOverride: undefined })}
           >
             {s.fluids.reset}
           </button>
         </p>
       )}
-      {notCounted > 0 && <p className="t-meta">{s.fluids.notCounted(notCounted)}</p>}
+      {notCounted > 0 && <p className={metaClass}>{s.fluids.notCounted(notCounted)}</p>}
     </>
   );
 }

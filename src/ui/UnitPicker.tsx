@@ -52,7 +52,7 @@ export function UnitPicker<U extends string>({
     </button>
   );
   return (
-    <div className="ui-unit">
+    <div>
       <div className={chipRowClass} role="group" aria-label={label}>
         {chips.map((unit) => chip(unit))}
         <button type="button" className={chipClass()} aria-haspopup="dialog" onClick={() => setOpen(true)}>
@@ -61,7 +61,7 @@ export function UnitPicker<U extends string>({
       </div>
       <Sheet open={open} title={label} closeLabel={closeLabel} onClose={() => setOpen(false)}>
         {groups.map((group) => (
-          <section key={group.title} aria-label={group.title} className="mb-5 last:mb-0">
+          <section key={group.title} aria-label={group.title}>
             <h3 className={`${labelClass} mb-2`}>{group.title}</h3>
             <div className={chipRowClass}>{group.units.map((unit) => chip(unit, () => setOpen(false)))}</div>
           </section>

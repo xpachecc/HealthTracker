@@ -13,6 +13,7 @@ import { useItemNotes } from '../hooks/useItemNotes';
 import { ItemNotes } from './ItemNotes';
 import { useAddFood, type FormUpdate } from './useAddFood';
 import { useNoteAnnouncements } from './useNoteAnnouncements';
+import { headingClass, listClass, metaClass } from '../../../ui/classes';
 
 export interface MealItemsProps {
   form: MealFormState;
@@ -29,7 +30,7 @@ export function MealItems({ form, update, showErrors, focusRequest }: MealItemsP
   return (
     <>
       <FoodSearch disabled={full} onPick={(food) => void addFood(food)} onAddNew={addNew} />
-      {full && <p className="t-meta">{s.add.limit}</p>}
+      {full && <p className={metaClass}>{s.add.limit}</p>}
       <RecentChips drinkMode={form.drinkMode} disabled={full} onPick={(food) => void addFood(food)} />
       <ItemList form={form} update={update} showErrors={showErrors} focusRequest={focusRequest} />
     </>
@@ -53,8 +54,8 @@ function ItemList({ form, update, showErrors, focusRequest }: MealItemsProps) {
   const remove = (id: string) => update((f) => ({ ...f, items: f.items.filter((i) => i.id !== id) }));
   return (
     <section aria-label={s.form.itemsHeading(form.items.length)}>
-      <h2 className="t-heading">{s.form.itemsHeading(form.items.length)}</h2>
-      <ul className="meal-items">
+      <h2 className={headingClass}>{s.form.itemsHeading(form.items.length)}</h2>
+      <ul className={listClass}>
         {form.items.map((item) => (
           <ItemRow
             key={item.id}

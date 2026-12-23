@@ -53,7 +53,7 @@ const chipNames = (region: HTMLElement) =>
   within(region)
     .getAllByRole('button')
     .map((b) => b.textContent ?? '')
-    .filter((t) => t !== '⋯');
+    .filter((t) => t !== ''); // the menu buttons show only an icon
 
 describe('Recent chips (T25, AC28)', () => {
   it('shows the 12 most recent foods newest first, collapsed with "+ N more"', async () => {

@@ -13,6 +13,8 @@ import { foodStrings as s } from '../strings';
 import { editErrors, toPatch, valuesFrom, type FoodEditValues } from './food-edit-values';
 import { offerFoodUndo, type FoodLocationState } from './food-undo';
 import { FoodEditFields } from './FoodEditFields';
+import { buttonClass, formClass, noteClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export function FoodEdit() {
   const { foodId = '' } = useParams();
@@ -68,16 +70,16 @@ function FoodEditForm({ food, unused }: { food: Food; unused: boolean }) {
   };
 
   return (
-    <div className="meal-form">
-      <div className="meal-form__bar">
-        <button type="button" className="ui-button ui-button--text" onClick={() => navigate(detail)}>
-          <span aria-hidden="true">✕ </span>
+    <div className={formClass}>
+      <div className="c-top-bar">
+        <button type="button" className={buttonClass('text')} onClick={() => navigate(detail)}>
+          <Icon name="close" size={18} />
           {s.edit.cancel}
         </button>
       </div>
       <ScreenHeading name={s.edit.title} />
       {message !== undefined && (
-        <p role="alert" className="meal-note meal-note--info">
+        <p role="alert" className={noteClass}>
           {message}
         </p>
       )}
@@ -88,12 +90,12 @@ function FoodEditForm({ food, unused }: { food: Food; unused: boolean }) {
         fromGuide={fromGuide}
       />
       {unused ? (
-        <button type="button" className="ui-button ui-button--text" onClick={() => void remove()}>
+        <button type="button" className={buttonClass('text')} onClick={() => void remove()}>
           {s.edit.deleteFood}
         </button>
       ) : (
         food.hiddenAt === undefined && (
-          <button type="button" className="ui-button ui-button--text" onClick={() => void hide()}>
+          <button type="button" className={buttonClass('text')} onClick={() => void hide()}>
             {s.edit.hide}
           </button>
         )

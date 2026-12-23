@@ -72,7 +72,7 @@ export function ProgressFrame({ segmentId, children }: { segmentId: string; chil
           if (next) navigate(next.path);
         }}
       />
-      {children}
+      <div className="mt-4 flex flex-col gap-4">{children}</div>
     </>
   );
 }

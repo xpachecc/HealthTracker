@@ -46,7 +46,7 @@ describe('symptom chips (T11, AC11)', () => {
     await test.services.settings.hideSymptom('lower_gi.gas');
     await open();
     await screen.findByRole('button', { name: 'Gurgling' });
-    const groups = screen.getAllByRole('group').filter((g) => g.classList.contains('reaction-symptoms__group'));
+    const groups = screen.getAllByRole('group').filter((g) => g.dataset.slot === 'symptom-group');
     expect(
       groups.map((g) => [
         g.getAttribute('aria-label'),

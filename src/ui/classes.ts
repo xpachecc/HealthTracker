@@ -37,3 +37,15 @@ export const choiceRowClass = 'c-choice-row';
 export const saveBarClass = 'c-save-bar';
 /** Full-screen messages shown instead of the app. */
 export const messageScreenClass = 'mx-auto flex max-w-content flex-col gap-4 px-4 py-8';
+
+/** A square button with only an icon. It still needs an `aria-label`. */
+export const iconButtonClass = 'c-icon-button';
+/** A tappable journal entry. */
+export const entryCardClass = 'c-card flex min-w-0 flex-1 flex-col gap-1 no-underline';
+/** One result in a search list. */
+export const resultRowClass =
+  'min-h-action w-full border-b border-border px-4 py-2 text-start last:border-b-0 hover:bg-secondary';
+/** A label around a radio button or checkbox, without the divider of `choiceRowClass`. */
+export const checkRowClass = 'flex min-h-target cursor-pointer items-center gap-3';
+/** A full-screen form. Its save bar reaches both screen edges. */
+export const formClass = 'flex flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter)';

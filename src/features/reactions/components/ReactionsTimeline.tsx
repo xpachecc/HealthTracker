@@ -9,6 +9,7 @@ import { useToday } from '../../_shared';
 import { reactionStrings as s } from '../strings';
 import { ReactionTimelineRow } from './ReactionTimelineRow';
 import { groupEntries } from './reaction-entry';
+import { listClass } from '../../../ui/classes';
 
 export function ReactionsTimeline() {
   const { repos, services } = useServices();
@@ -36,7 +37,7 @@ export function ReactionsTimeline() {
   };
   return (
     <section aria-label={s.entry.timeline} hidden={data.entries.length === 0 && deleted === undefined && !failed}>
-      <ul className="meal-entries">
+      <ul className={listClass}>
         {data.entries.map((members) => (
           <ReactionTimelineRow
             key={members[0]?.id}

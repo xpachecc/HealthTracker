@@ -11,7 +11,8 @@ import { summaryOf, useFoodsList, type FoodFilter, type FoodSort } from '../hook
 import { foodStrings as s } from '../strings';
 import { FoodUndoSnackbar } from './FoodUndoSnackbar';
 import { ToleranceBadge } from './ToleranceBadge';
-import { selectClass } from '../../../ui/classes';
+import { checkRowClass, chipClass, chipRowClass, entryCardClass, fieldGroupClass, labelClass, listClass, metaClass, selectClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 const SORTS: FoodSort[] = ['recent', 'most', 'az', 'status', 'symptoms'];
 const FILTERS: FoodFilter[] = ['all', ...TOLERANCES];
@@ -25,12 +26,12 @@ export function FoodsList() {
   const foods = data?.foods;
   return (
     <ProgressFrame segmentId="foods">
-      <div className="ui-chip-row" role="group" aria-label={s.list.filter}>
+      <div className={chipRowClass} role="group" aria-label={s.list.filter}>
         {FILTERS.map((value) => (
           <button
             key={value}
             type="button"
-            className={`ui-chip${value === filter ? ' ui-chip--selected' : ''}`}
+            className={chipClass(value === filter)}
             aria-pressed={value === filter}
             onClick={() => setFilter(value)}
           >
@@ -38,8 +39,8 @@ export function FoodsList() {
           </button>
         ))}
       </div>
-      <label className="food-sort">
-        <span className="t-label">{s.list.sort}</span>
+      <label className={fieldGroupClass}>
+        <span className={labelClass}>{s.list.sort}</span>
         <select
           className={selectClass}
           value={sort}
@@ -52,11 +53,11 @@ export function FoodsList() {
           ))}
         </select>
       </label>
-      <label className="meal-item__check">
+      <label className={checkRowClass}>
         <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
         {s.list.showHidden}
       </label>
-      <label className="meal-item__check">
+      <label className={checkRowClass}>
         <input type="checkbox" checked={includeBuiltIn} onChange={(e) => setIncludeBuiltIn(e.target.checked)} />
         {s.list.includeBuiltIn}
       </label>
@@ -64,16 +65,18 @@ export function FoodsList() {
         <EmptyState message={filter === 'all' ? s.list.empty : s.list.noMatch} />
       )}
       {foods !== undefined && foods.length > 0 && (
-        <ul className="meal-entries" aria-label={s.list.listLabel}>
+        <ul className={listClass} aria-label={s.list.listLabel}>
           {foods.map((food) => (
             <FoodRow key={food.id} food={food} summary={summaryOf(data?.summary ?? new Map(), food.id)} />
           ))}
         </ul>
       )}
       {data?.anySymptomsAfter === true && (
-        <p className="t-meta food-caveat">
-          <span aria-hidden="true">ⓘ </span>
-          {s.evidence.caveat}
+        <p className={`${metaClass} flex gap-2`}>
+          <span className="flex-none">
+            <Icon name="info" size={20} />
+          </span>
+          <span>{s.evidence.caveat}</span>
         </p>
       )}
       <FoodUndoSnackbar />
@@ -91,19 +94,19 @@ function FoodRow({ food, summary }: { food: Food; summary: FoodSummary }) {
         );
   return (
     <li>
-      <Link to={`/progress/foods/${food.id}`} className="meal-entry__card">
-        <span className="food-row__head">
-          <span className="meal-entry__title">
+      <Link to={`/progress/foods/${food.id}`} className={entryCardClass}>
+        <span className="flex flex-wrap justify-between gap-2">
+          <span data-slot="entry-title" className="font-semibold">
             {food.brand === undefined ? food.name : `${food.name} · ${food.brand}`}
           </span>
           <ToleranceBadge tolerance={food.tolerance} />
         </span>
-        <span className="t-meta">
+        <span className={metaClass}>
           {s.list.summary(summary.n, summary.m)}
           {summary.n > 0 && summary.n < 3 && ` · ${s.list.tooFew}`}
         </span>
         {(last !== undefined || food.hiddenAt !== undefined) && (
-          <span className="t-meta">
+          <span className={metaClass}>
             {[
               last === undefined ? undefined : s.list.lastEaten(last),
               food.hiddenAt === undefined ? undefined : s.list.hidden,

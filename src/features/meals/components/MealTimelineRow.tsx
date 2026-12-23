@@ -8,6 +8,8 @@ import type { Meal } from '../../../domain/schemas/meal';
 import { Sheet } from '../../../ui/Sheet';
 import { mealStrings as s } from '../strings';
 import { formatAmount } from './format';
+import { buttonClass, entryCardClass, iconButtonClass, metaClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export const itemsLine = (meal: Meal) =>
   meal.items.map((item) => `${item.foodName} ${formatAmount(item.quantity, item.unit)}`).join(' · ');
@@ -29,34 +31,34 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
   const notes = useLiveQuery(async () => (await repos.alerts.listForMeal(meal)).length, [repos.alerts, meal]) ?? 0;
   const type = s.mealType[meal.mealType];
   return (
-    <li className="meal-entry">
-      <Link to={`/log/meal/${meal.id}`} className="meal-entry__card">
-        <span className="meal-entry__title">
+    <li className="flex items-start gap-2">
+      <Link to={`/log/meal/${meal.id}`} className={entryCardClass}>
+        <span data-slot="entry-title" className="font-semibold">
           {mealTime(meal, env.locale)} · {type}
         </span>
         <span>{itemsLine(meal)}</span>
-        {notes > 0 && <span className="t-meta">{s.today.noteCount(notes)}</span>}
+        {notes > 0 && <span className={metaClass}>{s.today.noteCount(notes)}</span>}
       </Link>
       <button
         type="button"
-        className="ui-chip meal-entry__menu"
+        className={iconButtonClass}
         aria-label={s.today.actions(type)}
         onClick={() => setMenu(true)}
       >
-        <span aria-hidden="true">⋯</span>
+        <Icon name="more" />
       </button>
       <Sheet open={menu} title={type} closeLabel={s.item.close} onClose={() => setMenu(false)}>
-        <div className="meal-chip-menu">
+        <div className="flex flex-col gap-2">
           <button
             type="button"
-            className="ui-button ui-button--secondary"
+            className={buttonClass('secondary')}
             onClick={() => navigate(`/log/meal/${meal.id}/edit`)}
           >
             {s.today.edit}
           </button>
           <button
             type="button"
-            className="ui-button ui-button--secondary"
+            className={buttonClass('secondary')}
             onClick={() => navigate(`/log/meal/new?repeat=${meal.id}`)}
           >
             {s.today.logAgain}
@@ -65,7 +67,7 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
             <button
               key={item.id}
               type="button"
-              className="ui-button ui-button--secondary"
+              className={buttonClass('secondary')}
               onClick={() => navigate(item.path(meal.id))}
             >
               {item.label}
@@ -73,7 +75,7 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
           ))}
           <button
             type="button"
-            className="ui-button ui-button--text"
+            className={buttonClass('text')}
             onClick={() => {
               setMenu(false);
               onDelete(meal);

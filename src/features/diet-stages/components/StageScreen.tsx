@@ -13,18 +13,19 @@ import { StageAbout } from './StageAbout';
 import { StageHistory } from './StageHistory';
 import { StageUndoSnackbar } from './StageUndoSnackbar';
 import { stageShortLabel } from './stage-labels';
+import { buttonClass, cardClass, labelClass, metaClass } from '../../../ui/classes';
 
 function CurrentStageCard({ entry }: { entry: DietStageEntry }) {
   const { clock } = useServices();
   const navigate = useNavigate();
   return (
-    <section aria-labelledby="stage-current-heading" className="stage-current">
-      <h2 id="stage-current-heading" className="t-title">
+    <section aria-labelledby="stage-current-heading" className="flex flex-col gap-3">
+      <h2 id="stage-current-heading" className="text-title">
         {s.screen.currentHeading}
       </h2>
-      <div className="stage-card">
-        <p className="t-label">{stageShortLabel(entry.stageCode)}</p>
-        <p className="t-meta">{sinceLine(entry, clock.now(), clock.tz())}</p>
+      <div className={`${cardClass} flex flex-col gap-2`}>
+        <p className={labelClass}>{stageShortLabel(entry.stageCode)}</p>
+        <p className={metaClass}>{sinceLine(entry, clock.now(), clock.tz())}</p>
         <p>{s.stage.description[entry.stageCode]}</p>
         <Disclosure summary={s.screen.aboutThisStage}>
           <StageAbout code={entry.stageCode} showDescription={false} />
@@ -32,7 +33,7 @@ function CurrentStageCard({ entry }: { entry: DietStageEntry }) {
       </div>
       <button
         type="button"
-        className="ui-button ui-button--primary stage-wide-button"
+        className={buttonClass('primary')}
         onClick={() => navigate('/progress/stage/change')}
       >
         {s.screen.changeStage}
@@ -53,7 +54,7 @@ export function StageScreen() {
           <EmptyState
             message={s.screen.empty}
             action={
-              <button type="button" className="ui-button ui-button--primary" onClick={() => setSetting(true)}>
+              <button type="button" className={buttonClass('primary')} onClick={() => setSetting(true)}>
                 {s.screen.setStage}
               </button>
             }
@@ -67,7 +68,7 @@ export function StageScreen() {
           <StageHistory entries={history} />
         </>
       )}
-      <p className="t-meta stage-footer">{s.screen.footer}</p>
+      <p className={`${metaClass} mt-2`}>{s.screen.footer}</p>
       <StageUndoSnackbar />
     </ProgressFrame>
   );

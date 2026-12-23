@@ -23,7 +23,7 @@ export function SetupLayout({ step, heading, intro, children, onNext, onSkip, ne
   const navigate = useNavigate();
   const progress = s.layout.step(step, SETUP_STEP_COUNT);
   return (
-    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter) [&>.ui-sticky-save]:mt-auto">
+    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button type="button" className={buttonClass('text')} onClick={() => navigate(previousSetupPath(step))}>
           ‹ {s.layout.back}

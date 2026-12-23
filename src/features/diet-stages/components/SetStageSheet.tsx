@@ -7,6 +7,7 @@ import { useToday } from '../../_shared';
 import { LocalDateField } from '../../profile';
 import { dietStageStrings as s } from '../strings';
 import { StagePicker } from './StagePicker';
+import { buttonClass, metaClass } from '../../../ui/classes';
 
 /** Empty-state "Set stage" (AC5): picker + Since date → `DietStageService.setInitialStage` (AC4). */
 export function SetStageSheet({ open, onClose }: { open: boolean; onClose(): void }) {
@@ -31,10 +32,10 @@ export function SetStageSheet({ open, onClose }: { open: boolean; onClose(): voi
       <SaveErrorBanner failures={failures} />
       <StagePicker value={code} onChange={setCode} />
       <LocalDateField label={s.setSheet.since} value={since} max={today} onChange={setSince} />
-      {code === undefined && <p className="t-meta">{s.setSheet.pickFirst}</p>}
+      {code === undefined && <p className={metaClass}>{s.setSheet.pickFirst}</p>}
       <button
         type="button"
-        className="ui-button ui-button--primary stage-wide-button"
+        className={buttonClass('primary')}
         disabled={code === undefined}
         onClick={() => void save()}
       >

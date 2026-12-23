@@ -20,7 +20,9 @@ function TileStatus({ Status }: { Status: ComponentType }) {
 export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
   const navigate = useNavigate();
   const modules = useEnabledModules();
-  const tiles: AddSheetTile[] = modules.flatMap((module) => module.addSheetTiles ?? []).sort((a, b) => a.order - b.order);
+  const tiles: AddSheetTile[] = modules
+    .flatMap((module) => module.addSheetTiles ?? [])
+    .sort((a, b) => a.order - b.order);
   const repeats: AddSheetRepeatContribution[] = modules
     .flatMap((module) => module.addSheetRepeat ?? [])
     .sort((a, b) => a.order - b.order);
@@ -32,7 +34,8 @@ export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
           <button
             key={tile.id}
             type="button"
-            className="app-quick-add__tile flex min-h-22 cursor-pointer items-center gap-3 rounded-panel border border-input bg-card px-4 py-2 hover:bg-secondary"
+            data-slot="quick-add-tile"
+            className="flex min-h-22 cursor-pointer items-center gap-3 rounded-panel border border-input bg-card px-4 py-2 hover:bg-secondary"
             onClick={() => {
               onClose();
               tile.open((path) => navigate(path));
@@ -44,7 +47,7 @@ export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
           </button>
         ))}
       </div>
-      <div className="mt-3" data-slot="quick-add-repeat">
+      <div data-slot="quick-add-repeat">
         {open &&
           repeats.map((repeat) => {
             const Repeat = repeat.component as ComponentType<{ onClose(): void }>;

@@ -4,6 +4,7 @@ import { useImportPreview } from '../hooks/useImportPreview';
 import { dataTransferStrings as s } from '../strings';
 import { RestorePreviewSheet } from './RestorePreviewSheet';
 import { RestoreStatus, useRestoreRunner } from './RestoreRunner';
+import { buttonClass } from '../../../ui/classes';
 
 export function WelcomeRestoreLink() {
   const preview = useImportPreview();
@@ -12,7 +13,7 @@ export function WelcomeRestoreLink() {
     <>
       <button
         type="button"
-        className="ui-button ui-button--text"
+        className={buttonClass('text')}
         disabled={runner.status.kind === 'running'}
         onClick={() => void preview.pick()}
       >

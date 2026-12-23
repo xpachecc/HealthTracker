@@ -8,6 +8,7 @@ import { Disclosure } from '../../../ui/Disclosure';
 import type { MealFormItem } from '../hooks/useMealDraft';
 import { mealStrings as s } from '../strings';
 import { formatQuantity } from './format';
+import { buttonClass, checkRowClass, fieldClass, labelClass } from '../../../ui/classes';
 
 export interface ItemMoreDetailsProps {
   item: MealFormItem;
@@ -35,40 +36,40 @@ export function ItemMoreDetails({ item, food, onChange }: ItemMoreDetailsProps) 
   };
   return (
     <Disclosure summary={s.item.moreDetails}>
-      <div className="meal-item__more">
-        <label htmlFor={ids.brand} className="t-label">
+      <div className="flex flex-col gap-2 py-2">
+        <label htmlFor={ids.brand} className={labelClass}>
           {s.item.brand}
         </label>
         <input
           id={ids.brand}
-          className="profile-input"
+          className={fieldClass}
           maxLength={80}
           value={item.brand ?? ''}
           onChange={(e) => setOptional('brand', e.target.value)}
         />
-        <label htmlFor={ids.protein} className="t-label">
+        <label htmlFor={ids.protein} className={labelClass}>
           {s.item.protein}
         </label>
         <input
           id={ids.protein}
-          className="profile-input"
+          className={fieldClass}
           inputMode="decimal"
           placeholder={placeholder('protein')}
           value={item.proteinG ?? ''}
           onChange={(e) => setOptional('proteinG', gramsOrUndefined(e.target.value))}
         />
-        <label htmlFor={ids.fiber} className="t-label">
+        <label htmlFor={ids.fiber} className={labelClass}>
           {s.item.fiber}
         </label>
         <input
           id={ids.fiber}
-          className="profile-input"
+          className={fieldClass}
           inputMode="decimal"
           placeholder={placeholder('fiber')}
           value={item.fiberG ?? ''}
           onChange={(e) => setOptional('fiberG', gramsOrUndefined(e.target.value))}
         />
-        <label htmlFor={ids.fluid} className="meal-item__check">
+        <label htmlFor={ids.fluid} className={checkRowClass}>
           <input
             id={ids.fluid}
             type="checkbox"
@@ -80,7 +81,7 @@ export function ItemMoreDetails({ item, food, onChange }: ItemMoreDetailsProps) 
         {food !== undefined && food.deletedAt === undefined && (
           <button
             type="button"
-            className="ui-button ui-button--text"
+            className={buttonClass('text')}
             aria-pressed={food.isFavorite}
             onClick={() => void services.foods.setFavorite(food.id, !food.isFavorite).catch(() => undefined)}
           >

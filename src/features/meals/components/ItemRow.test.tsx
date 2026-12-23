@@ -91,7 +91,7 @@ describe('item fields (T11, AC10)', () => {
 
   it('stepper steps per unit: ¼ for cup, 10 for g; quick chip and typed "1/2" set the amount', async () => {
     await openWith([baseItem(), baseItem({ foodName: 'yogurt', unit: 'g', quantity: 100 })]);
-    const [cupRow, gramRow] = screen.getAllByRole('listitem').filter((li) => li.classList.contains('meal-item--row'));
+    const [cupRow, gramRow] = screen.getAllByRole('listitem').filter((li) => li.dataset.slot === 'meal-item');
     if (!cupRow || !gramRow) throw new Error('rows');
     await userEvent.click(within(cupRow).getByRole('button', { name: 'Increase amount' }));
     expect(within(cupRow).getByLabelText('Amount')).toHaveValue('1.25');

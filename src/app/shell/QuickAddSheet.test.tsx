@@ -65,12 +65,12 @@ describe('Quick-add sheet (AC18)', () => {
 
   it('renders no tiles when no enabled module contributes any (001)', async () => {
     await renderNav(await servicesWith([]));
-    expect(screen.getByRole('dialog').querySelectorAll('.app-quick-add__tile')).toHaveLength(0);
+    expect(screen.getByRole('dialog').querySelectorAll('[data-slot="quick-add-tile"]')).toHaveLength(0);
   });
 
   it('shows the 004 Meal and Drink tiles, the 005 Symptom tile and the 006 Check-in tile', async () => {
     await renderNav();
-    const tiles = [...screen.getByRole('dialog').querySelectorAll('.app-quick-add__tile')].map((tile) => tile.textContent);
+    const tiles = [...screen.getByRole('dialog').querySelectorAll('[data-slot="quick-add-tile"]')].map((tile) => tile.textContent);
     expect(tiles).toEqual(['Meal', 'Drink', 'Symptom', 'Check-in']);
   });
 
@@ -94,7 +94,7 @@ describe('Quick-add sheet (AC18)', () => {
     };
     await renderNav(await servicesWith([stub, flagged]));
 
-    const tiles = [...screen.getByRole('dialog').querySelectorAll('.app-quick-add__tile')].map((tile) => tile.textContent);
+    const tiles = [...screen.getByRole('dialog').querySelectorAll('[data-slot="quick-add-tile"]')].map((tile) => tile.textContent);
     expect(tiles).toEqual(['Meal', 'Symptom']);
     await userEvent.click(screen.getByRole('button', { name: 'Meal' }));
     expect(openMeal).toHaveBeenCalledTimes(1);

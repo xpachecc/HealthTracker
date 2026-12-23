@@ -9,7 +9,7 @@ import { buttonClass, saveBarClass } from '../../../ui/classes';
 export function Welcome() {
   const navigate = useNavigate();
   return (
-    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter) [&>.ui-sticky-save]:mt-auto">
+    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
       <ScreenHeading name={s.screens.welcome} text={s.welcome.title} />
       <p>{s.welcome.intro}</p>
       <ul className="flex flex-col gap-3">
@@ -22,7 +22,7 @@ export function Welcome() {
           </li>
         ))}
       </ul>
-      <div className={`ui-sticky-save ${saveBarClass} flex flex-col gap-2`}>
+      <div className={`${saveBarClass} flex flex-col gap-2`}>
         <button type="button" className={buttonClass('primary')} onClick={() => navigate(SETUP_STEP_PATHS[0])}>
           {s.welcome.getStarted}
         </button>

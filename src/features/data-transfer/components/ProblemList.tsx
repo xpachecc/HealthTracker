@@ -3,20 +3,21 @@
 import type { ImportProblem } from '../../../domain/merge/validate';
 import { Disclosure } from '../../../ui/Disclosure';
 import { dataTransferStrings as s } from '../strings';
+import { listClass, metaClass } from '../../../ui/classes';
 
 export function ProblemList({ problems, count }: { problems: readonly ImportProblem[]; count: number }) {
   return (
     <>
       <p role="alert">{s.restore.problems(count)}</p>
       <Disclosure summary={s.restore.showDetails}>
-        <ul className="data-problem-list">
+        <ul className={listClass}>
           {problems.map((problem, index) => (
-            <li key={index} className="t-meta">
+            <li key={index} className={metaClass}>
               {[problem.table, problem.rowId ?? '–', problem.path || '–', problem.rule].join(' · ')}
             </li>
           ))}
         </ul>
-        {count > problems.length && <p className="t-meta">{s.restore.moreProblems(problems.length, count)}</p>}
+        {count > problems.length && <p className={metaClass}>{s.restore.moreProblems(problems.length, count)}</p>}
       </Disclosure>
     </>
   );

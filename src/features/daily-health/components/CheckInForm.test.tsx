@@ -60,7 +60,7 @@ describe('T4 — scales (AC4)', () => {
     await user.click(within(pain).getByRole('radio', { name: /^3,/ }));
     await user.click(within(screen.getByRole('radiogroup', { name: 'Overall' })).getByRole('radio', { name: /^6,/ }));
     await waitFor(async () => expect(await stored()).toMatchObject({ pain: 3, overall: 6 }), { timeout: 2000 });
-    const painPicker = pain.closest('.ui-scale') as HTMLElement;
+    const painPicker = pain.closest('[data-slot="scale"]') as HTMLElement;
     await user.click(within(painPicker).getByRole('button', { name: 'Clear' }));
     expect(within(pain).queryByRole('radio', { checked: true })).toBeNull();
     await waitFor(async () => expect((await stored())?.pain).toBeUndefined(), { timeout: 2000 });

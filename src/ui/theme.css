@@ -103,6 +103,9 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
   input:is([type='checkbox'], [type='radio']) {
     flex: none;
     width: 24px;

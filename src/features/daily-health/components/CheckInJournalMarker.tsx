@@ -8,6 +8,7 @@ import type { LocalDateString } from '../../../domain/schemas/common';
 import { checkInPath } from '../routes';
 import { dailyHealthStrings as s } from '../strings';
 import type { CheckInRouteState } from './CheckInForm';
+import { buttonClass, chipClass } from '../../../ui/classes';
 
 function useOpenCheckIn(date: LocalDateString) {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ export function CheckInJournalMarker({ date }: { date: LocalDateString }) {
   const row = useLiveQuery(async () => (await repos.dailyHealth.getByLocalDate(date)) ?? null, [repos, date]);
   if (row === undefined || row === null) return null;
   return (
-    <button type="button" className="ui-button ui-button--text" onClick={open}>
+    <button type="button" className={buttonClass('text')} onClick={open}>
       {s.journal.marker} <span aria-hidden="true">✓</span>
     </button>
   );
@@ -29,7 +30,7 @@ export function CheckInJournalMarker({ date }: { date: LocalDateString }) {
 export function CheckInJournalAddEntry({ date }: { date: LocalDateString }) {
   const open = useOpenCheckIn(date);
   return (
-    <button type="button" className="ui-chip" onClick={open}>
+    <button type="button" className={chipClass()} onClick={open}>
       {s.journal.add}
     </button>
   );

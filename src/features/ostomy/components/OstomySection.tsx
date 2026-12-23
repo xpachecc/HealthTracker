@@ -17,6 +17,7 @@ import {
 } from '../../daily-health';
 import { useSettings } from '../../settings';
 import { ostomyStrings as s } from '../strings';
+import { fieldClass, fieldErrorClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 const CONSISTENCY_OPTIONS = OSTOMY_CONSISTENCY_CHIPS.map((value) => ({ value, label: s.consistency[value] }));
 
@@ -57,10 +58,10 @@ function VolumeField({
     }
   };
   return (
-    <label className="checkin-field">
-      <span className="t-label">{s.section.volume(s.unit[unit])}</span>
+    <label className={fieldGroupClass}>
+      <span className={labelClass}>{s.section.volume(s.unit[unit])}</span>
       <input
-        className="profile-input"
+        className={fieldClass}
         inputMode="decimal"
         aria-invalid={invalid}
         value={shown}
@@ -71,7 +72,7 @@ function VolumeField({
         }}
       />
       {invalid && (
-        <span className="ui-field-error" role="alert">
+        <span className={fieldErrorClass} role="alert">
           {s.section.checkValue}
         </span>
       )}
@@ -94,7 +95,7 @@ export function OstomySection({ values, set }: CheckInSectionProps) {
         max={DAILY_HEALTH_LIMITS.emptyingsMax}
         step={1}
       />
-      <span className="t-label">{s.section.output}</span>
+      <span className={labelClass}>{s.section.output}</span>
       <ToggleChips
         label={s.section.output}
         options={CONSISTENCY_OPTIONS}
