@@ -25,7 +25,7 @@ styles 15 KB at most, scripts 5 KB more at most.
       in regular Chrome.
 - [x] **1.2** Before changing any style, save screenshots of every route and sheet in light and dark, with made-up
       data, outside the repository.
-- [ ] **1.3** (packages added; the iPhone check is open) Add `tailwindcss` and `@hugeicons/core-free-icons` to `dependencies`, so the licenses screen lists them,
+- [x] **1.3** Add `tailwindcss` and `@hugeicons/core-free-icons` to `dependencies`, so the licenses screen lists them,
       and `@tailwindcss/vite` to `devDependencies`. Use exact versions. Confirm with the user that their iPhone runs iOS 16.4 or later.
 - [x] **1.4** Create `src/ui/theme.css` with layers in this order: theme, base, legacy, components, utilities. Import
       the four old files into `legacy`. Without the layer, old rules such as `p { margin: 0 }` beat every new class.
@@ -55,26 +55,26 @@ styles 15 KB at most, scripts 5 KB more at most.
 **Files:** `src/ui/*.tsx`, `src/ui/button.ts`, `field.ts`, and `card.ts` (new), `src/ui/icons/*`, `src/ui/Icon.tsx`,
 `scripts/gen-licenses.mjs`
 
-- [ ] **2.1** Create small functions that return the class names for buttons (primary, secondary, text, danger), chips,
+- [x] **2.1** Create small functions that return the class names for buttons (primary, secondary, text, danger), chips,
       fields, and cards, copied from the preset. Use 48 px minimum height, 56 px for main actions, 16 px text, a solid
       3 px focus ring, and logical spacing (`ps-`, `pe-`) for later right-to-left support. They return names only, so
       existing buttons keep their `ref`.
-- [ ] **2.2** Restyle `Sheet`, `Snackbar`, `StickySaveBar`, `Disclosure`, `EmptyState`, `ListRow`, `SaveErrorBanner`, and
+- [x] **2.2** Restyle `Sheet`, `Snackbar`, `StickySaveBar`, `Disclosure`, `EmptyState`, `ListRow`, `SaveErrorBanner`, and
       `DateTimeField`. Change class names only, not behavior.
-- [ ] **2.3** Restyle `ScalePicker`, `SegmentedControl`, `UnitPicker`, `PrepPicker`, `PercentEatenPicker`, and
+- [x] **2.3** Restyle `ScalePicker`, `SegmentedControl`, `UnitPicker`, `PrepPicker`, `PercentEatenPicker`, and
       `QuantityInput`. Keep the check mark and bold text on the selected option.
-- [ ] **2.4** Restyle `BottomNav` and `AddButton`. Keep the 3 px marker on the current tab and 14 px labels.
-- [ ] **2.5** Restyle `AlertCard`. Stage notes stay blue and care notices stay plum, with their left rules.
-- [ ] **2.6** Replace the 8 icon files with Hugeicons versions. Add icons for the decorative symbols `✕ ⋯ ▾ ▴ ⓘ ♡` in
+- [x] **2.4** Restyle `BottomNav` and `AddButton`. Keep the 3 px marker on the current tab and 14 px labels.
+- [x] **2.5** Restyle `AlertCard`. Stage notes stay blue and care notices stay plum, with their left rules.
+- [x] **2.6** Replace the 8 icon files with Hugeicons versions. Add icons for the decorative symbols `✕ ⋯ ▾ ▴ ⓘ ♡` in
       components. Leave symbols that are part of the wording in `strings.ts`, such as "Favorites ★" (FR-2).
-- [ ] **2.7** Add shadcn's MIT notice to the licenses list, because its styles are copied and not installed.
-- [ ] **2.8** Test: each selected chip, scale value, and segment has a check mark, and the current tab has its marker.
+- [x] **2.7** Add shadcn's MIT notice to the licenses list, because its styles are copied and not installed.
+- [x] **2.8** Test: each selected chip, scale value, and segment has a check mark, and the current tab has its marker.
 
 **Checks**
-- [ ] The existing tests in `src/ui/` pass with no edits
-- [ ] Closing a sheet returns focus to the button that opened it, and arrow keys still move through a scale
-- [ ] No red appears in `ScalePicker` at any value
-- [ ] `bash scripts/check.sh all` passes
+- [x] The existing tests in `src/ui/` pass with no edits
+- [x] Closing a sheet returns focus to the button that opened it, and arrow keys still move through a scale
+- [x] No red appears in `ScalePicker` at any value
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commits.
 
@@ -239,3 +239,13 @@ for each component stay as they are.
   - Added `test/e2e/theme.spec.ts` for the Light, Dark, and System check.
   - `router.test.tsx` ("remembers the choice") failed once when three suites ran together, then passed 3 times alone and
     in a full run. It checks a saved value right after the page changes, without waiting. Not caused by the restyle.
+- 2026-12-23: The user confirmed their iPhone runs iOS 16.4 or later (1.3).
+- 2026-12-23, during phase 2:
+  - 2.1: the class functions are in one file, `src/ui/classes.ts`, instead of three. They leave out the preset's color
+    fade, because half-faded labels failed the contrast check.
+  - 2.6: `scripts/gen-icons.mjs` writes the icon files (12 icons). Symbols inside feature screens are replaced when
+    phases 3 to 5 restyle each screen.
+  - `MealForm.tsx` found the Save button by its old class name, so focus missed it. `StickySaveBar` now has `saveRef`.
+  - 2.8: the new tests are in `src/ui/selected-state.test.tsx`. No existing test was edited.
+  - `privacy-urls.spec.ts` ("stage change, note") can fail by timing: once the "saved" message shows, two elements match
+    its "status" lookup. With a 0.4 s wait it also fails on the old build, so the restyle didn't cause it.

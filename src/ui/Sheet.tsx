@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode, type TouchEvent } from 'react';
+import { buttonClass } from './classes';
 
 export interface SheetProps {
   open: boolean;
@@ -9,7 +10,8 @@ export interface SheetProps {
 }
 
 const SWIPE_CLOSE_PX = 80;
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
  * Bottom sheet (UX §3.5, §8): modal dialog; focus moves to the title on open, is trapped inside, and returns to the
@@ -71,23 +73,34 @@ export function Sheet({ open, title, closeLabel, onClose, children }: SheetProps
   };
 
   return (
-    <div className="ui-sheet-layer">
-      <div className="ui-sheet-scrim" data-testid="sheet-scrim" onClick={onClose} aria-hidden="true" />
+    <div className="fixed inset-0 z-20 flex items-end justify-center">
+      <div
+        className="absolute inset-0 animate-fade bg-scrim"
+        data-testid="sheet-scrim"
+        onClick={onClose}
+        aria-hidden="true"
+      />
       <div
         ref={panelRef}
-        className="ui-sheet"
+        className="relative max-h-[90dvh] w-full max-w-content animate-sheet overflow-y-auto rounded-t-panel bg-card px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] text-foreground shadow-xl motion-reduce:animate-fade"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="ui-sheet__handle" data-testid="sheet-handle" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-hidden="true">
-          <span className="ui-sheet__grip" />
+        <div
+          className="flex justify-center py-3"
+          data-testid="sheet-handle"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          aria-hidden="true"
+        >
+          <span className="h-1 w-10 rounded-full bg-input" />
         </div>
-        <h2 id={titleId} ref={titleRef} className="ui-sheet__title t-title" tabIndex={-1}>
+        <h2 id={titleId} ref={titleRef} className="mb-4 text-title" tabIndex={-1}>
           {title}
         </h2>
-        <div className="ui-sheet__body">{children}</div>
-        <button type="button" className="ui-button ui-button--secondary ui-sheet__close" onClick={onClose}>
+        <div className="mb-4">{children}</div>
+        <button type="button" className={`${buttonClass('secondary')} w-full`} onClick={onClose}>
           {closeLabel}
         </button>
       </div>

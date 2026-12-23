@@ -53,11 +53,11 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [saving, setSaving] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
-  const saveBarRef = useRef<HTMLDivElement>(null);
+  const saveRef = useRef<HTMLButtonElement>(null);
 
   // Runs after the heading's own focus effect (children first), so focus ends on Save.
   useEffect(() => {
-    if (focusSave) saveBarRef.current?.querySelector<HTMLButtonElement>('.ui-button--primary')?.focus();
+    if (focusSave) saveRef.current?.focus();
     // Only when the form opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -152,8 +152,9 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
       {banner}
       <MealItems form={form} update={update} showErrors={attempted} focusRequest={focusRequest} />
       <MealNotesField value={form.notes ?? ''} onChange={(notes) => change({ ...form, notes })} />
-      <div ref={saveBarRef}>
+      <div>
         <StickySaveBar
+          saveRef={saveRef}
           label={mode.kind === 'edit' ? s.form.saveChanges : s.form.save(form.items.length)}
           onSave={() => void save()}
           disabledReason={disabledReason}

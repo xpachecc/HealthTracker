@@ -40,6 +40,7 @@
   --color-destructive: var(--danger);
   --color-destructive-foreground: var(--on-danger);
   --color-ring: var(--focus);
+  --color-scrim: var(--scrim);
   --color-info: var(--info-bg);
   --color-info-foreground: var(--info-fg);
   --color-info-border: var(--info-border);
@@ -48,7 +49,45 @@
   --color-care-border: var(--care-border);
   --radius-control: var(--radius-input);
   --radius-panel: var(--radius-card);
+  --radius-note: 14px;
   --shadow-panel: var(--shadow-card);
+  /* Darker on hover in both themes, so button text keeps its contrast. */
+  --color-primary-hover: color-mix(in oklab, var(--primary) 90%, black);
+
+  /* Fixed control sizes (UX 3.4): px, so they never shrink below the minimum. */
+  --spacing-target: var(--target-min);
+  --spacing-action: var(--button-height);
+  --spacing-nav: var(--nav-height);
+  --container-content: var(--content-max);
+
+  /* Type styles from UX 3.2 */
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.125rem;
+  --text-display--font-weight: 600;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--font-weight: 600;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.5rem;
+  --text-heading--font-weight: 600;
+  --text-numeral: 2rem;
+  --text-numeral--line-height: 2.25rem;
+  --text-numeral--font-weight: 600;
+
+  --animate-fade: ui-fade var(--motion-duration) ease-out;
+  --animate-sheet: ui-slide-up var(--motion-duration) ease-out;
+}
+
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
 }
 
 /* Tailwind's reset removes browser defaults that plain elements here rely on: links must look like links, and text

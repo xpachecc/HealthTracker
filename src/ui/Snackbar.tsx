@@ -43,16 +43,20 @@ export function Snackbar({ message, actionLabel, onAction, onDismiss, durationMs
 
   return (
     <div
-      className="ui-snackbar"
+      className="fixed inset-x-4 bottom-[calc(var(--nav-height)+1rem+env(safe-area-inset-bottom,0px))] z-15 mx-auto flex max-w-content animate-fade items-center justify-between gap-4 rounded-panel bg-foreground px-4 py-2 text-background shadow-lg"
       role="status"
       onMouseEnter={pause}
       onMouseLeave={resume}
       onFocus={pause}
       onBlur={resume}
     >
-      <span className="ui-snackbar__message">{message}</span>
+      <span className="min-w-0 py-2">{message}</span>
       {actionLabel && onAction && (
-        <button type="button" className="ui-button ui-button--text" onClick={onAction}>
+        <button
+          type="button"
+          className="min-h-target min-w-target flex-none cursor-pointer rounded-control px-3 text-base font-semibold underline underline-offset-4"
+          onClick={onAction}
+        >
           {actionLabel}
         </button>
       )}

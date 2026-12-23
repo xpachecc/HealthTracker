@@ -1,5 +1,6 @@
 import { useId, useRef, type KeyboardEvent } from 'react';
 import { uiStrings } from './strings';
+import { labelClass, metaClass, scaleCellClass } from './classes';
 
 export type ScalePolarity = 'symptom' | 'positive';
 
@@ -32,7 +33,12 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
   const tabStop = value ?? 0;
 
   const onKeyDown = (event: KeyboardEvent, n: number) => {
-    const delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
+    const delta =
+      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+        ? 1
+        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+          ? -1
+          : 0;
     if (delta === 0) return;
     event.preventDefault();
     const next = Math.min(10, Math.max(0, n + delta));
@@ -42,21 +48,21 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
 
   return (
     <div className="ui-scale">
-      <div className="ui-scale__header">
-        <span id={labelId} className="t-label">
+      <div className="flex items-end justify-between gap-2">
+        <span id={labelId} className={labelClass}>
           {label}
         </span>
-        <span className="t-numeral-lg" aria-hidden="true">
+        <span className="text-numeral" aria-hidden="true">
           {value ?? ''}
         </span>
       </div>
-      <div className="ui-scale__anchors t-meta">
+      <div className={`${metaClass} mt-1 flex justify-between gap-2`}>
         <span>{low}</span>
         <span>{high}</span>
       </div>
-      <div className="ui-scale__grid" role="radiogroup" aria-labelledby={labelId}>
+      <div className="my-2 flex flex-col gap-2" role="radiogroup" aria-labelledby={labelId}>
         {ROWS.map((row, rowIndex) => (
-          <div key={rowIndex} className="ui-scale__row">
+          <div key={rowIndex} className="grid grid-cols-[repeat(auto-fit,minmax(max(48px,3.25rem),1fr))] gap-2">
             {row.map((n) => {
               const checked = value === n;
               return (
@@ -70,7 +76,7 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
                   aria-checked={checked}
                   aria-label={`${n}, ${wordFor(n).toLowerCase()}`}
                   tabIndex={n === tabStop ? 0 : -1}
-                  className={checked ? 'ui-scale__cell ui-scale__cell--checked' : 'ui-scale__cell'}
+                  className={scaleCellClass(checked)}
                   onClick={() => onChange(n)}
                   onKeyDown={(event) => onKeyDown(event, n)}
                 >
@@ -80,14 +86,14 @@ export function ScalePicker({ label, value, onChange, polarity, anchors }: Scale
               );
             })}
             {rowIndex === 1 && (
-              <button type="button" className="ui-scale__cell ui-scale__clear" onClick={() => onChange(undefined)}>
+              <button type="button" className={scaleCellClass()} onClick={() => onChange(undefined)}>
                 {uiStrings.clear}
               </button>
             )}
           </div>
         ))}
       </div>
-      <p className="ui-scale__readout t-meta" aria-live="polite">
+      <p className={metaClass} aria-live="polite">
         {value === undefined ? '' : `${value} · ${wordFor(value)}`}
       </p>
     </div>

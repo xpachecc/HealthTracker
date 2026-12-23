@@ -15,7 +15,7 @@ export function LiveRegionProvider({ children }: { children: ReactNode }) {
   return (
     <LiveRegionContext.Provider value={announce}>
       {children}
-      <div className="ui-visually-hidden" aria-live="polite" role="status" data-testid="live-region">
+      <div className="sr-only" aria-live="polite" role="status" data-testid="live-region">
         {message}
       </div>
     </LiveRegionContext.Provider>
