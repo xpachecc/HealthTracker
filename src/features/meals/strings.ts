@@ -44,7 +44,9 @@ export const mealStrings = {
     draftOffer: (time: string) => `Continue your meal from ${time}?`,
     continueDraft: 'Continue',
     startNew: 'Start new',
-    saveError: "Couldn't save just now. Your meal is kept as a draft — try Save again.",
+    timeInFuture: 'Time must not be in the future.',
+    saveError: (reason: string) =>
+      `Couldn't save just now. Your meal is kept as a draft — try Save again. Reason: ${reason}`,
     saved: (type: string, notes: number) =>
       notes === 0 ? `${type} saved.` : `${type} saved. ${notes} ${plural(notes, 'note', 'notes')} saved.`,
   },

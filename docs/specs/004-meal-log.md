@@ -295,7 +295,8 @@ seed version's value (user edits win; no extra field needed); soft-deleted seed 
 user changes the time and hasn't touched meal type, meal type re-defaults; once touched it never re-defaults. Drink
 mode forces `drink`. `domain/meals/default-meal-type.ts`.
 
-**B2 — Validation** (MealSchema; DATA_MODEL §3.5–3.6): 1–30 items; `eatenAt ≤ now + 5 min` (backdating unlimited);
+**B2 — Validation** (MealSchema; DATA_MODEL §3.5–3.6): 1–30 items; `eatenAt ≤ now + 5 min` (backdating unlimited; the
+form says "Time must not be in the future." and keeps Save off);
 `quantity` > 0 and ≤ 10,000; `percentEaten` ∈ {25, 50, 75, 100} from the UI (schema accepts int 0–100);
 `preparation` required, `preparationOther` required iff `other`; `proteinG`, `fiberG` ≥ 0; `mlPerUnit` rules per
 DM-004-3; notes ≤ 2,000; names ≤ 120, brand ≤ 80.

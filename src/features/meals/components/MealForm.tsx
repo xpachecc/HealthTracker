@@ -17,7 +17,7 @@ import { MealDraftOffer } from './MealDraftOffer';
 import { MealFormHeader } from './MealFormHeader';
 import { MealItems } from './MealItems';
 import { StagePromptHeader } from './StagePromptHeader';
-import { firstItemError, hasContent, toMealDraft, withEatenAt } from './meal-form-state';
+import { failureReason, firstItemError, hasContent, isInFuture, toMealDraft, withEatenAt } from './meal-form-state';
 import { buttonClass, fieldClass, fieldGroupClass, formClass, labelClass, noteClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
 
@@ -51,7 +51,7 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   const [form, setForm] = useState(initial);
   const [offerDraft, setOfferDraft] = useState(draft.draft !== undefined);
   const [attempted, setAttempted] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string>();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [saving, setSaving] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
@@ -80,7 +80,11 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   };
 
   const invalid = attempted ? firstItemError(form) : undefined;
-  const disabledReason = form.items.length === 0 ? s.form.addAtLeastOne : invalid?.error.message;
+  const disabledReason = form.items.length === 0
+      ? s.form.addAtLeastOne
+      : isInFuture(form.eatenAt, clock.now())
+        ? s.form.timeInFuture
+        : invalid?.error.message;
   const typeLabel = s.mealType[form.mealType];
   const title =
     mode.kind === 'edit' ? s.form.titleEdit(typeLabel) : form.drinkMode ? s.form.titleDrink : s.form.titleMeal;
@@ -104,10 +108,10 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
       announce(s.form.saved(typeLabel, result.alerts.length));
       if (returnTo === undefined) goBack();
       else navigate(returnTo, { replace: true, state: { loggedMealId: result.meal.id } satisfies MealLoggedState });
-    } catch {
+    } catch (error) {
       // The draft keeps the meal (AC45); no data is logged.
       draft.save(form);
-      setFailed(true);
+      setFailed(failureReason(error));
       setSaving(false);
     }
   };
@@ -139,9 +143,9 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
           }}
         />
       )}
-      {failed && (
+      {failed !== undefined && (
         <div className={noteClass} role="alert">
-          {s.form.saveError}
+          {s.form.saveError(failed)}
         </div>
       )}
       <MealFormHeader
