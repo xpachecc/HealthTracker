@@ -791,4 +791,4 @@ not data; the export envelope is versioned and all prior versions stay importabl
 | [0011](../adr/0011-pwa-update-and-migration-safety.md) | PWA update strategy and migration safety |
 | [0012](../adr/0012-api-key-storage-and-network-policy.md) | API key storage and network policy |
 | [0013](../adr/0013-reference-content-as-code.md) | Reference content as code; codes in the database |
-| [0015](../adr/0015-styling-with-tailwind-and-shadcn.md) | Styling with Tailwind and copied shadcn styles (not built yet) |
+| [0015](../adr/0015-styling-with-tailwind-and-shadcn.md) | Styling with Tailwind and copied shadcn styles |

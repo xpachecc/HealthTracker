@@ -37,6 +37,25 @@ GitHub Pages at https://xpachecc.github.io/HealthTracker/. `.github/workflows/de
 `main` after `npm test`. `.github/workflows/ci.yml` runs all checks, but only on pull requests. Each release is recorded
 in [`RELEASES.md`](RELEASES.md).
 
+## Styles and icons
+Styling uses Tailwind 4 with the look of shadcn preset `bMBtakqna` (ADR-0015). No shadcn or component package is
+installed.
+
+| File | Holds |
+|---|---|
+| `src/ui/tokens.css` | Colors for light and dark. `tokens.test.ts` checks their contrast |
+| `src/ui/typography.css` | Page defaults: font, focus ring, reduced motion |
+| `src/ui/theme.css` | The single style entry. Turns the tokens into Tailwind names |
+| `src/ui/controls.css` | Shared controls, such as buttons, chips, cards, and sheets (`c-` classes) |
+| `src/ui/classes.ts` | Functions and names that components use for those controls |
+
+- To add an icon, add it to the list in `scripts/gen-icons.mjs` and run that script. The icons are stored in the
+  project, so nothing is downloaded when the app runs.
+- Size limits for styles and scripts are in `scripts/check-size.test.ts`.
+- `src/ui/class-names.test.ts` fails if a class name from the old styles comes back.
+- `test/e2e/layout.spec.ts` checks every screen at 360 px wide, at 100% and 200% text.
+- Tests find elements by role or text first, then by `data-slot`, not by class name.
+
 ## Release flags
 `.env` sets `VITE_FLAG_EXERCISE`, `VITE_FLAG_GOALS`, `VITE_FLAG_REPORTS`, `VITE_FLAG_AI_NOTES` to `0`; `'1'` turns a
 module's code on at build time (`src/application/modules/feature-flags.ts`). `.env.test` keeps them off; a test that

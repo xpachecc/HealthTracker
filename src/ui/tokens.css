@@ -28,18 +28,10 @@
   --shadow-card:
     0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(10, 10, 10, 0.06);
 
-  /* Spacing (4-pt scale), shape, sizes — UX §3.3/§3.4 */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
+  /* Shape and sizes — UX §3.3/§3.4. Spacing uses Tailwind's 4 px steps. */
   --gutter: 16px;
   --radius-input: 16px;
   --radius-card: 19px;
-  --radius-sheet: 19px;
   --target-min: 48px;
   --nav-height: 64px;
   --button-height: 56px;

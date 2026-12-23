@@ -141,22 +141,22 @@ names, `docs/ux/000-app-ui.md`, `docs/platform/`, `docs/USER_GUIDE.md`
       `QuickAddSheet`, `ReactionTimelineRow`, `FoodsList`, `StageEntryEdit`, `StageBadge`, `RedFlagNotice`, and
       `CareTeamList` tests, plus `reaction-offline` and `checkin-offline`. Keep what each test proves, and list each
       change for the review.
-- [ ] **6.2** Delete the old style rules and the `legacy` layer.
+- [x] **6.2** Delete the old style rules and the `legacy` layer.
 - [x] **6.3** Test: a script fails if a class from the old files is still used in `src/`.
 - [ ] **6.4** Take the screenshots from 1.2 again and compare each pair by eye. Show them to the user for acceptance.
-- [ ] **6.5** Update old data safely: open the old build, add made-up entries, serve the new build at the same address,
+- [x] **6.5** Update old data safely: open the old build, add made-up entries, serve the new build at the same address,
       and confirm they still show. Restore a backup made in the old build. Then serve the old build again and confirm
       it reads the same entries (E4).
-- [ ] **6.6** Run the browser tests in WebKit too, at 390 and 360 px. No failures beyond the 8 found before the restyle
+- [x] **6.6** Run the browser tests in WebKit too, at 390 and 360 px. No failures beyond the 8 found before the restyle
       (listed in `docs/reviews/013-shadcn-restyle-impact.md`).
-- [ ] **6.7** Apply the design system changes below, and update the architecture, development, and user guides.
+- [x] **6.7** Apply the design system changes below, and update the architecture, development, and user guides.
 - [ ] **6.8** The user tries the build on their iPhone with made-up data: log a meal, a symptom, and a check-in, in
       light, dark, and Airplane Mode.
 
 **Checks**
 - [ ] The meal form is usable in under 30 seconds on the phone, timed by the user
-- [ ] Sizes are within the limits
-- [ ] `bash scripts/check.sh all` passes
+- [x] Sizes are within the limits
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commits. After release, publish the previous version again. It reads the same data.
 
@@ -267,3 +267,12 @@ for each component stay as they are.
     `FoodPicker` skips menu buttons by their empty text, because they now show an icon and not `⋯`. `StageBadge` no
     longer checks for the `▸` symbol, and now also checks that two stages look the same.
   - 6.3 is `src/ui/class-names.test.ts`.
+- 2026-12-23, during phase 6:
+  - 6.2: the pictures of all 45 screens in both themes are pixel for pixel the same before and after the old styles were
+    deleted. The first try was not: the build reordered a rule and cancelled the equal-width digits. That is fixed, and
+    `theme.spec.ts` now checks it.
+  - `typography.css` stays, with page defaults only. Its text styles are in `theme.css`.
+  - 6.5: checked in Chromium with made-up entries. The new build showed the same rows with the same database version, and
+    restored an old backup. The old build then read everything, including a meal added in the new build.
+  - Results: 2,042 unit tests and 162 Chromium tests pass. WebKit passes 153 and fails the same 8 as before the restyle.
+    Styles are 6.2 KB and scripts 243.7 KB (limits 15 and 244.1).

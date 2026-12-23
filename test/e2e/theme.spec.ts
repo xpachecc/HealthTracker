@@ -48,3 +48,9 @@ test('links inside text are underlined', async ({ page }) => {
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('link', { name: 'Details' }).first()).toHaveCSS('text-decoration-line', 'underline');
 });
+
+// The build once cancelled this by reordering the rule, and no other test noticed.
+test('digits have equal widths, so numbers line up', async ({ page }) => {
+  await completeOnboarding(page);
+  await expect(page.locator('body')).toHaveCSS('font-variant-numeric', 'tabular-nums');
+});
