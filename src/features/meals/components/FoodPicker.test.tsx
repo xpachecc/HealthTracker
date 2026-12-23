@@ -141,6 +141,16 @@ describe('adding foods', () => {
     expect(await test.repos.foods.findLiveByKey('custard', '')).toBeUndefined();
   });
 
+  it('a new food opens with "As is" chosen and saves on the first tap (AC12)', async () => {
+    await open();
+    await userEvent.type(screen.getByLabelText('Search or add a food'), 'custard');
+    await userEvent.click(screen.getByRole('button', { name: '+ Add “custard” as a new food' }));
+    expect(await screen.findByRole('button', { name: 'As is' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: /^Save meal/ }));
+    await waitFor(async () => expect(await test.db.meals.count()).toBe(1));
+    expect((await test.db.meals.toArray())[0]?.items[0]).toMatchObject({ foodName: 'custard', preparation: 'as_is' });
+  });
+
   it('a search result adds the food with its defaults', async () => {
     await open();
     await userEvent.type(screen.getByLabelText('Search or add a food'), 'water');

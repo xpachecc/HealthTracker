@@ -288,3 +288,6 @@ for each component stay as they are.
   - `ItemRow.test.tsx`: the default amount is now expected to read "✓ 1" instead of "1" (FR-6).
 - 2026-12-23, second review: PASS. Two side effects around the Save bar were fixed after it, with tests: Log again opened
   partly scrolled down, and at 200% text the bar could still cover a field in WebKit.
+- 2026-12-23, from the iPhone trial (6.8): the user could not save a meal with a new food, because no preparation was
+  chosen. New foods now start as "As is" (spec 004 AC12, Q-004-1). `item-defaults.test.ts` expects the new default,
+  `FoodPicker.test.tsx` has a new test, and `focus.spec.ts` now uses "Other" to get a refused Save.

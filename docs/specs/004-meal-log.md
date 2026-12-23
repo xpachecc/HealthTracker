@@ -65,8 +65,9 @@ their own listed constraints (D2) — without the app ever blocking, advising, o
   "Counts toward fluids", favorite.
 - [x] AC11: Given I choose preparation "Other", When I save without text, Then save is refused with "Describe the
   preparation"; with text, `preparation = 'other'` and `preparationOther` holds the text (≤ 60 chars).
-- [x] AC12: Given a brand-new food with no preparation chosen, When I tap Save, Then save is refused with the inline
-  reason "Choose how <food> was prepared" and focus moves to that item's preparation chips (see Open question Q-004-1).
+- [x] AC12: Given I add a brand-new food, When its item opens, Then "As is" is already chosen, its details are open so I
+  can change it, and Save works on the first tap (Q-004-1, changed 2026-12-23). An older draft with no preparation is
+  still refused with "Choose how <food> was prepared", and focus moves to that item's preparation chips.
 - [x] AC13: Given quantity 0, negative, > 10,000 or non-numeric, When I try to save, Then save is refused with an
   inline message on that item; quantities "1/2", "1.5", "¾" parse to 0.5, 1.5, 0.75.
 - [x] AC14: Given the food has `proteinGPerUnit = 6` and `defaultUnit = piece`, When I log 2 pieces and leave protein
@@ -267,8 +268,8 @@ confirmation (Q-004-2). No protein/fiber/ml values are seeded (privacy rule: nev
 | `nuts_mixed` † | Nuts, mixed | fat | oz · 1 | as_is | | regular | tree_nut, peanut, high_fiber |
 | `beans_whole` † | Beans, whole (e.g. black, kidney) | legume | cup · 0.5 | boiled | | regular | high_fiber, skin |
 
-Note: `eggs_scrambled.defaultPreparation` is left absent (scrambling isn't one of the codes); the user picks once and
-it becomes the last-used default. "—" = no default preparation.
+Note: `eggs_scrambled.defaultPreparation` is left absent (scrambling isn't one of the codes); the item starts as
+"As is" (§B3), and the user's choice becomes the last-used default. "—" = no default preparation.
 
 Seeding rules: `FoodSeedService.ensureSeeds()` runs in reconcile on `app.started` and after `import.completed`. For
 each seed row it looks up `foods` by `seedKey` **including soft-deleted rows**; missing → insert, unless a live
@@ -301,7 +302,7 @@ DM-004-3; notes ≤ 2,000; names ≤ 120, brand ≤ 80.
 
 **B3 — Item defaults when a food is added.** Look up the most recent live meal item for that food
 (`meals.listByFood(foodId)` → max `eatenAt`): copy preparation, preparationOther, quantity, unit, brand, percentEaten,
-isFluid. Else food defaults: `defaultPreparation` (may be absent → none selected), `defaultQuantity ?? 1`,
+isFluid. Else food defaults: `defaultPreparation ?? as_is`, `defaultQuantity ?? 1`,
 `defaultUnit`, `percentEaten` unset, `isFluid = isFluidDefault` (Drink mode forces `true`). Protein/fiber are never
 copied (placeholder only, AC14).
 
@@ -561,7 +562,7 @@ with 005). Module registry: `meals` (required) contributes routes, Quick-add til
 |---|---|---|---|
 | Q2 (grill) | Seed catalog content | spec 004 | **Proposed**: 52-row list above derived from D1; † rows by exclusion need confirmation (Q-004-2). |
 | Q5 (grill) | Constraints in v1 stage notes? | spec 004 | **Proposed yes**: separate `constraint.match` Alert, rule B8. |
-| Q-004-1 | **Conflict**: UX says preparation optional ("—"); DATA_MODEL says required. Kept required (data wins) + added `as_is` and smart defaults; a brand-new food needs one prep tap (already in UX's 7-tap path). Alternative: make `preparation` optional (DATA_MODEL change + `StageCheckInput` change). | User / architect | **Architect:** preparation stays required with `as_is` (DATA_MODEL §3.6); user may still reopen. |
+| Q-004-1 | **Conflict**: UX says preparation optional ("—"); DATA_MODEL says required. Kept required (data wins) + added `as_is` and smart defaults; a brand-new food needs one prep tap (already in UX's 7-tap path). Alternative: make `preparation` optional (DATA_MODEL change + `StageCheckInput` change). | User / architect | **Architect:** preparation stays required with `as_is` (DATA_MODEL §3.6); user may still reopen. **User decision 2026-12-23:** `as_is` is chosen automatically when a food has no preparation yet, because Save looked broken on the phone. |
 | Q-004-2 | Confirm the † "Regular" seed foods (raw apple, salad, raw carrots, whole-wheat bread, brown rice, popcorn, nuts, whole beans) and the isFluid choices (gelatin/ice pop = fluid; ice cream/pudding = not fluid). | User | |
 | Q-004-3 | Preparation modifiers (pureed → typical at Pureed; fried → Regular). Keep, drop, or extend (e.g. raw)? | User | Proposed: keep both |
 | Q-004-4 | Linear order puts Low-residue after Soft; refined bread at Soft yields a note. Acceptable, or should Low-residue be a branch with its own accept list? | User | Proposed: linear for v1 |

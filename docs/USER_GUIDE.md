@@ -62,8 +62,8 @@ Tap **+** (Add), then **Meal** or **Drink**. The time is now and the meal type f
   Other — Other asks you to describe it), amount (− / +, quick amounts ¼ ½ 1 1½ 2, or type "1/2" or "1.5"), unit (your
   4 most used, **More** for all 11), and how much you ate (¼ ½ ¾ All, or leave it empty). **More details** has brand,
   protein g, fiber g (if you saved them on the food, the app shows "≈ 12 g from your saved food" — nothing is saved
-  unless you type a number), **Counts toward fluids**, and **Add to favorites**. A new food needs a preparation before
-  you can save; the app tells you which item and moves you to it.
+  unless you type a number), **Counts toward fluids**, and **Add to favorites**. A new food starts as **As is**, so
+  change it if you cooked it another way.
 - **Stage and food notes:** if a food isn't typical for the diet stage you were on at that time, or matches something
   you listed under Foods to watch, a short note appears under the item ("Not typical for the Full liquid stage. …
   You can still save — it's kept as a note."). Notes never stop you from saving. Without a diet stage, the form shows

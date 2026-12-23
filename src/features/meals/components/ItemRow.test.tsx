@@ -117,7 +117,7 @@ describe('item fields (T11, AC10)', () => {
 });
 
 describe('preparation rules (T12 AC11, T13 AC12)', () => {
-  it('T13: a new food without preparation → Save refused with "Choose how custard was prepared" and focus on its chips', async () => {
+  it('T13: an older draft without preparation → Save refused with "Choose how custard was prepared" and focus on its chips', async () => {
     await openWith([baseItem()]);
     await userEvent.click(saveButton());
     expect(screen.getAllByText('Choose how custard was prepared').length).toBeGreaterThanOrEqual(1);

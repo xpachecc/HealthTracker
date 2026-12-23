@@ -51,7 +51,7 @@ describe('itemDefaults (B3)', () => {
     });
   });
 
-  it('without history: defaultQuantity ?? 1 and no preparation when the food has none', () => {
+  it('without history: defaultQuantity ?? 1 and "As is" when the food has no preparation', () => {
     const food = buildFood({
       defaultUnit: 'piece',
       defaultQuantity: undefined,
@@ -59,8 +59,7 @@ describe('itemDefaults (B3)', () => {
       isFluidDefault: false,
     });
     const result = itemDefaults(food, undefined, { drinkMode: false });
-    expect(result).toEqual({ quantity: 1, unit: 'piece', isFluid: false });
-    expect(result).not.toHaveProperty('preparation');
+    expect(result).toEqual({ preparation: 'as_is', quantity: 1, unit: 'piece', isFluid: false });
   });
 
   it("without history keeps the food's own brand", () => {

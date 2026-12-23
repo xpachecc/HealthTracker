@@ -235,9 +235,9 @@ Single row of five 64 × 52 cells, labels under: 1 Very easy · 2 Easy · 3 Mode
 
 #### `PrepPicker`
 Chips: **As is** · Raw · Boiled · Steamed · Baked · Fried · Grilled · Pureed · Other (spec 004 delta: "As is" first).
-Single-select; default = last prep for this food, else the food's default, else unset. Preparation is **required to
-save** (spec 004 Q-004-1, DATA_MODEL wins): an unset item shows "—" and Save is refused with "Choose how <food> was
-prepared" and focus on that item's chips. "Other" reveals a short text field ("Describe the preparation", ≤ 60 chars,
+Single-select; default = last prep for this food, else the food's default, else **As is** (spec 004 Q-004-1, user
+decision 2026-12-23). Preparation is still **required to save**: an older draft without one shows "—", and Save is
+refused with "Choose how <food> was prepared" and focus on that item's chips. "Other" reveals a short text field ("Describe the preparation", ≤ 60 chars,
 stored in `preparationOther`).
 
 #### `PercentEatenPicker`

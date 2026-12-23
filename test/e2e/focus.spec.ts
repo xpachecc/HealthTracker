@@ -74,8 +74,10 @@ for (const size of [100, 200]) {
     await page.getByLabel('Search or add a food').fill('zzz made-up food');
     await page.getByRole('button', { name: /as a new food/ }).click();
     const save = page.getByRole('button', { name: /^Save meal/ });
-    const chip = page.locator('[data-slot="meal-item"]').getByRole('button', { name: 'As is' });
+    const chip = page.locator('[data-slot="meal-item"]').getByRole('button', { name: 'As is', exact: true });
     await expect(chip).toBeVisible();
+    // "Other" needs a description, so Save is refused.
+    await page.getByRole('button', { name: 'Other', exact: true }).click();
     // Put the chip behind the bar, where a user can leave it by scrolling.
     await chip.evaluate((element) => {
       window.scrollBy(0, element.getBoundingClientRect().bottom - window.innerHeight + 4);

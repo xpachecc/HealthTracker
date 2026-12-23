@@ -1,5 +1,5 @@
-// One item of the meal (spec 004 AC10–AC15; UX §6.4): a collapsed summary that expands to the item fields. A new food
-// without a preparation opens expanded; a refused Save expands the row, shows its error and focuses its preparation
+// One item of the meal (spec 004 AC10–AC15; UX §6.4): a collapsed summary that expands to the item fields. A food just typed in
+// opens expanded, so its preparation is easy to change; a refused Save expands the row, shows its error and focuses its preparation
 // chips (AC12).
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { UnitUsage } from '../../../domain/meals/unit-chips';
@@ -15,6 +15,8 @@ import { Icon } from '../../../ui/Icon';
 
 export interface ItemRowProps {
   item: MealFormItem;
+  /** Opens the details when the row first appears. */
+  startOpen: boolean;
   food: Food | undefined;
   foodUsage: UnitUsage;
   globalUsage: UnitUsage;
@@ -38,6 +40,7 @@ export function summaryOf(item: MealFormItem): string {
 
 export function ItemRow({
   item,
+  startOpen,
   food,
   foodUsage,
   globalUsage,
@@ -47,7 +50,7 @@ export function ItemRow({
   onRemove,
   notes,
 }: ItemRowProps) {
-  const [open, setExpanded] = useState(item.preparation === undefined);
+  const [open, setExpanded] = useState(startOpen || item.preparation === undefined);
   const prepRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   // A refused Save that names this row keeps it open until the problem is fixed.

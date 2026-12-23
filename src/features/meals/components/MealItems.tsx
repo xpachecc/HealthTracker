@@ -25,19 +25,31 @@ export interface MealItemsProps {
 }
 
 export function MealItems({ form, update, showErrors, focusRequest }: MealItemsProps) {
-  const { addFood, addNew } = useAddFood(update, form.drinkMode);
+  const { addFood, addNew, newItemId } = useAddFood(update, form.drinkMode);
   const full = form.items.length >= MEAL_LIMITS.maxItems;
   return (
     <>
       <FoodSearch disabled={full} onPick={(food) => void addFood(food)} onAddNew={addNew} />
       {full && <p className={metaClass}>{s.add.limit}</p>}
       <RecentChips drinkMode={form.drinkMode} disabled={full} onPick={(food) => void addFood(food)} />
-      <ItemList form={form} update={update} showErrors={showErrors} focusRequest={focusRequest} />
+      <ItemList
+        form={form}
+        update={update}
+        showErrors={showErrors}
+        focusRequest={focusRequest}
+        newItemId={newItemId}
+      />
     </>
   );
 }
 
-function ItemList({ form, update, showErrors, focusRequest }: MealItemsProps) {
+function ItemList({
+  form,
+  update,
+  showErrors,
+  focusRequest,
+  newItemId,
+}: MealItemsProps & { newItemId: string | undefined }) {
   const { repos } = useServices();
   const usage = useUnitUsage();
   const { notes, loaded } = useItemNotes(form);
@@ -60,6 +72,7 @@ function ItemList({ form, update, showErrors, focusRequest }: MealItemsProps) {
           <ItemRow
             key={item.id}
             item={item}
+            startOpen={item.id === newItemId}
             food={item.foodId === undefined ? undefined : foods?.get(item.foodId)}
             foodUsage={(item.foodId === undefined ? undefined : usage.byFood.get(item.foodId)) ?? {}}
             globalUsage={usage.global}

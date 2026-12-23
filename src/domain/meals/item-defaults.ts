@@ -14,9 +14,11 @@ export type LastUsedItem = Pick<
   'preparation' | 'preparationOther' | 'quantity' | 'unit' | 'brand' | 'percentEaten' | 'isFluid'
 >;
 
+/** Used when nothing better is known, so Save works right away (Q-004-1). The user can change it. */
+export const FALLBACK_PREPARATION: Preparation = 'as_is';
+
 export interface ItemDefaults {
-  /** Absent = no preparation chosen yet (the user must pick one before Save). */
-  preparation?: Preparation;
+  preparation: Preparation;
   preparationOther?: string;
   quantity: number;
   unit: QuantityUnit;
@@ -47,7 +49,7 @@ export function itemDefaults(
           isFluid: lastItem.isFluid,
         }
       : {
-          preparation: food.defaultPreparation,
+          preparation: food.defaultPreparation ?? FALLBACK_PREPARATION,
           quantity: food.defaultQuantity ?? 1,
           unit: food.defaultUnit,
           brand: food.brand,
