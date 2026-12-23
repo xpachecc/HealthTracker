@@ -65,6 +65,7 @@
 }
 .settings-licenses {
   margin: 0;
+  list-style: disc;
   padding-left: var(--space-6);
 }
 
@@ -297,6 +298,7 @@
   margin: 0 0 var(--space-2);
 }
 .stage-tips ul {
+  list-style: disc;
   margin: var(--space-2) 0 0;
   padding-left: var(--space-6);
 }
@@ -346,18 +348,21 @@
   padding: 0 var(--space-3);
   border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   color: var(--text);
   text-decoration: none;
 }
 .stage-badge--empty {
   border: 1px dashed var(--border-strong);
   background: transparent;
+  box-shadow: none;
 }
 .stage-card {
   padding: var(--space-4);
-  border-radius: var(--radius-input);
-  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .stage-card p {
   margin: 0 0 var(--space-2);
@@ -439,7 +444,7 @@
 .meal-note {
   padding: var(--space-3);
   border-radius: var(--radius-input);
-  background: var(--surface-2);
+  background: var(--surface);
 }
 .meal-note--info {
   background: var(--info-bg);
@@ -768,7 +773,7 @@ button.meal-tile {
 }
 .data-delete-confirm {
   background: var(--danger);
-  color: var(--on-primary);
+  color: var(--on-danger);
 }
 .data-delete-confirm:disabled {
   opacity: 0.5;

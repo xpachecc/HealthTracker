@@ -1,0 +1,24 @@
+// Spec 013: the restyle may not make the app slow to download. Limits are gzip totals over dist/assets, set in
+// docs/plans/013-shadcn-restyle-plan.md. Before the restyle: 4.5 KB of styles and 239.1 KB of scripts.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { describe, expect, it } from 'vitest';
+import { dist, listDist, skipWithoutDist } from './build-output';
+
+const KB = 1000;
+const LIMITS = { css: 15 * KB, js: 244.1 * KB };
+
+const gzipTotal = (extension: string) => {
+  const files = listDist()
+    .filter((file) => file.startsWith('assets/') && file.endsWith(`.${extension}`))
+    .sort();
+  expect(files.length).toBeGreaterThan(0);
+  return gzipSync(Buffer.concat(files.map((file) => readFileSync(join(dist, file))))).length;
+};
+
+describe.skipIf(skipWithoutDist)('download size (spec 013)', () => {
+  it.each(['css', 'js'] as const)('%s stays within its limit', (extension) => {
+    expect(gzipTotal(extension)).toBeLessThanOrEqual(LIMITS[extension]);
+  });
+});

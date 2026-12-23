@@ -20,33 +20,33 @@ styles 15 KB at most, scripts 5 KB more at most.
 `src/ui/tokens.test.ts` (new), `scripts/check-size.test.ts` (new), `scripts/check.sh`, `.github/workflows/ci.yml`,
 `playwright.config.ts`
 
-- [ ] **1.1** Install Playwright's Chromium and WebKit on this Mac (a download, so ask first). Run
+- [x] **1.1** Install Playwright's Chromium and WebKit on this Mac (a download, so ask first). Run
       `bash scripts/check.sh all` on the unchanged app and record the result, including the 2 export tests that fail
       in regular Chrome.
-- [ ] **1.2** Before changing any style, save screenshots of every route and sheet in light and dark, with made-up
+- [x] **1.2** Before changing any style, save screenshots of every route and sheet in light and dark, with made-up
       data, outside the repository.
-- [ ] **1.3** Add `tailwindcss` and `@hugeicons/core-free-icons` to `dependencies`, so the licenses screen lists them,
+- [ ] **1.3** (packages added; the iPhone check is open) Add `tailwindcss` and `@hugeicons/core-free-icons` to `dependencies`, so the licenses screen lists them,
       and `@tailwindcss/vite` to `devDependencies`. Use exact versions. Confirm with the user that their iPhone runs iOS 16.4 or later.
-- [ ] **1.4** Create `src/ui/theme.css` with layers in this order: theme, base, legacy, components, utilities. Import
+- [x] **1.4** Create `src/ui/theme.css` with layers in this order: theme, base, legacy, components, utilities. Import
       the four old files into `legacy`. Without the layer, old rules such as `p { margin: 0 }` beat every new class.
       Limit Tailwind's scan to `src/`, so text in `docs/` and `inputs/` adds no styles.
-- [ ] **1.5** Map Tailwind's color, radius, and shadow names to the app's tokens. Define `dark:` to follow both the
+- [x] **1.5** Map Tailwind's color, radius, and shadow names to the app's tokens. Define `dark:` to follow both the
       system setting and `data-theme`, as `tokens.css` does. Don't define `--font-heading` in the theme, because
       `typography.css` already uses that name.
-- [ ] **1.6** Change the values in `tokens.css` to the table in "Design system changes" below. Add `--on-danger` and
+- [x] **1.6** Change the values in `tokens.css` to the table in "Design system changes" below. Add `--on-danger` and
       `--shadow-card`.
-- [ ] **1.7** Change `theme_color` and `background_color` in `vite.config.ts` to match.
-- [ ] **1.8** Test: `tokens.test.ts` reads both themes and calculates contrast: text at least 4.5:1, control borders
+- [x] **1.7** Change `theme_color` and `background_color` in `vite.config.ts` to match.
+- [x] **1.8** Test: `tokens.test.ts` reads both themes and calculates contrast: text at least 4.5:1, control borders
       and focus ring at least 3:1. It also fails if the two dark blocks differ.
-- [ ] **1.9** Test: `check-size.test.ts` fails when the built styles or scripts pass the limits above. Add it to the
+- [x] **1.9** Test: `check-size.test.ts` fails when the built styles or scripts pass the limits above. Add it to the
       build step in `scripts/check.sh` and `ci.yml` together.
 
 **Checks**
-- [ ] Changing `--border-strong` to `#e5e5e5` makes the contrast test fail (then undo it)
-- [ ] Light, Dark, and System each show the right colors, including after a reload
-- [ ] The security policy, bundled URL, and offline checks pass, and their files are unchanged
-- [ ] No font file is in `dist/`
-- [ ] `bash scripts/check.sh all` passes
+- [x] Changing `--border-strong` to `#e5e5e5` makes the contrast test fail (then undo it)
+- [x] Light, Dark, and System each show the right colors, including after a reload
+- [x] The security policy, bundled URL, and offline checks pass, and their files are unchanged
+- [x] No font file is in `dist/`
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commits. No stored data is involved.
 
@@ -147,7 +147,8 @@ names, `docs/ux/000-app-ui.md`, `docs/platform/`, `docs/USER_GUIDE.md`
 - [ ] **6.5** Update old data safely: open the old build, add made-up entries, serve the new build at the same address,
       and confirm they still show. Restore a backup made in the old build. Then serve the old build again and confirm
       it reads the same entries (E4).
-- [ ] **6.6** Run the browser tests in WebKit too, at 390 and 360 px.
+- [ ] **6.6** Run the browser tests in WebKit too, at 390 and 360 px. No failures beyond the 8 found before the restyle
+      (listed in `docs/reviews/013-shadcn-restyle-impact.md`).
 - [ ] **6.7** Apply the design system changes below, and update the architecture, development, and user guides.
 - [ ] **6.8** The user tries the build on their iPhone with made-up data: log a meal, a symptom, and a check-in, in
       light, dark, and Airplane Mode.
@@ -225,3 +226,16 @@ for each component stay as they are.
 
 ## Changes to this plan
 - 2026-12-23: First draft
+- 2026-12-23: From the readiness check: compare screenshots after every phase, and measure WebKit against the 8
+  failures found on the unchanged app (6.6).
+- 2026-12-23, during phase 1:
+  - 1.1: with Playwright's own Chromium, all 80 tests pass. The 2 export failures came from using regular Chrome.
+  - 1.4: Tailwind's reset removed link underlines, list bullets, and borders on unstyled text boxes. `theme.css` and
+    `app.css` restore them, and `theme.spec.ts` checks that links are underlined.
+  - 1.6: the stage badge, stage card, and meal note now use `--surface`, because `--surface-2` matches the new light
+    background.
+  - Tailwind's comment banner holds a web address, which the URL check refuses. The build removes the address and the
+    check is unchanged. The licenses screen lists Tailwind.
+  - Added `test/e2e/theme.spec.ts` for the Light, Dark, and System check.
+  - `router.test.tsx` ("remembers the choice") failed once when three suites ran together, then passed 3 times alone and
+    in a full run. It checks a saved value right after the page changes, without waiting. Not caused by the restyle.

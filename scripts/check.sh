@@ -11,7 +11,7 @@
 LINT="npm run lint && npm run lint:copy"
 TYPES="npm run typecheck"
 TESTS="npm test"
-BUILD="npm run build && REQUIRE_DIST=1 npx vitest run scripts/check-sw.test.ts scripts/check-csp.test.ts scripts/check-bundle-urls.test.ts"
+BUILD="npm run build && REQUIRE_DIST=1 npx vitest run scripts/check-sw.test.ts scripts/check-csp.test.ts scripts/check-bundle-urls.test.ts scripts/check-size.test.ts"
 BROWSER="npm run test:e2e -- --project=mobile-390"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1

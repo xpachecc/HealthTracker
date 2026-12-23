@@ -1,7 +1,4 @@
-import '../ui/tokens.css';
-import '../ui/typography.css';
-import '../ui/ui.css';
-import './app.css';
+import '../ui/theme.css';
 import { bootstrap } from './bootstrap';
 
 const container = document.getElementById('root');

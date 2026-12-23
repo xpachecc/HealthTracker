@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 /**
@@ -21,11 +22,27 @@ const stripCspInDev = (): Plugin => ({
   transformIndexHtml: (html) => html.replace(/\s*<!-- CSP[^]*?-->\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*\/>/, ''),
 });
 
+/** Tailwind's licence banner contains its web address; the built app may hold no outside URLs (AC33). Keep the rest. */
+const stripTailwindUrl = (): Plugin => ({
+  name: 'healthtracker:strip-tailwind-url',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle(_options, bundle) {
+    for (const file of Object.values(bundle)) {
+      if (file.type === 'asset' && file.fileName.endsWith('.css') && typeof file.source === 'string') {
+        file.source = file.source.replace(' | https://tailwindcss.com */', ' */');
+      }
+    }
+  },
+});
+
 export default defineConfig({
   base,
   plugins: [
     stripCspInDev(),
     react(),
+    tailwindcss(),
+    stripTailwindUrl(),
     // Precache-only service worker with a prompt-based update (ARCH §13, ADR-0011): no runtime caching of any data.
     VitePWA({
       registerType: 'prompt',
@@ -44,8 +61,8 @@ export default defineConfig({
         orientation: 'portrait',
         start_url: base,
         scope: base,
-        theme_color: '#2F6F6A',
-        background_color: '#F7F5F0',
+        theme_color: '#007A55',
+        background_color: '#F5F5F5',
         icons: [
           { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },

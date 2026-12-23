@@ -22,7 +22,7 @@ jobs:
       - run: npm test -- --coverage
       - run: npm run build
       # Build-artifact checks (AC29, AC32, AC33); REQUIRE_DIST=1 makes a missing dist/ fail instead of skip.
-      - run: npx vitest run scripts/check-sw.test.ts scripts/check-csp.test.ts scripts/check-bundle-urls.test.ts
+      - run: npx vitest run scripts/check-sw.test.ts scripts/check-csp.test.ts scripts/check-bundle-urls.test.ts scripts/check-size.test.ts
         env:
           REQUIRE_DIST: '1'
       - run: npx playwright install --with-deps chromium

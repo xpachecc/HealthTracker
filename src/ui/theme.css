@@ -1,0 +1,72 @@
+/* The app's single stylesheet entry (ADR-0015). Layers are listed lowest priority first. The hand-written files sit in
+   `legacy`: outside a layer, rules such as `p { margin: 0 }` would beat every Tailwind class. */
+@layer theme, base, legacy, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import './tokens.css' layer(legacy);
+@import './typography.css' layer(legacy);
+@import './ui.css' layer(legacy);
+@import '../app/app.css' layer(legacy);
+/* Class names are collected from src/ only, so text in docs/ and inputs/ adds no styles. */
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@source not '../**/*.test.tsx';
+
+/* `dark:` follows the same rule as tokens.css: the system setting, unless data-theme overrides it. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+}
+
+/* Tailwind names for the app's tokens. tokens.css stays the only place with colour values. Don't add --font-heading
+   here: typography.css uses that name for a font shorthand. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-secondary: var(--surface-2);
+  --color-muted-foreground: var(--text-muted);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--on-danger);
+  --color-ring: var(--focus);
+  --color-info: var(--info-bg);
+  --color-info-foreground: var(--info-fg);
+  --color-info-border: var(--info-border);
+  --color-care: var(--care-bg);
+  --color-care-foreground: var(--care-fg);
+  --color-care-border: var(--care-border);
+  --radius-control: var(--radius-input);
+  --radius-panel: var(--radius-card);
+  --shadow-panel: var(--shadow-card);
+}
+
+/* Tailwind's reset removes browser defaults that plain elements here rely on: links must look like links, and text
+   fields need a visible edge (WCAG 1.4.1, 1.4.11). Classes in later layers still win. */
+@layer base {
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  input:not([type='checkbox'], [type='radio'], [type='file']),
+  select,
+  textarea {
+    min-height: var(--target-min);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-input);
+    background: var(--surface);
+    color: var(--text);
+  }
+}
