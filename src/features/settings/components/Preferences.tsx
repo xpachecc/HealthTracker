@@ -7,6 +7,7 @@ import { DayCounterPrefs } from './DayCounterPrefs';
 import { LinkingWindowSetting } from './LinkingWindowSetting';
 import { TrackingSections } from './TrackingSections';
 import { settingsStrings } from '../strings';
+import { headingClass, labelClass, metaClass, sectionClass } from '../../../ui/classes';
 
 const UNIT_OPTIONS = {
   weight: ['kg', 'lb'],
@@ -30,7 +31,7 @@ export function Preferences() {
   const setTheme = (theme: Settings['theme']) => void services.settings.update({ theme });
 
   const unitControl = (key: UnitKey, label: string) => (
-    <div className="settings-field">
+    <div className="mb-2">
       <SegmentedControl
         label={label}
         options={UNIT_OPTIONS[key].map((value) => ({ value, label: copy.unitLabels[value] ?? value }))}
@@ -43,20 +44,20 @@ export function Preferences() {
   return (
     <>
       <ScreenHeading name={settingsStrings.screens.preferences} />
-      <section className="settings-section" aria-labelledby="prefs-units">
-        <h2 id="prefs-units" className="t-heading">
+      <section className={sectionClass} aria-labelledby="prefs-units">
+        <h2 id="prefs-units" className={headingClass}>
           {copy.unitsHeading}
         </h2>
-        <p className="t-meta">{copy.unitsHint}</p>
-        <h3 className="t-label">{copy.weight}</h3>
+        <p className={metaClass}>{copy.unitsHint}</p>
+        <h3 className={labelClass}>{copy.weight}</h3>
         {unitControl('weight', copy.weight)}
-        <h3 className="t-label">{copy.temperature}</h3>
+        <h3 className={labelClass}>{copy.temperature}</h3>
         {unitControl('temperature', copy.temperature)}
-        <h3 className="t-label">{copy.fluids}</h3>
+        <h3 className={labelClass}>{copy.fluids}</h3>
         {unitControl('fluid', copy.fluids)}
       </section>
-      <section className="settings-section" aria-labelledby="prefs-theme">
-        <h2 id="prefs-theme" className="t-heading">
+      <section className={sectionClass} aria-labelledby="prefs-theme">
+        <h2 id="prefs-theme" className={headingClass}>
           {copy.theme}
         </h2>
         <SegmentedControl<Settings['theme']>

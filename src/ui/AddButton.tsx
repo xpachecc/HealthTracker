@@ -24,7 +24,7 @@ export const AddButton = forwardRef<HTMLButtonElement, AddButtonProps>(function 
       <span className="-mt-6 flex size-nav items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
         <Icon name="add" size={28} />
       </span>
-      <span className="text-sm leading-4.5 font-medium whitespace-nowrap">{label}</span>
+      <span className="text-tab font-medium whitespace-nowrap">{label}</span>
     </button>
   );
 });

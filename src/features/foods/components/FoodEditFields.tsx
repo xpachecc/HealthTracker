@@ -10,6 +10,7 @@ import { stageShortLabel } from '../../diet-stages';
 import { mealStrings } from '../../meals';
 import { foodStrings as s } from '../strings';
 import type { FoodEditErrors, FoodEditValues } from './food-edit-values';
+import { selectClass } from '../../../ui/classes';
 
 function Field({
   label,
@@ -71,7 +72,7 @@ export function FoodEditFields({ values: v, errors, change, fromGuide }: FoodEdi
       return (
         <select
           id={id}
-          className="meal-select"
+          className={selectClass}
           value={value}
           onChange={(e) => onChange((options.find((o) => o === e.target.value) ?? '') as T | '')}
         >

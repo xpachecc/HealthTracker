@@ -5,6 +5,7 @@ import { useServices } from '../../../app/providers';
 import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { useSettings } from '../hooks/useSettings';
 import { settingsStrings } from '../strings';
+import { headingClass, sectionClass } from '../../../ui/classes';
 
 const WINDOW_MINUTES = ['240', '360', '480', '720'] as const;
 
@@ -13,8 +14,8 @@ export function LinkingWindowSetting() {
   const settings = useSettings();
   const copy = settingsStrings.preferences.linking;
   return (
-    <section className="settings-section" aria-labelledby="prefs-linking">
-      <h2 id="prefs-linking" className="t-heading">
+    <section className={sectionClass} aria-labelledby="prefs-linking">
+      <h2 id="prefs-linking" className={headingClass}>
         {copy.heading}
       </h2>
       <SegmentedControl

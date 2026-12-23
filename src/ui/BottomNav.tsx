@@ -55,7 +55,7 @@ export function BottomNav({ label, items, renderLink = defaultLink }: BottomNavP
                 children: (
                   <>
                     <Icon name={item.icon} />
-                    <span className="text-sm leading-4.5 whitespace-nowrap">{item.label}</span>
+                    <span className="text-tab whitespace-nowrap">{item.label}</span>
                   </>
                 ),
               })

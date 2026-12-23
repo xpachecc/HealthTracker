@@ -5,6 +5,7 @@ import { Icon, isIconName } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
+import { labelClass } from '../../ui/classes';
 
 export interface QuickAddSheetProps {
   open: boolean;
@@ -26,24 +27,24 @@ export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
 
   return (
     <Sheet open={open} title={appStrings.quickAdd.title} closeLabel={appStrings.quickAdd.close} onClose={onClose}>
-      <div className="app-quick-add__tiles">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(max(9rem,40%),1fr))] gap-2">
         {tiles.map((tile) => (
           <button
             key={tile.id}
             type="button"
-            className="app-quick-add__tile"
+            className="app-quick-add__tile flex min-h-22 cursor-pointer items-center gap-3 rounded-panel border border-input bg-card px-4 py-2 hover:bg-secondary"
             onClick={() => {
               onClose();
               tile.open((path) => navigate(path));
             }}
           >
             {isIconName(tile.icon) && <Icon name={tile.icon} size={28} />}
-            <span className="t-label">{appStrings.quickAdd.tiles[tile.labelKey] ?? tile.labelKey}</span>
+            <span className={labelClass}>{appStrings.quickAdd.tiles[tile.labelKey] ?? tile.labelKey}</span>
             {tile.status !== undefined && <TileStatus Status={tile.status as ComponentType} />}
           </button>
         ))}
       </div>
-      <div className="app-quick-add__repeat" data-slot="quick-add-repeat">
+      <div className="mt-3" data-slot="quick-add-repeat">
         {open &&
           repeats.map((repeat) => {
             const Repeat = repeat.component as ComponentType<{ onClose(): void }>;

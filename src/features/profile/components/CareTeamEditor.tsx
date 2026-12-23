@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { profileStrings } from '../strings';
 import { CareTeamMemberForm, EMPTY_MEMBER, memberErrors, type MemberValues } from './CareTeamMemberForm';
+import { actionsClass, buttonClass } from '../../../ui/classes';
 
 const s = profileStrings.careTeam;
 
@@ -13,13 +14,13 @@ export function CareTeamEditor({ initial = EMPTY_MEMBER, onSave, onCancel }: { i
     if (Object.keys(memberErrors(values)).length === 0) onSave(values);
   };
   return (
-    <div className="profile-form">
+    <div className="flex flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter)">
       <CareTeamMemberForm values={values} onChange={setValues} errors={attempted ? memberErrors(values) : {}} />
-      <div className="ui-sticky-save__actions">
-        <button type="button" className="ui-button ui-button--text" onClick={onCancel}>
+      <div className={actionsClass}>
+        <button type="button" className={buttonClass('text')} onClick={onCancel}>
           {s.cancel}
         </button>
-        <button type="button" className="ui-button ui-button--primary" onClick={save}>
+        <button type="button" className={buttonClass('primary')} onClick={save}>
           {s.save}
         </button>
       </div>

@@ -82,18 +82,18 @@ styles 15 KB at most, scripts 5 KB more at most.
 **Delivers:** Welcome and setup, Today, Journal, Progress, More, Profile, Care team, and Settings in the new style.
 **Files:** `src/app/shell/`, `src/app/pwa/`, `src/features/onboarding/`, `profile/`, `settings/`
 
-- [ ] **3.1** Convert the app frame, screen headings, Quick-add sheet, update row, stale-tab notice, and the recovery,
+- [x] **3.1** Convert the app frame, screen headings, Quick-add sheet, update row, stale-tab notice, and the recovery,
       error, and storage-unavailable screens.
-- [ ] **3.2** Convert Welcome and the five setup steps.
-- [ ] **3.3** Convert Profile, Care team, Preferences, and About.
-- [ ] **3.4** Test: `test/e2e/layout.spec.ts` (new) opens these routes and sheets at 360 px and at 200% text size. It
+- [x] **3.2** Convert Welcome and the five setup steps.
+- [x] **3.3** Convert Profile, Care team, Preferences, and About.
+- [x] **3.4** Test: `test/e2e/layout.spec.ts` (new) opens these routes and sheets at 360 px and at 200% text size. It
       fails on sideways scrolling, cut-off text, or a control under 48 by 48 px. Later phases add their routes.
-- [ ] **3.5** Test: run the existing accessibility tests in dark mode as well as light.
+- [x] **3.5** Test: run the existing accessibility tests in dark mode as well as light.
 
 **Checks**
-- [ ] First use can be completed at 360 px wide and 200% text
-- [ ] An update that arrives while a form is half filled keeps the draft (E2)
-- [ ] `bash scripts/check.sh all` passes
+- [x] First use can be completed at 360 px wide and 200% text
+- [x] An update that arrives while a form is half filled keeps the draft (E2)
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commits.
 
@@ -249,3 +249,10 @@ for each component stay as they are.
   - 2.8: the new tests are in `src/ui/selected-state.test.tsx`. No existing test was edited.
   - `privacy-urls.spec.ts` ("stage change, note") can fail by timing: once the "saved" message shows, two elements match
     its "status" lookup. With a 0.4 s wait it also fails on the old build, so the restyle didn't cause it.
+- 2026-12-23, during phase 3:
+  - The scripts went 52 bytes over their limit. Shared styles moved from `classes.ts` to `src/ui/controls.css`, and icon
+    coordinates are rounded to two decimals. The limit is unchanged.
+  - Tab labels now stop growing at about 17 px. At 200% text the old app's labels ran into each other and off the screen,
+    because five labels need about 400 px and the phone has 360 px.
+  - Dropdowns draw their own arrow. Safari ignored the 48 px minimum height on the built-in look.
+  - 3.5: `a11y.spec.ts` runs every check in both themes. Its checks are unchanged.

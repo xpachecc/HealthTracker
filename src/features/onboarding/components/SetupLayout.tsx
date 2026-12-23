@@ -4,6 +4,7 @@ import { ScreenHeading } from '../../../app/shell/ScreenHeading';
 import { StickySaveBar } from '../../../ui/StickySaveBar';
 import { previousSetupPath, SETUP_STEP_COUNT } from '../routes';
 import { onboardingStrings as s } from '../strings';
+import { buttonClass, metaClass } from '../../../ui/classes';
 
 export interface SetupLayoutProps {
   /** 1-based step number. */
@@ -22,14 +23,14 @@ export function SetupLayout({ step, heading, intro, children, onNext, onSkip, ne
   const navigate = useNavigate();
   const progress = s.layout.step(step, SETUP_STEP_COUNT);
   return (
-    <div className="onboarding-screen">
-      <div className="onboarding-topbar">
-        <button type="button" className="ui-button ui-button--text" onClick={() => navigate(previousSetupPath(step))}>
+    <div className="flex min-h-[calc(100dvh-2rem)] flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter) [&>.ui-sticky-save]:mt-auto">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" className={buttonClass('text')} onClick={() => navigate(previousSetupPath(step))}>
           ‹ {s.layout.back}
         </button>
-        <p className="onboarding-progress t-meta">
+        <p className={`${metaClass} flex gap-2`}>
           <span>{progress}</span>
-          <span className="onboarding-dots" aria-hidden="true">
+          <span className="tracking-widest" aria-hidden="true">
             {Array.from({ length: SETUP_STEP_COUNT }, (_, i) => (i < step ? '●' : '○')).join('')}
           </span>
         </p>

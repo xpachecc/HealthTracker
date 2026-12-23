@@ -14,6 +14,7 @@ import { ConstraintListEditor } from './ConstraintListEditor';
 import { OstomyFields, ostomyErrors, ostomyPatch, ostomyValuesFrom, type OstomyValues } from './OstomyFields';
 import { ProfileDraftOffer } from './ProfileDraftOffer';
 import { SurgeryFields, surgeryErrors, surgeryPatch, surgeryValuesFrom, type SurgeryValues } from './SurgeryFields';
+import { headingClass, sectionClass } from '../../../ui/classes';
 
 export const PROFILE_EDIT_DRAFT = 'profile-edit';
 
@@ -85,7 +86,7 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
 
   const focusSurgeryDate = (location.state as ProfileLocationState | null)?.focus === 'surgeryDate';
   return (
-    <div className="profile-form">
+    <div className="flex flex-col gap-4 [&>.ui-sticky-save]:-mx-(--gutter)">
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <ProfileDraftOffer
           updatedAt={draft.updatedAt}
@@ -101,8 +102,8 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
         />
       )}
       <SaveErrorBanner failures={failures} />
-      <section className="settings-section" aria-labelledby="profile-surgery">
-        <h2 id="profile-surgery" className="t-heading">
+      <section className={sectionClass} aria-labelledby="profile-surgery">
+        <h2 id="profile-surgery" className={headingClass}>
           {s.edit.sections.surgery}
         </h2>
         <SurgeryFields
@@ -113,14 +114,14 @@ function ProfileForm({ profile, draft }: { profile: PatientProfile | null; draft
           focusSurgeryDate={focusSurgeryDate}
         />
       </section>
-      <section className="settings-section" aria-labelledby="profile-ostomy">
-        <h2 id="profile-ostomy" className="t-heading">
+      <section className={sectionClass} aria-labelledby="profile-ostomy">
+        <h2 id="profile-ostomy" className={headingClass}>
           {s.edit.sections.ostomy}
         </h2>
         <OstomyFields values={values.ostomy} onChange={(ostomy) => change({ ...values, ostomy })} errors={errors.ostomy} />
       </section>
-      <section className="settings-section" aria-labelledby="profile-constraints">
-        <h2 id="profile-constraints" className="t-heading">
+      <section className={sectionClass} aria-labelledby="profile-constraints">
+        <h2 id="profile-constraints" className={headingClass}>
           {s.edit.sections.constraints}
         </h2>
         {CONSTRAINT_LISTS.map((list) => (

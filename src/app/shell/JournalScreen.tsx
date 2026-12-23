@@ -9,6 +9,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
 import { ScreenHeading } from './ScreenHeading';
+import { chipRowClass, labelClass, metaClass, sectionClass } from '../../ui/classes';
 
 type DayComponent = ComponentType<{ date: LocalDateString }>;
 
@@ -43,16 +44,16 @@ export function JournalScreen() {
   return (
     <>
       <ScreenHeading name={appStrings.screens.journal} />
-      <p className="t-meta">{heading}</p>
+      <p className={metaClass}>{heading}</p>
       {day.map(({ id, Component }) => (
         <Component key={id} date={date} />
       ))}
       {add.length > 0 && (
-        <section aria-labelledby="journal-add-heading">
-          <h2 id="journal-add-heading" className="t-label">
+        <section aria-labelledby="journal-add-heading" className={sectionClass}>
+          <h2 id="journal-add-heading" className={labelClass}>
             {appStrings.journal.addForDay}
           </h2>
-          <div className="ui-chip-row">
+          <div className={chipRowClass}>
             {add.map(({ id, Component }) => (
               <Component key={id} date={date} />
             ))}

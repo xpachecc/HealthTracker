@@ -17,6 +17,7 @@ import {
 } from '../../profile';
 import { SETUP_DONE_PATH } from '../routes';
 import { SetupLayout } from './SetupLayout';
+import { buttonClass, cardClass, labelClass, listClass, metaClass } from '../../../ui/classes';
 
 export const SETUP_CARE_TEAM_DRAFT = 'setup-care-team';
 const s = profileStrings.careTeam;
@@ -81,11 +82,11 @@ function CareTeamStep({ team, initial, draft }: { team: CareTeamMember[]; initia
     >
       <SaveErrorBanner failures={failures} />
       {team.length > 0 && (
-        <ul className="profile-list" aria-label={s.heading}>
+        <ul className={listClass} aria-label={s.heading}>
           {team.map((member) => (
-            <li key={member.id} className="profile-card profile-member">
-              <span className="t-label">{member.name}</span>
-              <span className="t-meta">{roleLabel(member.role)}</span>
+            <li key={member.id} className={`${cardClass} flex flex-col gap-1 select-text`}>
+              <span className={labelClass}>{member.name}</span>
+              <span className={metaClass}>{roleLabel(member.role)}</span>
               <span>{member.phone}</span>
             </li>
           ))}
@@ -94,7 +95,7 @@ function CareTeamStep({ team, initial, draft }: { team: CareTeamMember[]; initia
       {!full && <CareTeamMemberForm values={values} onChange={change} errors={errors} />}
       <button
         type="button"
-        className="ui-button ui-button--secondary"
+        className={buttonClass('secondary')}
         disabled={full}
         aria-describedby={full ? 'care-team-max' : undefined}
         onClick={() => void run(async () => void (await addFilledMember()))}
@@ -102,7 +103,7 @@ function CareTeamStep({ team, initial, draft }: { team: CareTeamMember[]; initia
         {s.addAnother}
       </button>
       {full && (
-        <p id="care-team-max" className="t-meta">
+        <p id="care-team-max" className={metaClass}>
           {s.max}
         </p>
       )}

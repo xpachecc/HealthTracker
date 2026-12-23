@@ -1,5 +1,5 @@
 import { useId, type Ref } from 'react';
-import { buttonClass, metaClass } from './classes';
+import { buttonClass, metaClass, saveBarClass } from './classes';
 
 export interface StickySaveBarProps {
   label: string;
@@ -16,7 +16,7 @@ export function StickySaveBar({ label, onSave, disabledReason, secondary, saveRe
   const reasonId = useId();
   return (
     // `ui-sticky-save` is only a marker: form screens still use it to widen the bar.
-    <div className="ui-sticky-save sticky bottom-0 z-5 border-t border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+    <div className={`ui-sticky-save ${saveBarClass}`}>
       {disabledReason && (
         <p id={reasonId} className={`${metaClass} mb-2`}>
           {disabledReason}

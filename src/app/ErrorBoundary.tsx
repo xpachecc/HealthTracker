@@ -1,11 +1,12 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { appStrings } from './strings';
+import { buttonClass, messageScreenClass } from '../ui/classes';
 
 export function ErrorFallback({ onReload }: { onReload(): void }) {
   return (
-    <main className="app-full-screen-message" role="alert">
+    <main className={messageScreenClass} role="alert">
       <p>{appStrings.errorBoundary.message}</p>
-      <button type="button" className="ui-button ui-button--primary" onClick={onReload}>
+      <button type="button" className={buttonClass('primary')} onClick={onReload}>
         {appStrings.errorBoundary.reload}
       </button>
     </main>

@@ -3,6 +3,7 @@ import type { Clock } from '../../application/ports/clock';
 import type { FileSink } from '../../application/ports/file-sink';
 import { localDateOf } from '../../domain/dates/local-date';
 import { appStrings, screenTitle } from '../strings';
+import { buttonClass, messageScreenClass, metaClass } from '../../ui/classes';
 
 export interface RecoveryScreenProps {
   /** Reads the old database raw (db/recovery.ts) — never writes or deletes. */
@@ -37,13 +38,13 @@ export function RecoveryScreen({ readEnvelope, fileSink, clock }: RecoveryScreen
   };
 
   return (
-    <main className="app-full-screen-message">
-      <h1 className="t-title">{copy.title}</h1>
+    <main className={messageScreenClass}>
+      <h1 className="text-title">{copy.title}</h1>
       <p>{copy.message}</p>
-      <button type="button" className="ui-button ui-button--primary" onClick={() => void exportCopy()} disabled={status === 'working'}>
+      <button type="button" className={buttonClass('primary')} onClick={() => void exportCopy()} disabled={status === 'working'}>
         {copy.exportCopy}
       </button>
-      <p role="status" className="t-meta">
+      <p role="status" className={metaClass}>
         {status === 'done' ? copy.exported : status === 'failed' ? copy.failed : ''}
       </p>
     </main>

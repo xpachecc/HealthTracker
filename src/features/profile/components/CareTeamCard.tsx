@@ -1,6 +1,7 @@
 import type { CareTeamMember } from '../../../domain/schemas/patient-profile';
 import { profileStrings } from '../strings';
 import { roleLabel } from './CareTeamMemberForm';
+import { actionsClass, buttonClass, cardClass, labelClass, metaClass } from '../../../ui/classes';
 
 const s = profileStrings.careTeam;
 
@@ -16,16 +17,16 @@ export interface CareTeamCardProps {
 /** One contact: name, role, phone as plain selectable text — no `tel:` link, no call button (AC18, D-8). */
 export function CareTeamCard({ member, isFirst, isLast, onEdit, onMove, onRemove }: CareTeamCardProps) {
   const button = (label: string, onClick: () => void, disabled = false) => (
-    <button type="button" className="ui-button ui-button--text" aria-label={s.actionLabel(label, member.name)} disabled={disabled} onClick={onClick}>
+    <button type="button" className={buttonClass('text')} aria-label={s.actionLabel(label, member.name)} disabled={disabled} onClick={onClick}>
       {label}
     </button>
   );
   return (
-    <li className="profile-card profile-member">
-      <span className="t-label">{member.name}</span>
-      <span className="t-meta">{roleLabel(member.role)}</span>
+    <li className={`${cardClass} flex flex-col gap-1 select-text`}>
+      <span className={`t-label ${labelClass}`}>{member.name}</span>
+      <span className={metaClass}>{roleLabel(member.role)}</span>
       <span>{member.phone}</span>
-      <div className="profile-card__actions">
+      <div className={actionsClass}>
         {button(s.edit, onEdit)}
         {button(s.moveUp, () => onMove('up'), isFirst)}
         {button(s.moveDown, () => onMove('down'), isLast)}

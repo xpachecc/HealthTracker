@@ -5,6 +5,7 @@ import { OSTOMY_TYPES, type OstomyType, type PatientProfile } from '../../../dom
 import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { profileStrings as s } from '../strings';
 import { LocalDateField } from './LocalDateField';
+import { choiceRowClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface OstomyValues {
   ostomy?: OstomyType;
@@ -45,18 +46,18 @@ export function OstomyFields({ values, onChange, errors }: OstomyFieldsProps) {
   const set = (patch: Partial<OstomyValues>) => onChange({ ...values, ...patch });
   return (
     <>
-      <fieldset className="profile-radio-group">
-        <legend className="t-label">{s.ostomy.heading}</legend>
+      <fieldset className="min-w-0">
+        <legend className={labelClass}>{s.ostomy.heading}</legend>
         {OSTOMY_TYPES.map((type) => (
-          <label key={type} className="profile-radio-row">
+          <label key={type} className={choiceRowClass}>
             <input type="radio" name={name} value={type} checked={values.ostomy === type} onChange={() => set({ ostomy: type })} />
             <span>{s.ostomy.options[type]}</span>
           </label>
         ))}
       </fieldset>
       {hasStoma(values.ostomy) && (
-        <div className="profile-field">
-          <p className="t-label" aria-hidden="true">
+        <div className={fieldGroupClass}>
+          <p className={labelClass} aria-hidden="true">
             {s.ostomy.temporary}
           </p>
           <SegmentedControl

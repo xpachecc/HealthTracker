@@ -10,6 +10,7 @@
 @import '../app/app.css' layer(legacy);
 /* Class names are collected from src/ only, so text in docs/ and inputs/ adds no styles. */
 @import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@import './controls.css' layer(components);
 @source not '../**/*.test.tsx';
 
 /* `dark:` follows the same rule as tokens.css: the system setting, unless data-theme overrides it. */
@@ -60,6 +61,10 @@
   --spacing-nav: var(--nav-height);
   --container-content: var(--content-max);
 
+  /* Tab labels: 14 px, growing with the text size until five of them fill the narrowest phone (about 17 px). */
+  --text-tab: min(0.875rem, 4.6vw);
+  --text-tab--line-height: 1.3;
+
   /* Type styles from UX 3.2 */
   --text-display: 1.75rem;
   --text-display--line-height: 2.125rem;
@@ -97,6 +102,13 @@
     color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+  input:is([type='checkbox'], [type='radio']) {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--primary);
   }
   input:not([type='checkbox'], [type='radio'], [type='file']),
   select,

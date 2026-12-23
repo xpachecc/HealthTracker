@@ -16,6 +16,7 @@ import { LocalDateField } from '../../profile';
 import { SETUP_STEP_PATHS } from '../routes';
 import { onboardingStrings as s } from '../strings';
 import { SetupLayout } from './SetupLayout';
+import { labelClass } from '../../../ui/classes';
 
 export const SETUP_STAGE_DRAFT = 'setup-stage';
 
@@ -96,7 +97,7 @@ function StageStep({ initial, draft, Picker, setInitialStage, currentLabel }: St
     >
       <SaveErrorBanner failures={failures} />
       {currentLabel !== undefined ? (
-        <p className="t-label">{dietStageStrings.change.current(currentLabel)}</p>
+        <p className={labelClass}>{dietStageStrings.change.current(currentLabel)}</p>
       ) : (
         <>
           <Picker value={values.code} onChange={(code) => change({ ...values, code })} />

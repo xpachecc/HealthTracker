@@ -4,6 +4,7 @@ import { useServices } from '../../../app/providers';
 import { MEAL_TYPES, type MealType } from '../../../domain/schemas/meal';
 import { DateTimeField } from '../../../ui/DateTimeField';
 import { mealStrings as s } from '../strings';
+import { selectClass } from '../../../ui/classes';
 
 export interface MealFormHeaderProps {
   mealType: MealType;
@@ -23,7 +24,7 @@ export function MealFormHeader({ mealType, eatenAt, onMealType, onEatenAt }: Mea
         </label>
         <select
           id={selectId}
-          className="meal-select"
+          className={selectClass}
           value={mealType}
           onChange={(event) => onMealType(MEAL_TYPES.find((t) => t === event.target.value) ?? mealType)}
         >

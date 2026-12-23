@@ -1,0 +1,75 @@
+/* Shared controls, adapted from shadcn preset bMBtakqna (ADR-0015). The names are used through classes.ts. They live here
+   and not in the scripts, so each style list is downloaded once. Utilities on an element still win over these.
+   Changes to the preset: 48 px targets, 16 px text, a visible field edge, and no colour fades (a half-faded label is too
+   low in contrast to read). */
+
+.c-button {
+  @apply inline-flex min-w-target cursor-pointer items-center justify-center gap-2 rounded-panel border text-base leading-5 font-semibold no-underline disabled:cursor-not-allowed disabled:opacity-50;
+}
+.c-button-primary {
+  @apply min-h-action w-full border-transparent bg-primary px-5 py-2 text-primary-foreground hover:bg-primary-hover;
+}
+.c-button-secondary {
+  @apply min-h-action border-input bg-card px-5 py-2 text-foreground hover:bg-secondary;
+}
+.c-button-text {
+  @apply min-h-target border-transparent bg-transparent px-3 py-2 text-primary hover:bg-secondary;
+}
+.c-button-danger {
+  @apply min-h-action w-full border-transparent bg-destructive px-5 py-2 text-destructive-foreground;
+}
+.c-button-danger-text {
+  @apply min-h-target border-transparent bg-transparent px-3 py-2 text-destructive hover:bg-secondary;
+}
+
+/* Chips, segments and scale cells */
+.c-option {
+  @apply inline-flex min-h-target min-w-target cursor-pointer items-center justify-center gap-1.5 rounded-control border border-input bg-card px-4 py-2 text-base leading-5 text-foreground hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50;
+}
+.c-option-on {
+  @apply border-primary bg-primary text-primary-foreground hover:bg-primary;
+}
+.c-option-cell {
+  @apply min-h-13 px-0;
+}
+
+.c-field {
+  @apply min-h-target min-w-0 rounded-control border border-input bg-card px-3.5 text-base text-foreground placeholder:text-muted-foreground aria-invalid:border-2 aria-invalid:border-foreground;
+}
+/* Safari ignores min-height on a dropdown with its built-in look, so the arrow is drawn here. */
+.c-select {
+  @apply appearance-none pe-10;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    right 21px center,
+    right 15px center;
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+}
+
+.c-card {
+  @apply rounded-panel bg-card p-4 text-foreground shadow-panel;
+}
+/* A calm blue note (stage notes, offers). Never used for care notices. */
+.c-note {
+  @apply rounded-note border-s-4 border-info-border bg-info px-4 py-3 text-info-foreground;
+}
+.c-label {
+  @apply text-base leading-5 font-semibold;
+}
+.c-meta {
+  @apply text-base leading-5 text-muted-foreground;
+}
+.c-field-error {
+  @apply mt-1 text-base leading-6 font-semibold text-foreground;
+}
+/* A whole-row label around a radio button, checkbox, or switch */
+.c-choice-row {
+  @apply flex min-h-action cursor-pointer items-center gap-3 border-b border-border px-3 py-2;
+}
+/* The bar that holds a screen's main action */
+.c-save-bar {
+  @apply sticky bottom-0 z-5 border-t border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))];
+}

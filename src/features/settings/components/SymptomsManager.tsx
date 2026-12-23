@@ -12,6 +12,7 @@ import { useSettings } from '../hooks/useSettings';
 import { settingsStrings } from '../strings';
 import { CustomSymptomRow } from './CustomSymptomRow';
 import { SymptomVisibilityRow } from './SymptomVisibilityRow';
+import { headingClass, listClass, metaClass, sectionClass } from '../../../ui/classes';
 
 export function SymptomsManager() {
   const { repos } = useServices();
@@ -26,12 +27,12 @@ export function SymptomsManager() {
   return (
     <>
       <ScreenHeading name={copy.title} />
-      <p className="t-meta">{copy.hint}</p>
+      <p className={metaClass}>{copy.hint}</p>
       {message !== undefined && <p role="status">{message}</p>}
       {SYMPTOM_GROUPS.map((group) => (
-        <section key={group.code} className="settings-section" aria-label={reactionStrings.group[group.code]}>
-          <h2 className="t-heading">{reactionStrings.group[group.code]}</h2>
-          <ul className="settings-symptoms">
+        <section key={group.code} className={sectionClass} aria-label={reactionStrings.group[group.code]}>
+          <h2 className={headingClass}>{reactionStrings.group[group.code]}</h2>
+          <ul className={listClass}>
             {group.symptoms.map((code) => (
               <SymptomVisibilityRow
                 key={code}
@@ -43,10 +44,10 @@ export function SymptomsManager() {
           </ul>
         </section>
       ))}
-      <section className="settings-section" aria-label={reactionStrings.yours}>
-        <h2 className="t-heading">{reactionStrings.yours}</h2>
-        {sorted.length === 0 && <p className="t-meta">{copy.noCustom}</p>}
-        <ul className="settings-symptoms">
+      <section className={sectionClass} aria-label={reactionStrings.yours}>
+        <h2 className={headingClass}>{reactionStrings.yours}</h2>
+        {sorted.length === 0 && <p className={metaClass}>{copy.noCustom}</p>}
+        <ul className={listClass}>
           {sorted.map((custom) => (
             <CustomSymptomRow
               key={custom.id}

@@ -11,6 +11,7 @@ import { summaryOf, useFoodsList, type FoodFilter, type FoodSort } from '../hook
 import { foodStrings as s } from '../strings';
 import { FoodUndoSnackbar } from './FoodUndoSnackbar';
 import { ToleranceBadge } from './ToleranceBadge';
+import { selectClass } from '../../../ui/classes';
 
 const SORTS: FoodSort[] = ['recent', 'most', 'az', 'status', 'symptoms'];
 const FILTERS: FoodFilter[] = ['all', ...TOLERANCES];
@@ -40,7 +41,7 @@ export function FoodsList() {
       <label className="food-sort">
         <span className="t-label">{s.list.sort}</span>
         <select
-          className="meal-select"
+          className={selectClass}
           value={sort}
           onChange={(e) => setSort(SORTS.find((v) => v === e.target.value) ?? sort)}
         >

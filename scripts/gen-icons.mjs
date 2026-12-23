@@ -22,6 +22,8 @@ const ICONS = {
 const STROKE_WIDTH = '2';
 
 const outDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'ui', 'icons');
+/** Two decimals are finer than any screen shows at these sizes, and make the files much smaller. */
+const round = (text) => text.replace(/\d+\.\d{3,}/g, (number) => String(Number(Number(number).toFixed(2))));
 const kebab = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 for (const [file, name] of Object.entries(ICONS)) {
@@ -31,7 +33,7 @@ for (const [file, name] of Object.entries(ICONS)) {
     .map(([tag, { key: _key, ...attributes }]) => {
       const text = Object.entries(attributes)
         .map(([attribute, value]) => [kebab(attribute), attribute === 'strokeWidth' ? STROKE_WIDTH : value])
-        .map(([attribute, value]) => `${attribute}="${String(value).replace('currentColor', '#000')}"`)
+        .map(([attribute, value]) => `${attribute}="${round(String(value)).replace('currentColor', '#000')}"`)
         .join(' ');
       return `<${tag} ${text}/>`;
     })

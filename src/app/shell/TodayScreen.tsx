@@ -4,6 +4,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
 import { ScreenHeading } from './ScreenHeading';
+import { metaClass } from '../../ui/classes';
 
 /** Components contributed by enabled modules to a Today slot, in order. */
 function useTodaySlot(slot: string): { id: string; Component: ComponentType }[] {
@@ -28,19 +29,19 @@ export function TodayScreen() {
   );
   return (
     <>
-      <header className="app-screen-header" data-slot="today-header">
+      <header className="mb-4 flex flex-col items-start gap-1" data-slot="today-header">
         <ScreenHeading name={appStrings.screens.today} />
-        <p className="t-meta">{date}</p>
+        <p className={metaClass}>{date}</p>
         {header.map(({ id, Component }) => (
           <Component key={id} />
         ))}
       </header>
-      <section data-slot="today-cards" aria-label="Today cards" hidden={cards.length === 0}>
+      <section data-slot="today-cards" aria-label="Today cards" hidden={cards.length === 0} className="flex flex-col gap-4">
         {cards.map(({ id, Component }) => (
           <Component key={id} />
         ))}
       </section>
-      <section data-slot="today-timeline">
+      <section data-slot="today-timeline" className="mt-4">
         {/* Modules render their own rows (and the calm empty line when they have none); none contributed → empty state. */}
         {timeline.length === 0 ? (
           <EmptyState message={appStrings.today.empty} />

@@ -27,7 +27,10 @@ export function MoreScreen() {
     <>
       <ScreenHeading name={settingsStrings.screens.more} />
       <UpdateRow />
-      <nav aria-label={settingsStrings.screens.more}>
+      <nav
+        aria-label={settingsStrings.screens.more}
+        className="overflow-hidden rounded-panel bg-card shadow-panel [&>:last-child]:border-b-0"
+      >
         {rows.map((row) => {
           if (row.component) {
             const Row = row.component as ComponentType;
