@@ -19,8 +19,8 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
 - [x] **1.5** Test: a new browser test measures left edges and option widths (AC-5, AC-6)
 
 **Checks**
-- [ ] No target is under 48 px at 360 px wide
-- [ ] `bash scripts/check.sh full` passes
+- [x] No target is under 48 px at 360 px wide
+- [x] `bash scripts/check.sh full` passes
 
 **To undo:** revert the phase's commit
 
@@ -36,7 +36,7 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
 
 **Checks**
 - [ ] A focused field is never hidden under the header or the Save bar
-- [ ] `bash scripts/check.sh full` passes
+- [x] `bash scripts/check.sh full` passes
 
 **To undo:** revert the phase's commit
 
@@ -48,8 +48,8 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
 - [x] **3.3** Test: update only the tests that check the changed wording or layout, and list each one here
 
 **Checks**
-- [ ] Tap counts are unchanged (AC-10)
-- [ ] `bash scripts/check.sh all` passes
+- [x] Tap counts are unchanged (AC-10)
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commit
 
@@ -62,7 +62,7 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
 - [ ] **4.4** `/check-readiness`, `/review-build`, then refresh the test copy for the owner's iPhone trial
 
 **Checks**
-- [ ] `bash scripts/check.sh all` passes; the 8 Safari-engine tests that failed before 013 are compared by name
+- [x] `bash scripts/check.sh all` passes; the 8 Safari-engine tests that failed before 013 are compared by name
 
 **To undo:** revert the phase's commit
 
@@ -107,3 +107,6 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
     - `TodayCheckIn.test.tsx` (2 tests): no "☀" character in the text
     - `AlertsInbox.test.tsx` (1 test): one "2 notes" link in place of the card and its View link
     - `FoodsList.test.tsx` (1 test): "✓All" for the selected filter
+  - Review fixes: the menu now covers the bottom tabs, the Fluids sheet no longer takes the tile styles, focus outlines on
+    Today are drawn inside the cards, the header wraps at 200% text, and Back on a journal day goes to the Journal.
+  - The full-check boxes for phases 1 to 3 were checked on the finished work, not after each phase.

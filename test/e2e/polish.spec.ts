@@ -87,11 +87,76 @@ test('AC-4: the avatar menu closes with Escape and gives focus back', async ({ p
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await expect(avatar(page)).toBeFocused();
+  // A real tap: it fails if the bottom tabs cover the button.
+  await avatar(page).click();
+  await menu.getByRole('button', { name: 'Close' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page).toHaveURL(/\/today$/);
   await avatar(page).click();
   await menu.getByRole('link', { name: 'Your data' }).click();
   await expect(page.locator('main h1')).toHaveText('Your data');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.locator('main h1')).toHaveText('Today');
+});
+
+test('the Fluids sheet sits at the bottom of the screen', async ({ page }) => {
+  await completeOnboarding(page);
+  await page.getByRole('button', { name: /Fluids/ }).click();
+  // Polled, because the sheet slides in.
+  await expect
+    .poll(async () => {
+      const box = await page.getByRole('dialog').boundingBox();
+      return box && { left: box.x, bottom: Math.round(box.y + box.height) };
+    })
+    .toEqual({ left: 0, bottom: 740 });
+});
+
+test('screens opened from an entry have the right header too', async ({ page }) => {
+  await completeOnboarding(page);
+  await logMealViaForm(page, ['Applesauce']);
+  await page.locator('a[href^="/log/meal/"]').first().click();
+  await expect(page.getByRole('button', { name: 'Back', exact: true })).toBeVisible();
+  await expect(avatar(page)).toBeVisible();
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();
+  await expect(avatar(page)).toHaveCount(0);
+  await open(page, '/journal/2026-10-24');
+  await expect(avatar(page)).toBeVisible();
+  await open(page, '/progress/foods');
+  await page.getByRole('link', { name: /Applesauce/ }).click();
+  await expect(page.getByRole('link', { name: 'Foods', exact: true })).toBeVisible();
+  await expect(avatar(page)).toBeVisible();
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();
+  await expect(avatar(page)).toHaveCount(0);
+});
+
+test('AC-2: setup has a title without the avatar or theme button', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/welcome$/);
+  await open(page, '/setup/surgery');
+  await expect(page).toHaveURL(/\/setup\/surgery$/);
+  await expect(themeButton(page)).toHaveCount(0);
+  await expect(avatar(page)).toHaveCount(0);
+});
+
+test('200% text: the title and both header buttons stay inside the header', async ({ page }) => {
+  await completeOnboarding(page);
+  for (const route of ['/more/preferences', '/more/symptoms', '/more/about']) {
+    await open(page, route);
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+    const h1 = page.locator('main h1');
+    expect(await h1.evaluate((e) => e.scrollWidth <= e.clientWidth + 1), `${route}: title fits`).toBe(true);
+    await expect(themeButton(page)).toBeInViewport({ ratio: 1 });
+    await expect(avatar(page)).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('system theme on a dark phone: the button offers light', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await completeOnboarding(page);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 245, 245)');
 });
 
 /** Left edges of cards, fields, buttons with an edge, headings and option groups. */

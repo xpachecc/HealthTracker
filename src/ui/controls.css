@@ -45,11 +45,14 @@
   @apply grid gap-1 rounded-control border border-input bg-track p-[3px];
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
 }
+.c-segments:not(:has(> :nth-child(3))) {
+  grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+}
 .c-segments:has(> :nth-child(4)) {
   grid-template-columns: repeat(auto-fit, minmax(4.125rem, 1fr));
 }
 .c-segments > .c-option {
-  @apply rounded-[12px] border-transparent px-1;
+  @apply gap-0.5 rounded-[12px] border-transparent px-0;
 }
 .c-segments > .c-option:not(.c-option-on) {
   @apply bg-transparent;
@@ -90,6 +93,10 @@ textarea.c-field {
 }
 .c-row {
   @apply relative flex min-h-16 items-center gap-3 border-b border-border py-2 ps-4 pe-1 last:border-b-0;
+}
+/* Drawn inside, because the card cuts off anything outside it. Options keep theirs: it would vanish on the fill. */
+.c-list :where(a, button):not(.c-option):focus-visible {
+  outline-offset: -3px;
 }
 /* A field or control inside a list card */
 .c-setting {
@@ -149,7 +156,11 @@ html:has(.c-save-bar) :is(.c-save-bar, .c-sheet) :where(a, button, input, select
 
 /* The bar at the top of every screen. A field reached by keyboard stops below it. */
 .c-header {
-  @apply sticky top-0 z-10 mx-[calc(-1*var(--gutter))] mb-4 flex min-h-16 items-center gap-1 border-b border-border bg-card ps-4 pe-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2;
+  @apply sticky top-0 z-10 mx-[calc(-1*var(--gutter))] mb-4 flex min-h-16 flex-wrap items-center gap-1 border-b border-border bg-card ps-4 pe-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2;
+}
+/* Its open menu goes over the bottom tabs. */
+.c-header:has(.c-sheet) {
+  @apply z-20;
 }
 .c-header:has(> :first-child.c-icon-button) {
   @apply ps-1;

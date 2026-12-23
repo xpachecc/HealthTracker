@@ -30,7 +30,7 @@ export function ScreenHeading({ name, text, subtitle, lead }: ScreenHeadingProps
   return (
     <div className="c-header">
       {lead && <Lead {...lead} />}
-      <div className={`min-w-0 flex-1 basis-min ${form ? 'text-center' : ''}`}>
+      <div className={`min-w-0 flex-1 basis-[min-content] ${form ? 'text-center' : ''}`}>
         <h1 ref={ref} tabIndex={-1} className="text-title outline-none">
           {text ?? name}
         </h1>

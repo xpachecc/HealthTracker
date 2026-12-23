@@ -19,17 +19,19 @@ export function MealTallyTiles() {
   const unit = settings?.units.fluid ?? 'ml';
   const { aggregate } = day;
   return (
-    <div className="c-list c-tallies">
-      <div role="group" aria-label={s.today.mealsTile}>
-        <TileLabel icon="meal">{s.today.mealsTile}</TileLabel>
-        <span className="text-numeral">{aggregate.mealsCount}</span>
-        <span className={metaClass}>{s.today.mealsMeta}</span>
+    <>
+      <div className="c-list c-tallies">
+        <div role="group" aria-label={s.today.mealsTile}>
+          <TileLabel icon="meal">{s.today.mealsTile}</TileLabel>
+          <span className="text-numeral">{aggregate.mealsCount}</span>
+          <span className={metaClass}>{s.today.mealsMeta}</span>
+        </div>
+        <button type="button" className="hover:bg-secondary" aria-haspopup="dialog" onClick={() => setShowFluids(true)}>
+          <TileLabel icon="fluid">{s.today.fluidsTile}</TileLabel>
+          <span className="text-numeral">{formatFluid(aggregate.fluidMl, unit)}</span>
+          <span className={metaClass}>{s.today.fluidsMeta(aggregate.fluidContributingItems)}</span>
+        </button>
       </div>
-      <button type="button" className="hover:bg-secondary" aria-haspopup="dialog" onClick={() => setShowFluids(true)}>
-        <TileLabel icon="fluid">{s.today.fluidsTile}</TileLabel>
-        <span className="text-numeral">{formatFluid(aggregate.fluidMl, unit)}</span>
-        <span className={metaClass}>{s.today.fluidsMeta(aggregate.fluidContributingItems)}</span>
-      </button>
       <Sheet
         open={showFluids}
         title={s.today.fluidsTitle}
@@ -38,7 +40,7 @@ export function MealTallyTiles() {
       >
         <FluidsList meals={day.meals} unit={unit} />
       </Sheet>
-    </div>
+    </>
   );
 }
 

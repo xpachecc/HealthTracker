@@ -46,6 +46,18 @@ test('the focus ring is not cut off in the More list', async ({ page }) => {
   }
 });
 
+test('the focus ring is not cut off on the cards of Today', async ({ page }) => {
+  await completeOnboarding(page);
+  await logMealViaForm(page, ['Applesauce']);
+  await page.keyboard.press('Tab');
+  const controls = page.locator('main .c-list :is(a, button)');
+  expect(await controls.count()).toBeGreaterThanOrEqual(5);
+  for (const control of await controls.all()) {
+    await control.focus();
+    expect(await ringIsWhole(page), (await control.textContent()) ?? '').toBe(true);
+  }
+});
+
 test('the focus ring stands out on the inverted Undo message', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await completeOnboarding(page);

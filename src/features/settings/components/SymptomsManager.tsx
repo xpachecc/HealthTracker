@@ -47,7 +47,7 @@ export function SymptomsManager() {
       <section className={sectionClass} aria-label={reactionStrings.yours}>
         <h2 className={headingClass}>{reactionStrings.yours}</h2>
         {sorted.length === 0 && <p className={metaClass}>{copy.noCustom}</p>}
-        <ul className={listCardClass}>
+        <ul className={`${listCardClass} empty:hidden`}>
           {sorted.map((custom) => (
             <CustomSymptomRow
               key={custom.id}

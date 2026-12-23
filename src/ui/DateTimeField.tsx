@@ -67,7 +67,12 @@ export function DateTimeField({ label, value, onChange, now, timeZone, locale, w
   // The chip stays marked while the value is the one it set.
   const [chosen, setChosen] = useState<{ offset: number; time: number }>();
   const activeOffset =
-    chosen?.time === value.getTime() ? chosen.offset : relative === uiStrings.dateTime.now ? 0 : undefined;
+    relative === uiStrings.dateTime.now
+      ? 0
+      : chosen?.time === value.getTime() && chosen.offset > 0
+        ? chosen.offset
+        : undefined;
+  const earlier = activeOffset === undefined;
   const chips = [
     { label: uiStrings.dateTime.now, name: uiStrings.dateTime.now, offset: 0 },
     { label: uiStrings.dateTime.minutesAgo30Short, name: uiStrings.dateTime.minutesAgo30, offset: 30 * MINUTE },
@@ -83,7 +88,7 @@ export function DateTimeField({ label, value, onChange, now, timeZone, locale, w
       </div>
       <div className="c-segments mt-2">
         {chips.map((chip) => {
-          const active = !picking && chip.offset === activeOffset;
+          const active = chip.offset === activeOffset;
           return (
             <button
               key={chip.name}
@@ -103,9 +108,16 @@ export function DateTimeField({ label, value, onChange, now, timeZone, locale, w
             </button>
           );
         })}
-        <button type="button" className={chipClass(picking)} aria-expanded={picking} onClick={() => setPicking(!picking)}>
-          {picking && <span aria-hidden="true">✓</span>}
-          {uiStrings.dateTime.earlier}
+        <button
+          type="button"
+          className={chipClass(earlier)}
+          aria-label={uiStrings.dateTime.earlier}
+          aria-pressed={earlier}
+          aria-expanded={picking}
+          onClick={() => setPicking(!picking)}
+        >
+          {earlier && <span aria-hidden="true">✓</span>}
+          {earlier ? uiStrings.dateTime.earlierShort : uiStrings.dateTime.earlier}
         </button>
       </div>
       {picking && (

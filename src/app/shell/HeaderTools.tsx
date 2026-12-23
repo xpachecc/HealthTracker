@@ -36,7 +36,7 @@ export function HeaderTools() {
           setOpen(true);
         }}
       >
-        <span className="inline-flex size-9 items-center justify-center rounded-full bg-primary-soft text-primary-soft-foreground">
+        <span className="inline-flex size-[36px] items-center justify-center rounded-full bg-primary-soft text-primary-soft-foreground">
           <Icon name="user" size={20} />
         </span>
       </button>

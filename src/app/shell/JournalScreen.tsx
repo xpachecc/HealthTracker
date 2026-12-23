@@ -43,7 +43,7 @@ export function JournalScreen() {
   }).format(new Date(Date.UTC(year, month - 1, dayOfMonth)));
   return (
     <>
-      <ScreenHeading name={appStrings.screens.journal} subtitle={heading} lead={{ parent: '/journal' }} />
+      <ScreenHeading name={appStrings.screens.journal} subtitle={heading} lead={{ to: '/journal' }} />
       {day.map(({ id, Component }) => (
         <Component key={id} date={date} />
       ))}
