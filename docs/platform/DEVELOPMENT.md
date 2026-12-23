@@ -23,6 +23,20 @@ Updated: 2026-10-24 (spec 001)
 Build-artifact suites (`scripts/check-sw.test.ts`, `check-csp.test.ts`, `check-bundle-urls.test.ts`) skip when
 `dist/` is missing; run them after a build with `REQUIRE_DIST=1 npx vitest run scripts/check-` (CI does).
 
+## One command for the checks
+`scripts/check.sh` runs the scripts above. Claude's commit hook uses `quick`.
+
+| Command | Runs |
+|---|---|
+| `bash scripts/check.sh quick` | lint, lint:copy, typecheck |
+| `bash scripts/check.sh full` | quick, then tests, build, and the build-artifact suites |
+| `bash scripts/check.sh all` | full, then browser tests on `mobile-390` |
+
+## Where it runs
+GitHub Pages at https://xpachecc.github.io/HealthTracker/. `.github/workflows/deploy-pages.yml` publishes every push to
+`main` after `npm test`. `.github/workflows/ci.yml` runs all checks, but only on pull requests. Each release is recorded
+in [`RELEASES.md`](RELEASES.md).
+
 ## Release flags
 `.env` sets `VITE_FLAG_EXERCISE`, `VITE_FLAG_GOALS`, `VITE_FLAG_REPORTS`, `VITE_FLAG_AI_NOTES` to `0`; `'1'` turns a
 module's code on at build time (`src/application/modules/feature-flags.ts`). `.env.test` keeps them off; a test that

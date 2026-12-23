@@ -19,4 +19,8 @@
   log exercise, see a goal flip to "met", export data. Run offline mode at least once.
 - Bug fixes start with a failing test.
 - Fixtures are synthetic and live in `src/test/fixtures/`.
-- `npm run lint && npm run typecheck && npm test` must pass before a change is "done".
+- Every change in behavior comes with a test that would fail without it. Never weaken, skip, or delete a test to pass.
+- If a test fails, find out whether your change caused it before editing anything.
+- If something can't be tested automatically, write down the manual steps and the result.
+- `bash scripts/check.sh full` must pass before a change is "done". Run `bash scripts/check.sh all`, which adds the
+  browser tests, when a screen changes and before review. Never report a test as passed unless you saw it pass.

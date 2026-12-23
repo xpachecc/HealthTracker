@@ -2,6 +2,7 @@ node_modules/
 dist/
 dev-dist/
 coverage/
+inputs/
 playwright-report/
 test-results/
 blob-report/
@@ -10,3 +11,14 @@ blob-report/
 .env.*.local
 .DS_Store
 .htsync.tgz
+
+# Harness: reference material, review working files, personal settings
+inputs/*
+!inputs/README.md
+reviews/*.diff
+.claude/settings.local.json
+
+# Keys
+*.pem
+*.key
+*.p12

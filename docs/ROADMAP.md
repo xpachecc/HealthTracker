@@ -1,5 +1,5 @@
 # HealthTracker Roadmap
-Updated: 2026-11-10 · Maintained by `agent-project-manager` · Specs: docs/specs/ · UI: docs/ux/000-app-ui.md · Architecture: docs/platform/
+Updated: 2026-11-10 · Maintained by `/close-feature` · Specs: docs/specs/ · UI: docs/ux/000-app-ui.md · Architecture: docs/platform/
 
 **Scope change (user decision 2026-11-10):** development was taking too long, so v1 is simplified to its core purpose —
 collect meal data and correlate it with symptoms. Already-built, tested features stay in the app. Everything else moves

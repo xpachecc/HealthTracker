@@ -12,3 +12,5 @@ The user is recovering from surgery: often tired, possibly in pain, using one ha
 - Every destructive action has confirm or undo.
 - No "Not sure" / "Unknown" placeholder options for required choices (e.g. which meal a symptom followed): disable
   Save with a visible reason until a real answer is given. Optional questions never offer "Not sure"; they can be left unanswered.
+- Follow `docs/ux/000-app-ui.md`, and use the components in `src/ui/` before creating new ones.
+- Cover every state: default, focus, disabled, loading, empty, error, and offline.

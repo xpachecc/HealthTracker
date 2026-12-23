@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "claudeMdExcludes": [
+    "**/inputs/**"
+  ],
+  "permissions": {
+    "deny": [
+      "Edit(inputs/**)",
+      "Read(.env.local)",
+      "Read(.env.*.local)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(*.p12)",
+      "Read(id_rsa*)",
+      "Read(id_ed25519*)",
+      "Read(credentials.json)",
+      "Read(secrets/**)",
+      "Read(*.dump)",
+      "Read(*.sql.gz)",
+      "Read(*backup*.sql)",
+      "Read(*dump*.sql)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ],
+    "ask": [
+      "Edit(.env)",
+      "Edit(.env.test)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(git branch -D *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh workflow run *)",
+      "Bash(gh release *)",
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(unlink *)",
+      "Bash(find * -delete*)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(npm publish *)",
+      "Bash(npm run deploy*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-check.sh\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
