@@ -101,6 +101,10 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  /* A legend is not spaced by its fieldset's flex gap. */
+  legend {
+    margin-bottom: 8px;
+  }
   button:not(:disabled) {
     cursor: pointer;
   }

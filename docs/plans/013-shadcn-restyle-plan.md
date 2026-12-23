@@ -276,3 +276,4 @@ for each component stay as they are.
     restored an old backup. The old build then read everything, including a meal added in the new build.
   - Results: 2,042 unit tests and 162 Chromium tests pass. WebKit passes 153 and fails the same 8 as before the restyle.
     Styles are 6.2 KB and scripts 243.7 KB (limits 15 and 244.1).
+  - From the before and after pictures: entry cards on Today no longer touch, and group labels have space below them.

@@ -24,9 +24,12 @@ export function TodayScreen() {
   const timeline = useTodaySlot('today-timeline');
   const [year, month, day] = today.split('-').map(Number) as [number, number, number];
   // A LocalDate formatted as a calendar date (UTC midnight + UTC zone: no shift, ADR-0008).
-  const date = new Intl.DateTimeFormat(undefined, { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(
-    new Date(Date.UTC(year, month - 1, day)),
-  );
+  const date = new Intl.DateTimeFormat(undefined, {
+    timeZone: 'UTC',
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date(Date.UTC(year, month - 1, day)));
   return (
     <>
       <header className="mb-4 flex flex-col items-start gap-1" data-slot="today-header">
@@ -36,12 +39,17 @@ export function TodayScreen() {
           <Component key={id} />
         ))}
       </header>
-      <section data-slot="today-cards" aria-label="Today cards" hidden={cards.length === 0} className="flex flex-col gap-4">
+      <section
+        data-slot="today-cards"
+        aria-label="Today cards"
+        hidden={cards.length === 0}
+        className="flex flex-col gap-4"
+      >
         {cards.map(({ id, Component }) => (
           <Component key={id} />
         ))}
       </section>
-      <section data-slot="today-timeline" className="mt-4">
+      <section data-slot="today-timeline" className="mt-4 flex flex-col gap-2">
         {/* Modules render their own rows (and the calm empty line when they have none); none contributed → empty state. */}
         {timeline.length === 0 ? (
           <EmptyState message={appStrings.today.empty} />

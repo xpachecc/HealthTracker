@@ -68,7 +68,7 @@ export function FoodDetail() {
       {deleted ? (
         <p>{s.detail.deleted}</p>
       ) : (
-        <section aria-label={s.detail.statusHeading}>
+        <section aria-label={s.detail.statusHeading} className="flex flex-col gap-2">
           <h2 className={headingClass}>{s.detail.statusHeading}</h2>
           <ToleranceChips value={food.tolerance} onChange={setStatus} />
           <p className={metaClass}>
