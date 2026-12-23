@@ -48,6 +48,8 @@ const PAIRS: [string, string[], number][] = [
   ['care-fg', ['care-bg', 'surface'], 4.5],
   ['border-strong', SURFACES, 3],
   ['focus', [...SURFACES, 'info-bg', 'care-bg'], 3],
+  // Focus ring on the inverted Undo message
+  ['bg', ['text'], 3],
   ['care-border', [...SURFACES, 'care-bg'], 3],
 ];
 

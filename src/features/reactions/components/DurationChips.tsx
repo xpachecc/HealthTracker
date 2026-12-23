@@ -21,7 +21,7 @@ export function DurationChips({ value, onChange }: { value: Duration; onChange(v
               type="button"
               role="radio"
               aria-checked={checked}
-              className={chipClass()}
+              className={chipClass(checked)}
               onClick={() => onChange(checked ? undefined : { bucket: bucket.code })}
             >
               {checked && <span aria-hidden="true">✓ </span>}
@@ -33,7 +33,7 @@ export function DurationChips({ value, onChange }: { value: Duration; onChange(v
           type="button"
           role="radio"
           aria-checked={custom}
-          className={chipClass()}
+          className={chipClass(custom)}
           onClick={() => onChange(custom ? undefined : { customMinutes: 0 })}
         >
           {custom && <span aria-hidden="true">✓ </span>}

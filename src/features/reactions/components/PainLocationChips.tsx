@@ -24,7 +24,7 @@ export function PainLocationChips({
             type="button"
             role="radio"
             aria-checked={value === code}
-            className={chipClass()}
+            className={chipClass(value === code)}
             onClick={() => onChange(value === code ? undefined : code)}
           >
             {value === code && <span aria-hidden="true">✓ </span>}

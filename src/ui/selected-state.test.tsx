@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BottomNav } from './BottomNav';
 import { PercentEatenPicker } from './PercentEatenPicker';
 import { PrepPicker } from './PrepPicker';
+import { QuantityInput } from './QuantityInput';
 import { ScalePicker } from './ScalePicker';
 import { SegmentedControl } from './SegmentedControl';
 import { UnitPicker } from './UnitPicker';
@@ -60,6 +61,27 @@ describe('selected options (FR-6)', () => {
       />,
     );
     expectOnlySelected(screen.getAllByRole('button'), screen.getByRole('button', { name: /Baked/ }));
+  });
+
+  it('quick amount chip', () => {
+    render(
+      <QuantityInput
+        label="Amount"
+        value={0.5}
+        step={0.25}
+        parse={Number}
+        onChange={noop}
+        quickChips={[
+          { value: 0.5, label: '½' },
+          { value: 1, label: '1' },
+        ]}
+        decreaseLabel="Less"
+        increaseLabel="More"
+        quickLabel="Quick amounts"
+        max={10}
+      />,
+    );
+    expectOnlySelected(screen.getAllByRole('button'), screen.getByRole('button', { name: '½' }));
   });
 
   it('unit chip', () => {

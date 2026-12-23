@@ -60,7 +60,7 @@ describe('item fields (T11, AC10)', () => {
       within(screen.getByRole('group', { name: 'Quick amounts' }))
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['¼', '½', '1', '1½', '2']);
+    ).toEqual(['¼', '½', '✓ 1', '1½', '2']);
     const units = screen.getByRole('group', { name: 'Unit' });
     expect(within(units).getAllByRole('button')).toHaveLength(5);
     expect(within(units).getByRole('button', { name: 'cup, cups' })).toHaveAttribute('aria-pressed', 'true');

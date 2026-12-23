@@ -42,9 +42,9 @@ export const messageScreenClass = 'mx-auto flex max-w-content flex-col gap-4 px-
 export const iconButtonClass = 'c-icon-button';
 /** A tappable journal entry. */
 export const entryCardClass = 'c-card flex min-w-0 flex-1 flex-col gap-1 no-underline';
-/** One result in a search list. */
+/** One result in a search list. The focus ring is inside the row, because the rounded list cuts off the rest. */
 export const resultRowClass =
-  'min-h-action w-full border-b border-border px-4 py-2 text-start last:border-b-0 hover:bg-secondary';
+  'min-h-action w-full border-b border-border px-4 py-2 text-start -outline-offset-3 last:border-b-0 hover:bg-secondary';
 /** A label around a radio button or checkbox, without the divider of `choiceRowClass`. */
 export const checkRowClass = 'flex min-h-target cursor-pointer items-center gap-3';
 /** A full-screen form. Its save bar reaches both screen edges. */

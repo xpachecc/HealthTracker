@@ -95,10 +95,11 @@ export function QuantityInput(props: QuantityInputProps) {
           <button
             key={chip.label}
             type="button"
-            className={chipClass()}
+            className={chipClass(chip.value === value)}
             aria-pressed={chip.value === value}
             onClick={() => set(chip.value)}
           >
+            {chip.value === value && <span aria-hidden="true">✓ </span>}
             {chip.label}
           </button>
         ))}

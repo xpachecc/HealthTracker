@@ -104,7 +104,7 @@ styles 15 KB at most, scripts 5 KB more at most.
 - [x] **4.1** Convert the meal form, item rows, food search, and recent chips.
 - [x] **4.2** Convert the timeline rows, meal detail, and daily totals.
 - [x] **4.3** Convert the foods list, detail, evidence, and edit screens. Keep an icon and a word on every status.
-- [ ] **4.4** Test: add these routes and sheets to `layout.spec.ts`.
+- [x] **4.4** Test: add these routes and sheets to `layout.spec.ts`.
 
 **Checks**
 - [x] The existing test for repeating a known food passes at 3 taps or fewer
@@ -122,7 +122,7 @@ styles 15 KB at most, scripts 5 KB more at most.
 - [x] **5.3** Convert the stage picker, badge, history, and edit screens.
 - [x] **5.4** Convert Notes & prompts and the care notice.
 - [x] **5.5** Convert Your data. Red stays on delete actions only.
-- [ ] **5.6** Test: add these routes and sheets to `layout.spec.ts`. The existing tap-count
+- [x] **5.6** Test: add these routes and sheets to `layout.spec.ts`. The existing tap-count
       tests for a symptom (5 taps) and a minimal check-in (6 taps) must pass unchanged.
 
 **Checks**
@@ -279,3 +279,10 @@ for each component stay as they are.
   - From the before and after pictures: entry cards on Today no longer touch, and group labels have space below them.
 - 2026-12-23, from the review (`docs/reviews/013-shadcn-restyle-review.md`): it failed on AC-5 and AC-7. Steps 4.4 and 5.6
   are open again, because the layout test misses some screens. WebKit was also run in full at 360 px: the same 8 failures.
+- 2026-12-23, fixes from the review:
+  - The Undo message has a focus ring in its own inverted color. Focus rings in search results and the More list are drawn
+    inside the row. The chosen quick amount, duration, and pain location have the check mark, bold text, and fill.
+  - Moving to a field now leaves room for the Save bar, on every form that has one.
+  - `focus.spec.ts` is new. Its 4 tests fail on the build from before these fixes, in both Chromium and WebKit.
+  - `layout.spec.ts` now opens the missing screens and sheets, and also checks for text cut off at the bottom.
+  - `ItemRow.test.tsx`: the default amount is now expected to read "✓ 1" instead of "1" (FR-6).

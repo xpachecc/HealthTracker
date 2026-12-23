@@ -1,6 +1,15 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { completeOnboarding, PROFILE_ROUTES, setFirstStage, SETUP_ROUTES, SHELL_ROUTES, STAGE_ROUTES } from './helpers';
+import {
+  completeOnboarding,
+  logMealViaForm,
+  PROFILE_ROUTES,
+  setFirstStage,
+  SETUP_ROUTES,
+  SHELL_ROUTES,
+  STAGE_ROUTES,
+} from './helpers';
 
 // Spec 013: on the narrowest supported phone (360 px), at normal and 200% text size, nothing scrolls sideways, no text is
 // cut off, and every control is at least 48 × 48 px.
@@ -43,6 +52,10 @@ async function expectGoodLayout(page: Page): Promise<void> {
       const clips = style.overflowX !== 'visible' || element.tagName === 'BUTTON';
       if (clips && element.scrollWidth > element.clientWidth + SLACK && !element.matches('input, textarea, select')) {
         found.push(`text is wider than its box: ${name(element)}`);
+      }
+      const clipsHeight = style.overflowY === 'hidden' || element.tagName === 'BUTTON';
+      if (clipsHeight && element.scrollHeight > element.clientHeight + SLACK) {
+        found.push(`text is taller than its box: ${name(element)}`);
       }
     }
 
@@ -164,6 +177,113 @@ for (const size of TEXT_SIZES) {
       await setTextSize(page, size);
       await page.getByRole('button', { name: 'Delete all my data' }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
+      await expectGoodLayout(page);
+    });
+
+    /** Opens the sheet with `open`, checks it, and closes it. */
+    const checkSheet = async (page: Page, open: () => Promise<void>) => {
+      await open();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectGoodLayout(page);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toBeHidden();
+    };
+
+    test('layout: editing a meal, and the food, fluids, meal and earlier-meal sheets', async ({ page }) => {
+      await completeOnboarding(page);
+      await logMealViaForm(page, ['Apple juice, pulp-free']);
+      await setTextSize(page, size);
+      await checkSheet(page, () => page.getByRole('button', { name: /Fluids/ }).click());
+      await checkSheet(page, () => page.getByRole('button', { name: /^Actions for/ }).click());
+      await page.locator('a[href^="/log/meal/"]').first().click();
+      await page.getByRole('link', { name: 'Edit' }).click();
+      await expect(page).toHaveURL(/\/edit$/);
+      await expect(page.getByRole('button', { name: 'Save changes' })).toBeVisible();
+      await expectGoodLayout(page);
+
+      await page.goto('/log/meal/new');
+      await setTextSize(page, size);
+      await checkSheet(page, () =>
+        page.getByRole('button', { name: 'More options for Apple juice, pulp-free' }).click(),
+      );
+
+      await page.goto('/log/reaction/new');
+      await setTextSize(page, size);
+      await checkSheet(page, () => page.getByRole('button', { name: 'Earlier meal…' }).click());
+      await checkSheet(page, () => page.getByRole('button', { name: '+ Add symptom' }).click());
+    });
+
+    test('layout: editing a symptom, its menu, and a care note', async ({ page }) => {
+      await completeOnboarding(page);
+      await page.goto('/log/reaction/new');
+      await page.getByRole('button', { name: 'Bleeding' }).click();
+      await page.getByRole('radio', { name: '2, mild' }).click();
+      await page.getByRole('button', { name: 'Not food-related' }).click();
+      await page.getByRole('button', { name: 'Save' }).click();
+      await setTextSize(page, size);
+      await checkSheet(page, () => page.getByRole('button', { name: /^Actions for/ }).click());
+      await page.locator('a[href^="/log/reaction/"]').first().click();
+      await expect(page.locator('main h1')).toHaveText('Edit symptom');
+      await page.getByRole('button', { name: 'More details' }).click();
+      await expect(page.getByRole('radiogroup', { name: 'How long?' })).toBeVisible();
+      await expectGoodLayout(page);
+
+      await page.goto('/alerts');
+      await setTextSize(page, size);
+      await page.locator('a[href^="/alerts/"]').first().waitFor();
+      await expectGoodLayout(page);
+      await page.locator('a[href^="/alerts/"]').first().click();
+      await expect(page).toHaveURL(/\/alerts\/.+/);
+      await expect(page.locator('main h1')).toBeVisible();
+      await expectGoodLayout(page);
+    });
+
+    test('layout: the stage sheets and editing a stage period', async ({ page }) => {
+      await completeOnboarding(page);
+      await page.goto('/progress/stage');
+      await setTextSize(page, size);
+      await checkSheet(page, () => page.getByRole('button', { name: 'Set stage' }).click());
+      await setFirstStage(page, '③ Full liquid', '2026-10-18');
+      await setTextSize(page, size);
+      await expectGoodLayout(page);
+      await page.locator('a[href^="/progress/stage/entry/"]').first().click();
+      await expect(page.locator('main h1')).toHaveText('Edit stage period');
+      await expectGoodLayout(page);
+      await page.goto('/progress/stage/change');
+      await setTextSize(page, size);
+      await checkSheet(page, () => page.getByRole('radio').nth(3).click());
+    });
+
+    test('layout: the stool type sheet, a filled check-in, and the restore sheet', async ({ page }) => {
+      await completeOnboarding(page);
+      await page.goto('/log/checkin/2026-10-24');
+      await setTextSize(page, size);
+      await page.getByRole('radiogroup', { name: 'Overall' }).getByRole('radio', { name: /^6,/ }).click();
+      await page.getByRole('button', { name: 'More: Bowel movements today' }).click();
+      await checkSheet(page, () => page.getByRole('button', { name: /Stool type/ }).click());
+      await expectGoodLayout(page);
+      await page.getByRole('button', { name: 'Done' }).click();
+      await expect(page.locator('main h1')).toHaveText('Today');
+
+      await page.goto('/journal/2026-10-24');
+      await setTextSize(page, size);
+      // The day's own row and the add button
+      await expect(page.getByRole('button', { name: 'Check-in' })).toHaveCount(2);
+      await expectGoodLayout(page);
+
+      await page.goto('/more/data');
+      await setTextSize(page, size);
+      const chooser = page.waitForEvent('filechooser');
+      await page.getByRole('button', { name: 'Restore from a backup file' }).click();
+      await (
+        await chooser
+      ).setFiles({
+        name: 'healthtracker-backup-2026-10-24.json',
+        mimeType: 'application/json',
+        buffer: readFileSync(new URL('../../src/test/fixtures/export/v1-006.json', import.meta.url)),
+      });
+      const preview = page.getByRole('dialog', { name: 'Restore from backup' });
+      await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
       await expectGoodLayout(page);
     });
 
