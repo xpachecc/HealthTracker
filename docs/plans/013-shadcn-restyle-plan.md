@@ -104,7 +104,7 @@ styles 15 KB at most, scripts 5 KB more at most.
 - [x] **4.1** Convert the meal form, item rows, food search, and recent chips.
 - [x] **4.2** Convert the timeline rows, meal detail, and daily totals.
 - [x] **4.3** Convert the foods list, detail, evidence, and edit screens. Keep an icon and a word on every status.
-- [x] **4.4** Test: add these routes and sheets to `layout.spec.ts`.
+- [ ] **4.4** Test: add these routes and sheets to `layout.spec.ts`.
 
 **Checks**
 - [x] The existing test for repeating a known food passes at 3 taps or fewer
@@ -122,7 +122,7 @@ styles 15 KB at most, scripts 5 KB more at most.
 - [x] **5.3** Convert the stage picker, badge, history, and edit screens.
 - [x] **5.4** Convert Notes & prompts and the care notice.
 - [x] **5.5** Convert Your data. Red stays on delete actions only.
-- [x] **5.6** Test: add these routes and sheets to `layout.spec.ts`. The existing tap-count
+- [ ] **5.6** Test: add these routes and sheets to `layout.spec.ts`. The existing tap-count
       tests for a symptom (5 taps) and a minimal check-in (6 taps) must pass unchanged.
 
 **Checks**
@@ -277,3 +277,5 @@ for each component stay as they are.
   - Results: 2,042 unit tests and 162 Chromium tests pass. WebKit passes 153 and fails the same 8 as before the restyle.
     Styles are 6.2 KB and scripts 243.7 KB (limits 15 and 244.1).
   - From the before and after pictures: entry cards on Today no longer touch, and group labels have space below them.
+- 2026-12-23, from the review (`docs/reviews/013-shadcn-restyle-review.md`): it failed on AC-5 and AC-7. Steps 4.4 and 5.6
+  are open again, because the layout test misses some screens. WebKit was also run in full at 360 px: the same 8 failures.
