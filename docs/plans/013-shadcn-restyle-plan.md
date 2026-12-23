@@ -286,3 +286,5 @@ for each component stay as they are.
   - `focus.spec.ts` is new. Its 4 tests fail on the build from before these fixes, in both Chromium and WebKit.
   - `layout.spec.ts` now opens the missing screens and sheets, and also checks for text cut off at the bottom.
   - `ItemRow.test.tsx`: the default amount is now expected to read "✓ 1" instead of "1" (FR-6).
+- 2026-12-23, second review: PASS. Two side effects around the Save bar were fixed after it, with tests: Log again opened
+  partly scrolled down, and at 200% text the bar could still cover a field in WebKit.

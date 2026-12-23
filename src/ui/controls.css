@@ -72,9 +72,13 @@ textarea.c-field {
 .c-choice-row {
   @apply flex min-h-action cursor-pointer items-center gap-3 border-b border-border px-3 py-2;
 }
-/* The bar that holds a screen's main action. Scrolling to a focused field leaves room for the bar and its message. */
-html:has(.c-save-bar) {
-  scroll-padding-bottom: calc(var(--button-height) + 5rem + env(safe-area-inset-bottom, 0px));
+/* The bar that holds a screen's main action. Moving to a field leaves room for the bar and its message, which wrap at
+   large text sizes. The bar's own buttons and sheets need no room: with it, the page would jump. */
+html:has(.c-save-bar) :where(a, button, input, select, textarea) {
+  scroll-margin-bottom: calc(14rem - 88px + env(safe-area-inset-bottom, 0px));
+}
+html:has(.c-save-bar) :is(.c-save-bar, .c-sheet) :where(a, button, input, select, textarea) {
+  scroll-margin-bottom: 0;
 }
 .c-save-bar {
   @apply sticky bottom-0 z-5 border-t border-border bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))];

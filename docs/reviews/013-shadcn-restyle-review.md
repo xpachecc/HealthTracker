@@ -53,3 +53,30 @@ The 8 WebKit failures have the same titles as on the unchanged app.
   the phone check matters.
 - `/security-review` was not run. The change doesn't touch the API key, network access, the security policy, or
   import and export logic.
+
+---
+
+# Second review, after the fixes
+Date: 2026-12-23 · Commit reviewed: `f119bf3` · Reviewer: a new read-only reviewer without the build conversation
+
+## Verdict: PASS
+No acceptance criterion is broken in code. C1, C2, and S1 to S4 are fixed and have tests. S5 still applies when merging.
+AC-1 still needs the user to accept the pictures (6.4), and the iPhone trial (6.8) is open.
+
+## Found in the second review and fixed after it
+The reviewer suspected both, and measuring in Chromium and WebKit confirmed them. These fixes were tested by the builder,
+not reviewed again.
+- **Log again opened partly scrolled down.** The first fix for S1 made the page jump when Save got focus. The space is now
+  reserved for the form's own fields only.
+- **At 200% text the Save bar could still cover a field** in WebKit. More space is now reserved as text grows.
+
+`focus.spec.ts` covers both. Those tests failed on `f119bf3` and pass now.
+
+## Left as they are (all in the app before the restyle)
+- On screens with the bottom tabs, a control reached by keyboard can sit behind the tabs. Found by reading.
+- Food filters and food tags show a choice by fill and bold text, without a check mark. AC-7 allows this.
+- The food status "✓ Tolerated" shows its mark even when another status is chosen, so it can look selected.
+
+## Not checked
+A real iPhone. Not opened by the layout test: the sheets for deleting your own symptom, undoing a restore, and keeping a
+draft.

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { completeOnboarding } from './helpers';
+import { completeOnboarding, logMealViaForm } from './helpers';
 
 // Spec 013 AC-5: the focus ring can be seen, and nothing covers or cuts off the control that has it.
 
@@ -63,25 +63,41 @@ test('the focus ring stands out on the inverted Undo message', async ({ page }) 
   await expect(undo).toHaveCSS('outline-style', 'solid');
 });
 
-test('a refused Save shows the field to fix above the Save bar', async ({ page }) => {
+for (const size of [100, 200]) {
+  test(`a refused Save shows the field to fix above the Save bar at ${size}% text`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await completeOnboarding(page);
+    await page.goto('/log/meal/new');
+    await page.evaluate((percent) => {
+      document.documentElement.style.fontSize = `${percent}%`;
+    }, size);
+    await page.getByLabel('Search or add a food').fill('zzz made-up food');
+    await page.getByRole('button', { name: /as a new food/ }).click();
+    const save = page.getByRole('button', { name: /^Save meal/ });
+    const chip = page.locator('[data-slot="meal-item"]').getByRole('button', { name: 'As is' });
+    await expect(chip).toBeVisible();
+    // Put the chip behind the bar, where a user can leave it by scrolling.
+    await chip.evaluate((element) => {
+      window.scrollBy(0, element.getBoundingClientRect().bottom - window.innerHeight + 4);
+    });
+    const isAboveBar = async () => {
+      const [field, bar] = [await chip.boundingBox(), await page.locator('.c-save-bar').boundingBox()];
+      return field !== null && bar !== null && field.y + field.height <= bar.y;
+    };
+    expect(await isAboveBar()).toBe(false);
+    await save.click();
+    await expect(chip).toBeFocused();
+    await expect.poll(isAboveBar).toBe(true);
+  });
+}
+
+test('Log again opens at the top, although focus starts on Save', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 });
   await completeOnboarding(page);
-  await page.goto('/log/meal/new');
-  await page.getByLabel('Search or add a food').fill('zzz made-up food');
-  await page.getByRole('button', { name: /as a new food/ }).click();
-  const save = page.getByRole('button', { name: /^Save meal/ });
-  const chip = page.locator('[data-slot="meal-item"]').getByRole('button', { name: 'As is' });
-  await expect(chip).toBeVisible();
-  // Put the chip behind the bar, where a user can leave it by scrolling.
-  await chip.evaluate((element) => {
-    window.scrollBy(0, element.getBoundingClientRect().bottom - window.innerHeight + 4);
-  });
-  const isAboveBar = async () => {
-    const [field, bar] = [await chip.boundingBox(), await page.locator('.c-save-bar').boundingBox()];
-    return field !== null && bar !== null && field.y + field.height <= bar.y;
-  };
-  expect(await isAboveBar()).toBe(false);
-  await save.click();
-  await expect(chip).toBeFocused();
-  await expect.poll(isAboveBar).toBe(true);
+  await logMealViaForm(page, ['Applesauce', 'Apple juice, pulp-free']);
+  await page.getByRole('button', { name: /^Actions for/ }).click();
+  await page.getByRole('button', { name: 'Log again' }).click();
+  await expect(page.getByRole('button', { name: /^Save meal/ })).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight)).toBe(true);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
