@@ -22,7 +22,7 @@ Status flow: Idea → Spec'd → Designed → Planned → In progress → In rev
 | 013 | New look (shadcn restyle) | Done | Live 2026-12-24. Owner's iPhone check pending |
 | 014 | Login and sync | Planned | Spec and ADR-0014 approved, not built |
 | 015 | UI polish: header, theme button, menu, alignment | Done | Live 2026-12-24 with 013 |
-| 016 | Journal: days, one day, adding to a past day | In review | Built, not released |
+| 016 | Journal: days, one day, adding to a past day | Done | Live 2026-12-24 |
 
 ## Future roadmap (not scheduled)
 | Item | Source | Notes |
