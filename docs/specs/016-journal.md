@@ -2,7 +2,7 @@
 
 | Status | Approved by | Approved on | Size |
 |---|---|---|---|
-| Draft | | | Medium |
+| Approved | User | 2026-12-24 | Medium |
 
 Medium: it adds one screen's worth of content and changes where forms return to. Stored data does not change.
 
@@ -22,8 +22,8 @@ Mockup: [016-journal-mockup.html](../ux/016-journal-mockup.html) (four screens, 
 - Then they see that day's meals, drinks, symptoms, and check-in, and can open or edit each one
 
 **Variations**
-- V1: On a past day they tap Add, then Meal. The menu and the form name that date. After Save they are back on that day, and the
-  meal is listed.
+- V1: On a past day they tap Add, then Meal. The menu and the form name that date. After Save they are back on that
+  day, and the meal is listed.
 - V2: They forgot a whole day. It isn't in the list, so they tap "Another day", pick the date, and add to it.
 - V3: No entries at all: Journal says so, and offers Add an entry.
 - V4: More than 30 days with entries: the newest 30 show first, then "Show earlier days".
@@ -120,3 +120,4 @@ A drink is an entry of the type Drink. Several symptoms saved together count as 
 
 ## Change log
 - 2026-12-24: First draft
+- 2026-12-24: Approved by the owner, with the assumed answer to the open question (current clock time)
