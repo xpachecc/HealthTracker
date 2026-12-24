@@ -1,5 +1,6 @@
 // Spec 006 D6 Journal part: T30 RTL part (AC30 Journal day → check-in for that date, Done returns there with the
-// notice), T33 (AC33 no marker and no missed-day copy for a day without a check-in).
+// notice), T33 (AC33 no "Checked in" and no missed-day copy for a day without a check-in). Since spec 016 a day shows the
+// same check-in card as Today, and Add for that day offers Check-in too.
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -21,47 +22,38 @@ afterEach(async () => {
   await test.dispose();
 });
 
-const addGroup = () => screen.getByRole('region', { name: 'Add entry for this day' });
+const PROMPT = 'How did you feel?';
+const card = (name: string) => screen.findByRole('group', { name });
 
 describe('T30 — past-day check-in from the Journal (AC30)', () => {
-  it('"Add entry for this day" → Check-in opens that date; Done returns to the Journal day with the marker', async () => {
+  it('Check in opens that date; Done returns to the Journal day, which now says "Checked in"', async () => {
     const user = userEvent.setup();
     const { router } = renderApp(test, `/journal/${PAST}`);
-    await user.click(
-      within(await screen.findByRole('region', { name: 'Add entry for this day' })).getByRole('button', {
-        name: 'Check-in',
-      }),
-    );
+    await user.click(within(await card(PROMPT)).getByRole('button', { name: /Check in/ }));
     await waitFor(() => expect(router.state.location.pathname).toBe(`/log/checkin/${PAST}`));
     expect(await screen.findByRole('heading', { level: 1, name: 'Check-in · Oct 23' })).toBeInTheDocument();
     await user.click(within(screen.getByRole('radiogroup', { name: 'Mood' })).getByRole('radio', { name: /^6,/ }));
     await user.click(screen.getByRole('button', { name: 'Done' }));
     await waitFor(() => expect(router.state.location.pathname).toBe(`/journal/${PAST}`));
     expect((await test.repos.dailyHealth.getByLocalDate(PAST))?.mood).toBe(6);
-    // The marker appears next to the add entry once the row exists.
-    await waitFor(() => expect(screen.getAllByRole('button', { name: 'Check-in' })).toHaveLength(2));
+    expect(await card('Checked in')).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: PROMPT })).not.toBeInTheDocument();
   });
 
-  it('the marker of a day with a check-in opens that day’s check-in', async () => {
+  it('Edit on a day with a check-in opens that day’s check-in', async () => {
     await test.services.dailyHealth.patch(PAST, { overall: 5 });
     const user = userEvent.setup();
     const { router } = renderApp(test, `/journal/${PAST}`);
-    await screen.findByRole('region', { name: 'Add entry for this day' });
-    const buttons = await screen.findAllByRole('button', { name: 'Check-in' });
-    const marker = buttons.find((button) => !addGroup().contains(button));
-    expect(marker).toBeDefined();
-    await user.click(marker as HTMLElement);
+    const checkedIn = await card('Checked in');
+    expect(checkedIn).toHaveTextContent('Checked in · Overall 5');
+    await user.click(within(checkedIn).getByRole('button', { name: 'Edit' }));
     await waitFor(() => expect(router.state.location.pathname).toBe(`/log/checkin/${PAST}`));
   });
 
   it('a red flag from a Journal-day check-in shows the notice on the Journal day', async () => {
     const user = userEvent.setup();
     const { router } = renderApp(test, `/journal/${PAST}`);
-    await user.click(
-      within(await screen.findByRole('region', { name: 'Add entry for this day' })).getByRole('button', {
-        name: 'Check-in',
-      }),
-    );
+    await user.click(within(await card(PROMPT)).getByRole('button', { name: /Check in/ }));
     await user.click(
       within(await screen.findByRole('radiogroup', { name: 'Pain' })).getByRole('radio', { name: /^8,/ }),
     );
@@ -74,12 +66,10 @@ describe('T30 — past-day check-in from the Journal (AC30)', () => {
 });
 
 describe('T33 — day without a check-in (AC33)', () => {
-  it('no check-in marker and no missed-day copy', async () => {
+  it('not "Checked in", and no missed-day copy', async () => {
     renderApp(test, `/journal/${PAST}`);
-    const add = await screen.findByRole('region', { name: 'Add entry for this day' });
-    expect(screen.getAllByRole('button', { name: 'Check-in' })).toEqual([
-      within(add).getByRole('button', { name: 'Check-in' }),
-    ]);
+    expect(await card(PROMPT)).toBeInTheDocument();
+    expect(screen.queryByText(/Checked in/)).not.toBeInTheDocument();
     expect(document.body.textContent ?? '').not.toMatch(/miss/i);
   });
 });

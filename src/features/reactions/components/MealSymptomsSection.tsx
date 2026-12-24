@@ -4,12 +4,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router-dom';
 import { useServices } from '../../../app/providers';
 import type { Meal } from '../../../domain/schemas/meal';
+import { useEntryDay } from '../../_shared';
 import { reactionStrings as s } from '../strings';
 import { entryRowText, groupEntries } from './reaction-entry';
 import { buttonClass, fieldGroupClass, labelClass, listClass } from '../../../ui/classes';
 
 export function MealSymptomsSection({ mealId }: { mealId: string }) {
   const { repos } = useServices();
+  const day = useEntryDay();
   const data = useLiveQuery(async () => {
     const reactions = await repos.reactions.listByMeal(mealId);
     const meals = await repos.meals.getMany([...new Set(reactions.flatMap((reaction) => reaction.mealIds))]);
@@ -27,14 +29,14 @@ export function MealSymptomsSection({ mealId }: { mealId: string }) {
         <ul className={listClass}>
           {data.entries.map((members) => (
             <li key={members[0]?.id}>
-              <Link to={`/log/reaction/${members[0]?.id ?? ''}`}>
+              <Link to={`/log/reaction/${members[0]?.id ?? ''}`} state={{ day }}>
                 {entryRowText(members, data.liveMeals, data.customs)}
               </Link>
             </li>
           ))}
         </ul>
       )}
-      <Link to={`/log/reaction/new?meal=${mealId}`} className={buttonClass('secondary')}>
+      <Link to={`/log/reaction/new?meal=${mealId}`} state={{ day }} className={buttonClass('secondary')}>
         {s.entry.logAfterMeal}
       </Link>
     </section>

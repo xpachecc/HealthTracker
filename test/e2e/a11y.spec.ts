@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, expectNoSeriousA11yViolations, test } from './fixtures';
-import { completeOnboarding, PROFILE_ROUTES, setFirstStage, SETUP_ROUTES, SHELL_ROUTES, STAGE_ROUTES } from './helpers';
+import { completeOnboarding, logMealViaForm, PROFILE_ROUTES, setFirstStage, SETUP_ROUTES, SHELL_ROUTES, STAGE_ROUTES } from './helpers';
 
 // G-AC11 (axe part): no serious/critical violations on every route, at both project viewports (360×740, 390×844).
 
@@ -36,6 +36,26 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expectNoSeriousA11yViolations(page);
       });
     }
+
+    test('axe: spec 016 Journal with entries, the day picker, one day, and Add for that day', async ({ page }) => {
+      await completeOnboarding(page);
+      await setFirstStage(page, '⑤ Soft foods', '2026-10-18');
+      await logMealViaForm(page, ['Applesauce']);
+      const settled = () => page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+      await page.goto('/journal');
+      await expect(page.getByRole('link', { name: /1 meal/ })).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+      await page.getByRole('button', { name: 'Another day' }).click();
+      await settled();
+      await expectNoSeriousA11yViolations(page);
+      await page.keyboard.press('Escape');
+      await page.getByRole('link', { name: /1 meal/ }).click();
+      await expect(page.getByRole('button', { name: /^Actions for/ })).toBeVisible();
+      await expectNoSeriousA11yViolations(page);
+      await page.getByRole('button', { name: 'Add to this day' }).click();
+      await settled();
+      await expectNoSeriousA11yViolations(page);
+    });
 
     test('axe: /more/care-team with the add form open, and /setup/care-team with validation messages', async ({
       page,

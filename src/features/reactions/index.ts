@@ -5,6 +5,8 @@ export { reactionRoutes } from './routes';
 export {
   reactionAddSheetTiles,
   reactionExportTables,
+  reactionJournalContributions,
+  reactionJournalSources,
   reactionMealDetailSections,
   reactionMealMenuItems,
   reactionTodayContributions,

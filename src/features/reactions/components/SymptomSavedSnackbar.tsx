@@ -1,13 +1,12 @@
-// "Symptom saved." on Today after a reaction save without a red-flag notice (spec 005 AC10).
-import { useLocation, useNavigate } from 'react-router-dom';
+// "Symptom saved." on Today or a Journal day after a reaction save without a red-flag notice (spec 005 AC10).
 import { Snackbar } from '../../../ui/Snackbar';
+import { useMessageOnce } from '../../_shared';
 import { reactionStrings as s } from '../strings';
 import type { ReactionSavedState } from './ReactionForm';
 
+const savedOf = (state: unknown) => (state as Partial<ReactionSavedState> | null)?.reactionSaved;
+
 export function SymptomSavedSnackbar() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const saved = (location.state as Partial<ReactionSavedState> | null)?.reactionSaved === true;
-  if (!saved) return null;
-  return <Snackbar message={s.saved} onDismiss={() => navigate(location.pathname, { replace: true, state: null })} />;
+  const [saved, dismiss] = useMessageOnce(savedOf);
+  return saved === true ? <Snackbar message={s.saved} onDismiss={dismiss} /> : null;
 }

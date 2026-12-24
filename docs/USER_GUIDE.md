@@ -133,9 +133,18 @@ what you entered.
   bowel movement and no gas on 3 check-ins in a row, or (with an ostomy) no output and no gas, shows the same calm
   care note as for symptoms (see **Care notes**). One note per kind per day, whether it came from a symptom or a
   check-in.
-- **Past days:** open a day in Journal (`Journal` → a day) and choose **Check-in** under **Add entry for this day**; a
-  day with a check-in shows a **Check-in ✓** marker. Future days can't be filled in, and nothing mentions days you
-  skipped.
+- **Past days:** open the day in **Journal** and tap **Check in**, or **Edit** if you already checked in that day. Future
+  days can't be filled in, and nothing mentions days you skipped.
+
+## Journal
+**Journal** lists the days that have entries, newest first, with Today at the top. Each day shows how many meals, drinks
+and symptoms you logged, whether you checked in, and your diet stage.
+- Tap a day to see everything you logged on it. Each entry opens and has the same **⋯** menu as on Today.
+- **Another day** opens any day up to today, even one without entries. **Show earlier days** goes further back.
+- **To add something you forgot,** open the day and tap **Add to this day** or the green **+**. The menu's title names the
+  day ("Add to Fri, Oct 23"). The form starts on that day at the current clock time, so change the time if you need to.
+  Saving brings you back to the day.
+- **Log again** always makes a new entry for now, even from a past day. The app then says "Saved to today."
 
 ## Your symptoms list
 **More → Your symptoms list** shows every symptom by group. **Hide** removes a symptom from the choices when you log

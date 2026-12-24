@@ -1,5 +1,4 @@
-// Journal contributions (spec 003 AC17; UX §6.8). The Journal day list has no owning spec yet (master plan gap: "plans
-// add minimal row contributions only"), so these are exported for the spec that builds it to place in each day row.
+// The stage on a Journal day (spec 003 AC17; UX §6.8). The list of days says it in one line: see `../contributions`.
 import { useServices } from '../../../app/providers';
 import { localDateOf } from '../../../domain/dates/local-date';
 import { stageOnDate } from '../../../domain/diet/stage-at';
@@ -39,4 +38,12 @@ export function StageDayLabel({ date }: { date: LocalDateString }) {
   if (history === undefined) return null;
   const entry = stageOnDate(history, date, clock.tz(), clock.now());
   return entry === undefined ? null : <span className={metaClass}>{stageShortLabel(entry.stageCode)}</span>;
+}
+
+/** The stage line of a Journal day (spec 016 FR-2): what changed that day, else the stage it was on. */
+export function StageOnDay({ date }: { date: LocalDateString }) {
+  const { clock } = useServices();
+  const history = useStageHistory();
+  const changed = history?.some((entry) => localDateOf(entry.startedAt, clock.tz()) === date);
+  return changed ? <StageJournalRows date={date} /> : <StageDayLabel date={date} />;
 }

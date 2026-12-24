@@ -117,6 +117,8 @@ export const reactionStrings = {
   },
   /** Timeline rows, edit, delete and meal integration (spec 005 AC34, AC36–AC38). */
   entry: {
+    /** A day in the Journal list (spec 016). */
+    journalCount: (count: number) => `${count} ${count === 1 ? 'symptom' : 'symptoms'}`,
     row: (symptoms: string, severity: number, link: string) => `${symptoms} · ${severity}/10 · ${link}`,
     after: (meals: string) => `after ${meals}`,
     notFoodRelated: 'not food-related',

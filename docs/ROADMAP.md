@@ -19,9 +19,10 @@ Status flow: Idea → Spec'd → Designed → Planned → In progress → In rev
 | 006 | Daily check-in | Done | Built before the simplification; kept |
 | 007 | Export (CSV/JSON) + backup/restore + delete all | Done | Core (data for reporting) |
 | 012 | Food & symptom summary (one list: eaten N · symptoms after M) | Done | Core — the correlation view |
-| 013 | New look (shadcn restyle) | In review | Not live. Waits for the owner's iPhone trial |
+| 013 | New look (shadcn restyle) | Done | Live 2026-12-24. Owner's iPhone check pending |
 | 014 | Login and sync | Planned | Spec and ADR-0014 approved, not built |
-| 015 | UI polish: header, theme button, menu, alignment | In review | Built on 013; goes live with it |
+| 015 | UI polish: header, theme button, menu, alignment | Done | Live 2026-12-24 with 013 |
+| 016 | Journal: days, one day, adding to a past day | In review | Built, not released |
 
 ## Future roadmap (not scheduled)
 | Item | Source | Notes |
@@ -30,7 +31,7 @@ Status flow: Idea → Spec'd → Designed → Planned → In progress → In rev
 | Goals with auto-evaluation | spec 009 (Spec'd, planned) | Depends on 008; streak/in-a-row/stage rules already decided (D17/D18) |
 | Full reports: tolerance by preparation & stage, trends with stage markers | spec 010 (Spec'd, planned) | 012 is the simple v1 version |
 | AI-refined stage notes (Claude API, user key) | spec 011 (Spec'd, planned) | Only network feature; needs Dexie v2 migration |
-| Journal tab: day list, filters, search; Alerts inbox spec | master-plan gap table | v1 has minimal Journal day contributions only |
+| Journal search and filters; Alerts inbox spec | master-plan gap table | The list of days is built in 016 |
 | Camera: barcode scan (Open Food Facts) and AI photo suggestions | discussion 2026-10-24 | Suggestions only; user confirms every entry |
 | Doctor-visit PDF summary | grill D14 | |
 | Reminders / notifications | grill D15 ("none") | Revisit only if wanted |

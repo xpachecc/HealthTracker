@@ -4,8 +4,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useEnabledModules, useServices } from '../../../app/providers';
+import type { JournalEntryRowProps } from '../../../application/modules/types';
 import type { Meal } from '../../../domain/schemas/meal';
 import { Sheet } from '../../../ui/Sheet';
+import { useEntryDay } from '../../_shared';
 import { mealStrings as s } from '../strings';
 import { formatAmount } from './format';
 import { buttonClass, entryLinkClass, iconButtonClass, metaClass, rowClass, tileClass } from '../../../ui/classes';
@@ -23,6 +25,9 @@ export function mealTime(meal: Meal, locale: string): string {
 export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal: Meal): void }) {
   const { repos, env } = useServices();
   const navigate = useNavigate();
+  // On a Journal day, what opens from here comes back to it (spec 016 FR-10).
+  const day = useEntryDay();
+  const go = (path: string) => navigate(path, { state: { day } });
   const [menu, setMenu] = useState(false);
   // Entries other modules add to the ⋯ menu (spec 005: "Log symptom after this").
   const extraItems = useEnabledModules()
@@ -33,9 +38,9 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
   return (
     <li className={rowClass}>
       <span className={tileClass}>
-        <Icon name="meal" size={20} />
+        <Icon name={meal.mealType === 'drink' ? 'fluid' : 'meal'} size={20} />
       </span>
-      <Link to={`/log/meal/${meal.id}`} className={entryLinkClass}>
+      <Link to={`/log/meal/${meal.id}`} state={{ day }} className={entryLinkClass}>
         <span data-slot="entry-title" className="font-semibold">
           {mealTime(meal, env.locale)} · {type}
         </span>
@@ -55,14 +60,14 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
           <button
             type="button"
             className={buttonClass('secondary')}
-            onClick={() => navigate(`/log/meal/${meal.id}/edit`)}
+            onClick={() => go(`/log/meal/${meal.id}/edit`)}
           >
             {s.today.edit}
           </button>
           <button
             type="button"
             className={buttonClass('secondary')}
-            onClick={() => navigate(`/log/meal/new?repeat=${meal.id}`)}
+            onClick={() => go(`/log/meal/new?repeat=${meal.id}`)}
           >
             {s.today.logAgain}
           </button>
@@ -71,7 +76,7 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
               key={item.id}
               type="button"
               className={buttonClass('secondary')}
-              onClick={() => navigate(item.path(meal.id))}
+              onClick={() => go(item.path(meal.id))}
             >
               {item.label}
             </button>
@@ -90,4 +95,9 @@ export function MealTimelineRow({ meal, onDelete }: { meal: Meal; onDelete(meal:
       </Sheet>
     </li>
   );
+}
+
+/** The same row on a Journal day (spec 016 FR-6). */
+export function JournalMealRow({ entry, onDelete }: JournalEntryRowProps) {
+  return <MealTimelineRow meal={entry.data as Meal} onDelete={onDelete} />;
 }

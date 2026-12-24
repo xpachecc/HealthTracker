@@ -89,6 +89,8 @@ export type MealWriteInput = Omit<EntityInput<Meal>, 'localDate' | 'foodIds'> &
 export interface MealsRepository extends Repository<Meal> {
   put(entity: MealWriteInput): Promise<Meal>;
   listByLocalDate(localDate: string, opts?: ReadOptions): Promise<Meal[]>;
+  /** Newest local days with a live row, at most `limit`, newest first (Journal, spec 016). */
+  newestLocalDates(limit: number): Promise<string[]>;
   /** Meals with `from ≤ eatenAt ≤ to` (ISO instants), oldest first. */
   listBetween(from: string, to: string, opts?: ReadOptions): Promise<Meal[]>;
   /** Meals containing the food (index `*foodIds`). */
@@ -115,6 +117,8 @@ export interface EarlierMealsPage {
 export interface ReactionsRepository extends Repository<Reaction> {
   /** Reactions of a local day, oldest `observedAt` first. */
   listByLocalDate(localDate: string, opts?: ReadOptions): Promise<Reaction[]>;
+  /** Newest local days with a live row, at most `limit`, newest first (Journal, spec 016). */
+  newestLocalDates(limit: number): Promise<string[]>;
   /** Reactions with `from ≤ observedAt ≤ to` (ISO instants), oldest first. */
   listBetween(from: string, to: string, opts?: ReadOptions): Promise<Reaction[]>;
   /** Reactions that list the meal in `mealIds` (index `*mealIds`), oldest first. */
@@ -134,6 +138,8 @@ export interface CustomSymptomsRepository extends Repository<CustomSymptom> {
  * so the repository enforces it). Writes only via DailyHealthService.
  */
 export interface DailyHealthRepository extends Repository<DailyHealth> {
+  /** Newest local days with a live row, at most `limit`, newest first (Journal, spec 016). */
+  newestLocalDates(limit: number): Promise<string[]>;
   /**
    * The live row of `localDate`; with `includeDeleted`, the live row or else the most recently updated tombstone of
    * that date (the one `upsertByLocalDate` revives).

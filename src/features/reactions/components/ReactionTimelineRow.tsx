@@ -3,11 +3,14 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useServices } from '../../../app/providers';
+import type { JournalEntryRowProps } from '../../../application/modules/types';
 import type { CustomSymptom } from '../../../domain/schemas/custom-symptom';
 import type { Meal } from '../../../domain/schemas/meal';
 import type { Reaction } from '../../../domain/schemas/reaction';
 import { Sheet } from '../../../ui/Sheet';
+import { useEntryDay } from '../../_shared';
 import { reactionStrings as s } from '../strings';
+import type { ReactionDay } from './reaction-day';
 import { entryRowText, orderedMembers, storedSymptomLabel } from './reaction-entry';
 import { buttonClass, entryLinkClass, iconButtonClass, metaClass, rowClass, tileClass } from '../../../ui/classes';
 import { Icon } from '../../../ui/Icon';
@@ -22,6 +25,7 @@ export interface ReactionTimelineRowProps {
 export function ReactionTimelineRow({ members, liveMeals, customs, onDelete }: ReactionTimelineRowProps) {
   const { env } = useServices();
   const navigate = useNavigate();
+  const day = useEntryDay();
   const [menu, setMenu] = useState(false);
   const first = orderedMembers(members)[0];
   if (first === undefined) return null;
@@ -36,7 +40,7 @@ export function ReactionTimelineRow({ members, liveMeals, customs, onDelete }: R
       <span className={tileClass}>
         <Icon name="symptom" size={20} />
       </span>
-      <Link to={`/log/reaction/${first.id}`} className={entryLinkClass}>
+      <Link to={`/log/reaction/${first.id}`} state={{ day }} className={entryLinkClass}>
         <span data-slot="entry-title" className="font-semibold">{entryRowText(members, liveMeals, customs)}</span>
         <span className={metaClass}>{time}</span>
       </Link>
@@ -53,7 +57,7 @@ export function ReactionTimelineRow({ members, liveMeals, customs, onDelete }: R
           <button
             type="button"
             className={buttonClass('secondary')}
-            onClick={() => navigate(`/log/reaction/${first.id}`)}
+            onClick={() => navigate(`/log/reaction/${first.id}`, { state: { day } })}
           >
             {s.entry.edit}
           </button>
@@ -71,4 +75,9 @@ export function ReactionTimelineRow({ members, liveMeals, customs, onDelete }: R
       </Sheet>
     </li>
   );
+}
+
+/** The same row on a Journal day (spec 016 FR-6). */
+export function JournalReactionRow({ entry, onDelete }: JournalEntryRowProps) {
+  return <ReactionTimelineRow {...(entry.data as ReactionDay)} onDelete={onDelete} />;
 }

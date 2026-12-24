@@ -1,10 +1,11 @@
 // `/log/reaction/:reactionId` (spec 005 AC34, AC37): the whole entry (all live members of the group) in the form.
-// A missing or deleted entry discards its edit draft and returns to Today. Back from "+ Log that meal", the draft is
+// A missing or deleted entry discards its edit draft and returns to Today or its Journal day. Back from "+ Log that meal", the draft is
 // restored with the new meal selected.
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useServices } from '../../../app/providers';
 import type { Reaction } from '../../../domain/schemas/reaction';
+import { homeOf, useEntryDay } from '../../_shared';
 import { loggedMealIdOf } from '../../meals';
 import { useReactionDraft } from '../hooks/useReactionDraft';
 import { ReactionDetail } from './ReactionDetail';
@@ -39,13 +40,14 @@ export function EditReactionScreen() {
   const { reactionId = '' } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const day = useEntryDay();
   const loggedMealId = loggedMealIdOf(location.state);
   const draft = useReactionDraft(reactionId);
   const members = useEntryOnce(reactionId);
 
   useEffect(() => {
-    if (members === null && draft.loaded) void draft.discard().then(() => navigate('/today', { replace: true }));
-  }, [members, draft, navigate]);
+    if (members === null && draft.loaded) void draft.discard().then(() => navigate(homeOf(day), { replace: true }));
+  }, [members, draft, navigate, day]);
 
   const initial = useMemo(() => (members ? formFromEntry(members) : undefined), [members]);
   if (!draft.loaded || initial === undefined) return null;

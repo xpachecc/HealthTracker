@@ -9,6 +9,7 @@ import { stageAt } from '../../../domain/diet/stage-at';
 import type { MealItem } from '../../../domain/schemas/meal';
 import { AlertCard } from '../../../ui/AlertCard';
 import { stageShortLabel, useStageHistory } from '../../diet-stages';
+import { useEntryDay } from '../../_shared';
 import { mealStrings as s } from '../strings';
 import { summaryOf } from './ItemRow';
 import { useGoBack } from './MealForm';
@@ -18,6 +19,7 @@ export function MealDetail() {
   const { mealId = '' } = useParams();
   const { repos, services, env } = useServices();
   const goBack = useGoBack();
+  const day = useEntryDay();
 
   // UX F4: opening the meal detail marks its notes read (plan 004-E7). A failure leaves them unread; nothing is logged.
   useEffect(() => {
@@ -66,7 +68,7 @@ export function MealDetail() {
         <p className={metaClass}>
           {when} · {stage === undefined ? s.detail.noStage : stageShortLabel(stage.stageCode)}
         </p>
-        <Link to={`/log/meal/${meal.id}/edit`} className={`${buttonClass('text')} me-[-13px] flex-none`}>
+        <Link to={`/log/meal/${meal.id}/edit`} state={{ day }} className={`${buttonClass('text')} me-[-13px] flex-none`}>
           {s.detail.edit}
         </Link>
       </div>
@@ -90,7 +92,7 @@ export function MealDetail() {
         })}
       </ul>
       {meal.notes !== undefined && <p>{meal.notes}</p>}
-      <Link to={`/log/meal/new?repeat=${meal.id}`} className={buttonClass('secondary')}>
+      <Link to={`/log/meal/new?repeat=${meal.id}`} state={{ day }} className={buttonClass('secondary')}>
         {s.detail.logAgain}
       </Link>
       {sections.map(({ id, Component }) => (

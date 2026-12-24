@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { dayOfPath, useToday } from '../../features/_shared';
 import { BottomNav, type BottomNavItem } from '../../ui/BottomNav';
 import { appStrings } from '../strings';
 import { QuickAddSheet } from './QuickAddSheet';
@@ -12,6 +13,10 @@ export function BottomNavContainer() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const addRef = useRef<HTMLButtonElement>(null);
   const { nav } = appStrings;
+  const today = useToday();
+  // While a Journal day is open, + adds to that day (spec 016 FR-13).
+  const openDay = dayOfPath(pathname);
+  const day = openDay !== undefined && openDay <= today ? openDay : undefined;
 
   const items: BottomNavItem[] = [
     { kind: 'link', id: 'today', label: nav.today, icon: 'home', href: '/today', current: isUnder(pathname, '/today') },
@@ -32,7 +37,7 @@ export function BottomNavContainer() {
           </Link>
         )}
       />
-      <QuickAddSheet open={sheetOpen} onClose={() => setSheetOpen(false)} />
+      <QuickAddSheet open={sheetOpen} day={day} onClose={() => setSheetOpen(false)} />
     </>
   );
 }

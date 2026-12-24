@@ -6,6 +6,7 @@ export {
   dailyHealthAddSheetTiles,
   dailyHealthCheckInSections,
   dailyHealthJournalContributions,
+  dailyHealthJournalSources,
   dailyHealthTodayContributions,
 } from './contributions';
 export { NumberStepper } from './components/NumberStepper';

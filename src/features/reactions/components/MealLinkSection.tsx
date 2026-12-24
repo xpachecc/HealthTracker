@@ -16,9 +16,11 @@ export interface MealLinkSectionProps {
   keepDraft(): void;
   /** The form's own route, returned to after the meal is saved. */
   returnPath: string;
+  /** The Journal day this form was opened from (spec 016). */
+  day?: string;
 }
 
-export function MealLinkSection({ form, meals, change, keepDraft, returnPath }: MealLinkSectionProps) {
+export function MealLinkSection({ form, meals, change, keepDraft, returnPath, day }: MealLinkSectionProps) {
   const navigate = useNavigate();
   const [earlierOpen, setEarlierOpen] = useState(false);
   return (
@@ -42,7 +44,7 @@ export function MealLinkSection({ form, meals, change, keepDraft, returnPath }: 
         onLogMeal={() => {
           // Keep everything entered so far (AC4): the draft is restored when the meal form returns.
           keepDraft();
-          openMealFormReturning(navigate, returnPath);
+          openMealFormReturning(navigate, returnPath, day);
         }}
         onClose={() => setEarlierOpen(false)}
       />
