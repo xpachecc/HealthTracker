@@ -108,17 +108,14 @@ export const dailyHealthStrings = {
   /** Today card and Quick-add tile (AC6, UX §6.2, §6.3). No missed-day language anywhere (AC33). */
   today: {
     prompt: 'How are you today?',
+    /** A Journal day without a check-in: never says that one is missing (AC33). */
+    promptPast: 'How did you feel?',
     checkIn: 'Check in',
     checkedIn: 'Checked in',
     edit: 'Edit',
     /** "Overall 6". */
     field: (label: string, value: number) => `${label} ${value}`,
     tileDone: 'Done',
-  },
-  /** Journal day (AC30, AC33): marker only when a check-in exists; entry under "Add entry for this day". */
-  journal: {
-    marker: 'Check-in',
-    add: 'Check-in',
   },
   /** Feelings section (AC2, AC4). */
   feelings: {

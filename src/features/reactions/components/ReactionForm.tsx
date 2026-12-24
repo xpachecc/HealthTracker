@@ -1,6 +1,7 @@
 // Reaction form (spec 005 AC1–AC21, AC34; UX §6.5). New entries save through `ReactionService.logReaction`, edits of
 // a whole entry through `updateGroup`. Nothing is written before Save; the form state autosaves to its draft. After
-// save the user lands on Today (spec gap default, plan 000): "Symptom saved." there, unless a red-flag notice shows.
+// save the user lands on Today, or the Journal day it was opened from (spec 016): "Symptom saved." there, unless a
+// red-flag notice shows.
 // URLs carry ids only.
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -9,7 +10,7 @@ import { ScreenHeading } from '../../../app/shell/ScreenHeading';
 import { ReactionLinkError } from '../../../application/reactions/reaction-service';
 import { Sheet } from '../../../ui/Sheet';
 import { StickySaveBar } from '../../../ui/StickySaveBar';
-import type { UseDraftResult } from '../../_shared';
+import { homeOf, savedElsewhere, useEntryDay, type UseDraftResult } from '../../_shared';
 import { useMealSuggestions } from '../hooks/useMealSuggestions';
 import type { ReactionFormState } from '../hooks/useReactionDraft';
 import { reactionStrings as s } from '../strings';
@@ -34,7 +35,7 @@ export interface ReactionFormProps {
   banner?: ReactNode;
 }
 
-/** State passed to Today after a save without a red-flag notice. */
+/** State passed to Today or the Journal day after a save without a red-flag notice. */
 export interface ReactionSavedState {
   reactionSaved: true;
 }
@@ -43,6 +44,7 @@ export function ReactionForm(props: ReactionFormProps) {
   const { mode = { kind: 'new' }, initial, draft, offerDraft: offer = true, returnPath, banner } = props;
   const { services } = useServices();
   const navigate = useNavigate();
+  const day = useEntryDay();
   const [form, setForm] = useState(initial);
   const [offerDraft, setOfferDraft] = useState(offer && draft.draft !== undefined);
   const [error, setError] = useState<string | undefined>(undefined);
@@ -60,7 +62,7 @@ export function ReactionForm(props: ReactionFormProps) {
     setError(undefined);
     if (hasContent(next)) draft.save(next);
   };
-  const leave = () => navigate('/today', { replace: true });
+  const leave = () => navigate(homeOf(day), { replace: true });
   const block = saveBlock(form);
   const disabledReason = block === 'symptom' ? s.form.chooseSymptom : block === 'link' ? s.form.chooseLink : undefined;
 
@@ -75,7 +77,7 @@ export function ReactionForm(props: ReactionFormProps) {
           : await services.reactions.logReaction(entry);
       await draft.discard();
       const state: ReactionSavedState | null = result.showNotice ? null : { reactionSaved: true };
-      navigate('/today', { replace: true, state });
+      navigate(homeOf(day), { replace: true, state: savedElsewhere(day, result.reactions[0]?.localDate) ?? state });
     } catch (failure) {
       // The draft keeps the entry; no data is logged.
       draft.save(form);
@@ -123,6 +125,7 @@ export function ReactionForm(props: ReactionFormProps) {
           change={change}
           keepDraft={() => draft.save(form)}
           returnPath={returnPath}
+          day={day}
         />
       )}
       <section className="flex flex-col gap-4" aria-labelledby="reaction-feeling">

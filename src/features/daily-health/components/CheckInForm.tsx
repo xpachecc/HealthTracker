@@ -12,6 +12,7 @@ import type { LocalDateString } from '../../../domain/schemas/common';
 import { StickySaveBar } from '../../../ui/StickySaveBar';
 import { useSettings } from '../../settings';
 import { useCheckIn, type CheckInValues } from '../hooks/useCheckIn';
+import { homeOf, type EntryDayState } from '../../_shared';
 import { CheckInRoute } from '../routes';
 import { dailyHealthStrings as s } from '../strings';
 import type { CheckInSection, CheckInSummaryContext } from './check-in-section';
@@ -24,8 +25,9 @@ export interface CheckInRouteState {
 }
 
 function returnPathOf(state: unknown): string {
-  const returnTo = (state as CheckInRouteState | null)?.returnTo;
-  return typeof returnTo === 'string' && returnTo.startsWith('/') ? returnTo : '/today';
+  const { returnTo, day } = (state ?? {}) as CheckInRouteState & EntryDayState;
+  // The Add menu of a Journal day gives only the day (spec 016 FR-10).
+  return typeof returnTo === 'string' && returnTo.startsWith('/') ? returnTo : homeOf(day);
 }
 
 /** "Oct 24" for a LocalDate (UTC midnight + UTC zone: no shift, ADR-0008). */

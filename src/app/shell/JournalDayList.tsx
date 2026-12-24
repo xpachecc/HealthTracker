@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { JournalSource } from '../../application/modules/types';
 import { mergeDays } from '../../domain/journal/day-list';
 import { isValidLocalDate, type LocalDateString } from '../../domain/schemas/common';
-import { useToday } from '../../features/_shared';
+import { journalDayPath, useToday } from '../../features/_shared';
 import { EmptyState } from '../../ui/EmptyState';
 import { Icon, isIconName } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
@@ -22,6 +22,7 @@ import {
 } from '../../ui/classes';
 import { useEnabledModules, useServices } from '../providers';
 import { appStrings } from '../strings';
+import { JournalLoadError } from './JournalLoadError';
 import { QuickAddSheet } from './QuickAddSheet';
 import { ScreenHeading } from './ScreenHeading';
 import { dayName } from './journal-day-name';
@@ -35,6 +36,8 @@ interface DayRow {
   counts: string[];
   marks: { icon: string; text: string }[];
 }
+
+type DayList = Exclude<ReturnType<typeof useDays>, undefined | 'failed'>;
 
 function useDays(limit: number, attempt: number) {
   const { repos, clock } = useServices();
@@ -75,24 +78,23 @@ function useDays(limit: number, attempt: number) {
 export function JournalDayList() {
   const [limit, setLimit] = useState(PAGE);
   const [attempt, setAttempt] = useState(0);
+  const days = useDays(limit, attempt);
+  // The heading holds the focus, so it stays in place while the days load.
+  return (
+    <>
+      <ScreenHeading name={appStrings.screens.journal} />
+      {days === 'failed' ? (
+        <JournalLoadError onRetry={() => setAttempt(attempt + 1)} />
+      ) : (
+        days && <Days days={days} onEarlier={() => setLimit(limit + PAGE)} />
+      )}
+    </>
+  );
+}
+
+function Days({ days, onEarlier }: { days: DayList; onEarlier(): void }) {
   const [picking, setPicking] = useState(false);
   const [adding, setAdding] = useState(false);
-  const days = useDays(limit, attempt);
-  const heading = <ScreenHeading name={appStrings.screens.journal} />;
-  if (days === undefined) return heading;
-  if (days === 'failed') {
-    return (
-      <>
-        {heading}
-        <div className="flex flex-col gap-4" role="alert">
-          <p>{s.loadFailed}</p>
-          <button type="button" className={buttonClass('secondary')} onClick={() => setAttempt(attempt + 1)}>
-            {s.tryAgain}
-          </button>
-        </div>
-      </>
-    );
-  }
   const another = (
     <button type="button" className={`${buttonClass('text')} me-[-13px]`} onClick={() => setPicking(true)}>
       <Icon name="calendar" size={20} />
@@ -101,7 +103,6 @@ export function JournalDayList() {
   );
   return (
     <>
-      {heading}
       {days.logged ? (
         <section aria-labelledby="journal-days" className="flex flex-col gap-3">
           <div className="flex min-h-target flex-wrap items-center justify-between gap-x-2">
@@ -118,7 +119,7 @@ export function JournalDayList() {
             ))}
           </ul>
           {days.more && (
-            <button type="button" className={buttonClass('secondary')} onClick={() => setLimit(limit + PAGE)}>
+            <button type="button" className={buttonClass('secondary')} onClick={onEarlier}>
               {s.earlier}
             </button>
           )}
@@ -148,7 +149,7 @@ function DayLink({ row, today }: { row: DayRow; today: LocalDateString }) {
   const line = row.counts.join(' · ');
   const sentence = [name, row.label, line, ...row.marks.map((mark) => mark.text)].filter(Boolean).join(', ');
   return (
-    <Link to={`/journal/${row.date}`} className="c-list-row" aria-label={sentence}>
+    <Link to={journalDayPath(row.date)} className="c-list-row" aria-label={sentence}>
       <span className="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere">
         <span className="flex flex-wrap items-baseline justify-between gap-x-2">
           <span className={labelClass}>{name}</span>
@@ -175,7 +176,7 @@ function DayPicker({ open, today, onClose }: { open: boolean; today: LocalDateSt
   const [value, setValue] = useState<string>(today);
   const [invalid, setInvalid] = useState(false);
   const go = () => {
-    if (isValidLocalDate(value) && value <= today) navigate(`/journal/${value}`);
+    if (isValidLocalDate(value) && value <= today) navigate(journalDayPath(value));
     else setInvalid(true);
   };
   return (

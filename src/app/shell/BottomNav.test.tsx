@@ -58,6 +58,14 @@ describe('bottom nav wiring (AC17)', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/journal'));
   });
 
+  it('on a Journal day, Add names that day; on a future day it adds to today (spec 016 AC-14)', async () => {
+    const router = renderApp('/journal/2020-03-02');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add' }));
+    expect(screen.getByRole('dialog', { name: 'Add to Mon, Mar 2, 2020' })).toBeInTheDocument();
+    await act(() => router.navigate('/journal/2999-01-01'));
+    expect(screen.getByRole('dialog', { name: 'Add' })).toBeInTheDocument();
+  });
+
   it('Add opens the sheet without changing the URL', async () => {
     const router = renderApp('/journal');
     await userEvent.click(await screen.findByRole('button', { name: 'Add' }));

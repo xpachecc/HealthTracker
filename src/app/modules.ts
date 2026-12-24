@@ -2,7 +2,7 @@
 import { bowelDefaultEnabled, ostomyDefaultEnabled } from '../application/modules/ostomy-bowel-defaults';
 import type { ModuleDefinition } from '../application/modules/types';
 import { alertJournalContributions, alertRoutes, alertTodayContributions, AlertsTodayCard } from '../features/alerts';
-import { dietStageJournalSources, dietStageRoutes, MoreStageGuideRow, StageBadgeContainer } from '../features/diet-stages';
+import { dietStageJournalContributions, dietStageJournalSources, dietStageRoutes, MoreStageGuideRow, StageBadgeContainer } from '../features/diet-stages';
 import { foodRoutes } from '../features/foods';
 import {
   mealAddSheetRepeat,
@@ -18,6 +18,7 @@ import { ostomyCheckInSections } from '../features/ostomy';
 import {
   reactionAddSheetTiles,
   reactionExportTables,
+  reactionJournalContributions,
   reactionJournalSources,
   reactionMealDetailSections,
   reactionMealMenuItems,
@@ -81,6 +82,7 @@ export const moduleDefinitions: ModuleDefinition[] = [
     defaultEnabled: always,
     // Spec 003: stage guide, Stage screen, change flow, entry edit (routes added by the task that builds each screen).
     routes: dietStageRoutes,
+    journalContributions: dietStageJournalContributions,
     journalSources: dietStageJournalSources,
     moreRows: [
       { id: 'stage-guide', order: 30, labelKey: 'more.stageGuide', path: '/more/stages', component: MoreStageGuideRow },
@@ -111,6 +113,7 @@ export const moduleDefinitions: ModuleDefinition[] = [
     moreRows: symptomsMoreRows,
     addSheetTiles: reactionAddSheetTiles,
     exportTables: reactionExportTables,
+    journalContributions: reactionJournalContributions,
     journalSources: reactionJournalSources,
     todayContributions: reactionTodayContributions,
     mealMenuItems: reactionMealMenuItems,

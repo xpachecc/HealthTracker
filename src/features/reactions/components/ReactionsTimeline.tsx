@@ -3,29 +3,19 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useServices } from '../../../app/providers';
-import type { Meal } from '../../../domain/schemas/meal';
 import { Snackbar } from '../../../ui/Snackbar';
 import { useToday } from '../../_shared';
 import { reactionStrings as s } from '../strings';
 import { ReactionTimelineRow } from './ReactionTimelineRow';
-import { groupEntries } from './reaction-entry';
+import { loadReactionDay } from './reaction-day';
 
 export function ReactionsTimeline() {
   const { repos, services } = useServices();
   const today = useToday();
   const [deleted, setDeleted] = useState<string | undefined>(undefined);
   const [failed, setFailed] = useState(false);
-  const data = useLiveQuery(async () => {
-    const reactions = await repos.reactions.listByLocalDate(today);
-    const mealIds = [...new Set(reactions.flatMap((reaction) => reaction.mealIds))];
-    const meals = await repos.meals.getMany(mealIds);
-    return {
-      entries: groupEntries(reactions),
-      liveMeals: new Map<string, Meal>(meals.map((meal) => [meal.id, meal])),
-      customs: await repos.customSymptoms.all({ includeDeleted: true }),
-    };
-  }, [repos, today]);
-  if (data === undefined) return null;
+  const entries = useLiveQuery(() => loadReactionDay(repos, today), [repos, today]);
+  if (entries === undefined) return null;
 
   const remove = (reactionId: string) => {
     setFailed(false);
@@ -35,16 +25,10 @@ export function ReactionsTimeline() {
     );
   };
   return (
-    <section aria-label={s.entry.timeline} hidden={data.entries.length === 0 && deleted === undefined && !failed}>
+    <section aria-label={s.entry.timeline} hidden={entries.length === 0 && deleted === undefined && !failed}>
       <ul>
-        {data.entries.map((members) => (
-          <ReactionTimelineRow
-            key={members[0]?.id}
-            members={members}
-            liveMeals={data.liveMeals}
-            customs={data.customs}
-            onDelete={remove}
-          />
+        {entries.map((entry) => (
+          <ReactionTimelineRow key={entry.members[0]?.id} {...entry} onDelete={remove} />
         ))}
       </ul>
       {failed && <p role="alert" className="px-4 py-3">{s.entry.undoFailed}</p>}

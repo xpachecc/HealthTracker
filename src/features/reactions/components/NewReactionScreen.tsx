@@ -4,6 +4,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useServices } from '../../../app/providers';
+import type { Meal } from '../../../domain/schemas/meal';
+import { startOn, useEntryDay } from '../../_shared';
 import { loggedMealIdOf } from '../../meals';
 import { useReactionDraft } from '../hooks/useReactionDraft';
 import { ReactionForm } from './ReactionForm';
@@ -16,12 +18,13 @@ export function NewReactionScreen() {
   const loggedMealId = loggedMealIdOf(location.state);
   const mealParam = params.get('meal');
   const draft = useReactionDraft();
-  const [preselect, setPreselect] = useState<string | null | undefined>(mealParam === null ? null : undefined);
+  const day = useEntryDay();
+  const [preselect, setPreselect] = useState<Meal | null | undefined>(mealParam === null ? null : undefined);
 
   useEffect(() => {
     if (mealParam === null) return;
     let active = true;
-    void repos.meals.get(mealParam).then((meal) => active && setPreselect(meal?.id ?? null));
+    void repos.meals.get(mealParam).then((meal) => active && setPreselect(meal ?? null));
     return () => {
       active = false;
     };
@@ -29,9 +32,12 @@ export function NewReactionScreen() {
 
   const initial = useMemo(() => {
     if (preselect === undefined) return undefined;
-    const empty = emptyReactionForm(clock.now());
-    return preselect === null ? empty : { ...empty, mealIds: [preselect] };
-  }, [clock, preselect]);
+    const start = startOn(day, clock.now(), clock.tz());
+    if (preselect === null) return emptyReactionForm(start);
+    // On a past day the current clock time can be before the meal; a symptom after it can't be (spec 005 B3).
+    const eaten = new Date(preselect.eatenAt);
+    return { ...emptyReactionForm(day !== undefined && eaten > start ? eaten : start), mealIds: [preselect.id] };
+  }, [clock, preselect, day]);
 
   if (!draft.loaded || initial === undefined) return null;
   if (loggedMealId !== undefined) {

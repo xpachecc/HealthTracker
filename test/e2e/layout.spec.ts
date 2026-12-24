@@ -267,8 +267,7 @@ for (const size of TEXT_SIZES) {
 
       await page.goto('/journal/2026-10-24');
       await setTextSize(page, size);
-      // The day's own row and the add button
-      await expect(page.getByRole('button', { name: 'Check-in' })).toHaveCount(2);
+      await expect(page.getByRole('group', { name: 'Checked in' })).toBeVisible();
       await expectGoodLayout(page);
 
       await page.goto('/more/data');
@@ -284,6 +283,24 @@ for (const size of TEXT_SIZES) {
       });
       const preview = page.getByRole('dialog', { name: 'Restore from backup' });
       await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
+      await expectGoodLayout(page);
+    });
+
+    test('layout: the Journal with days, one day, and its sheets', async ({ page }) => {
+      await completeOnboarding(page);
+      await setFirstStage(page, '③ Full liquid', '2026-10-18');
+      await logMealViaForm(page, ['Apple juice, pulp-free']);
+      await page.goto('/journal');
+      await setTextSize(page, size);
+      await expect(page.getByRole('link', { name: /1 meal/ })).toBeVisible();
+      await expectGoodLayout(page);
+      await checkSheet(page, () => page.getByRole('button', { name: 'Another day' }).click());
+      await page.getByRole('link', { name: /1 meal/ }).click();
+      await expect(page.getByRole('button', { name: /^Actions for/ })).toBeVisible();
+      await expectGoodLayout(page);
+      await checkSheet(page, () => page.getByRole('button', { name: 'Add to this day' }).click());
+      await page.getByRole('link', { name: /^Previous day/ }).click();
+      await expect(page.getByText('No entries on this day.')).toBeVisible();
       await expectGoodLayout(page);
     });
 

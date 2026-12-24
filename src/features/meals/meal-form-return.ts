@@ -5,19 +5,23 @@
 /** Router state of `/log/meal/new` when opened for a return. */
 export interface MealFormReturnState {
   returnTo: string;
+  /** The Journal day the other form was opened from (spec 016). */
+  day?: string;
 }
 
 /** Router state of the return path after the meal was saved. */
 export interface MealLoggedState {
   loggedMealId: string;
+  day?: string;
 }
 
 /** Opens the new-meal form; after Save it navigates to `returnTo` (an in-app `/log/…` path) with `loggedMealId`. */
 export function openMealFormReturning(
   navigate: (path: string, options: { state: MealFormReturnState }) => void,
   returnTo: string,
+  day?: string,
 ): void {
-  navigate('/log/meal/new', { state: { returnTo } });
+  navigate('/log/meal/new', { state: { returnTo, day } });
 }
 
 /** The return path from router state, accepted only for in-app `/log/` paths. */

@@ -9,7 +9,7 @@ import type { MealType } from '../../../domain/schemas/meal';
 import { useAnnounce } from '../../../ui/LiveRegion';
 import { Sheet } from '../../../ui/Sheet';
 import { StickySaveBar } from '../../../ui/StickySaveBar';
-import type { UseDraftResult } from '../../_shared';
+import { homeOf, savedElsewhere, useEntryDay, type UseDraftResult } from '../../_shared';
 import type { MealFormState } from '../hooks/useMealDraft';
 import { mealStrings as s } from '../strings';
 import { returnPathOf, type MealLoggedState } from '../meal-form-return';
@@ -32,11 +32,12 @@ export interface MealFormProps {
   focusSave?: boolean;
 }
 
-/** Back to where the form was opened from (Today when it was the first page). */
+/** Back to where the form was opened from (its Journal day or Today when it was the first page). */
 export function useGoBack(): () => void {
   const navigate = useNavigate();
   const location = useLocation();
-  return () => (location.key === 'default' ? navigate('/today', { replace: true }) : navigate(-1));
+  const day = useEntryDay();
+  return () => (location.key === 'default' ? navigate(homeOf(day), { replace: true }) : navigate(-1));
 }
 
 export function MealForm({ mode, initial, draft, banner, focusSave = false }: MealFormProps) {
@@ -45,6 +46,7 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   const goBack = useGoBack();
   const navigate = useNavigate();
   const location = useLocation();
+  const day = useEntryDay();
   // Opened by another feature to log a meal and come back (spec 005 AC4).
   const returnTo = mode.kind === 'new' ? returnPathOf(location.state) : undefined;
   const [form, setForm] = useState(initial);
@@ -105,8 +107,12 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
           : await services.meals.updateMeal(mode.mealId, mealDraft);
       await draft.discard();
       announce(s.form.saved(typeLabel, result.alerts.length));
-      if (returnTo === undefined) goBack();
-      else navigate(returnTo, { replace: true, state: { loggedMealId: result.meal.id } satisfies MealLoggedState });
+      // Saved on another day than the one it was opened from (Log again, a changed date): that day says so.
+      const elsewhere = mode.kind === 'new' ? savedElsewhere(day, result.meal.localDate) : null;
+      if (returnTo !== undefined) {
+        navigate(returnTo, { replace: true, state: { loggedMealId: result.meal.id, day } satisfies MealLoggedState });
+      } else if (elsewhere !== null) navigate(homeOf(day), { replace: true, state: elsewhere });
+      else goBack();
     } catch (error) {
       // The draft keeps the meal (AC45); no data is logged.
       draft.save(form);

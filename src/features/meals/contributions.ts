@@ -1,6 +1,7 @@
 // `meals` module contributions (spec 004 §Technical Design; assembled in app/modules.ts).
 import type { AddSheetRepeatContribution, AddSheetTile, JournalSource, TodayContribution } from '../../application/modules/types';
 import type { UserTableName } from '../../domain/schemas/export-envelope';
+import { JournalMealRow } from './components/MealTimelineRow';
 import { MealsTimeline } from './components/MealsTimeline';
 import { MealTallyTiles } from './components/MealTallyTiles';
 import { RepeatChip } from './components/RepeatChip';
@@ -40,6 +41,18 @@ export const mealJournalSources: JournalSource[] = [
         ...(meals.length > drinks ? [s.journal.meals(meals.length - drinks)] : []),
         ...(drinks > 0 ? [s.journal.drinks(drinks)] : []),
       ];
+    },
+    entries: {
+      load: async ({ repos }, date) =>
+        (await repos.meals.listByLocalDate(date)).map((meal) => ({
+          id: meal.id,
+          at: meal.eatenAt,
+          data: meal,
+          deletedText: s.today.deleted(s.mealType[meal.mealType]),
+        })),
+      Row: JournalMealRow,
+      remove: ({ meals }, id) => meals.deleteMeal(id),
+      restore: ({ meals }, id) => meals.restoreMeal(id),
     },
   },
 ];

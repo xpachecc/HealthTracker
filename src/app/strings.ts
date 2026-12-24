@@ -30,6 +30,7 @@ export const appStrings = {
   },
   quickAdd: {
     title: 'Add',
+    titleForDay: (day: string) => `Add to ${day}`,
     close: 'Close',
     tiles: {
       'quickAdd.meal': 'Meal',
@@ -65,7 +66,15 @@ export const appStrings = {
     earlier: 'Show earlier days',
     loadFailed: "Couldn't load your entries. They are still saved.",
     tryAgain: 'Try again',
-    addForDay: 'Add entry for this day',
+    otherDays: 'Other days',
+    previousDay: (name: string) => `Previous day, ${name}`,
+    nextDay: (name: string) => `Next day, ${name}`,
+    dayEmpty: 'No entries on this day.',
+    addToDay: 'Add to this day',
+    undo: 'Undo',
+    changeFailed: "Couldn't update just now. Your entry is still saved — try again.",
+    savedToday: 'Saved to today.',
+    savedOn: (day: string) => `Saved to ${day}.`,
   },
   placeholder: {
     comingSoon: 'This screen arrives in a later update.',

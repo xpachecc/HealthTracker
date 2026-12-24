@@ -4,7 +4,8 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
 import { useServices } from '../../../app/providers';
-import { useToday } from '../../_shared';
+import type { LocalDateString } from '../../../domain/schemas/common';
+import { journalDayPath, useToday } from '../../_shared';
 import { checkInPath } from '../routes';
 import { dailyHealthStrings as s } from '../strings';
 import type { CheckInRouteState } from './CheckInForm';
@@ -12,20 +13,31 @@ import { buttonClass, labelClass, listCardClass, metaClass, rowClass, tileClass 
 import { Icon } from '../../../ui/Icon';
 
 export function TodayCheckInCard() {
+  return <CheckInCard date={useToday()} returnTo="/today" />;
+}
+
+/** The same card on a Journal day (spec 016 FR-7; 006 AC30, AC33): Done returns there. */
+export function JournalCheckInCard({ date }: { date: LocalDateString }) {
+  // A day after today has no check-in to open.
+  return date > useToday() ? null : <CheckInCard date={date} returnTo={journalDayPath(date)} />;
+}
+
+function CheckInCard({ date, returnTo }: { date: LocalDateString; returnTo: string }) {
   const { repos } = useServices();
   const today = useToday();
   const navigate = useNavigate();
-  const stored = useLiveQuery(async () => ({ row: await repos.dailyHealth.getByLocalDate(today) }), [repos, today]);
+  const prompt = date === today ? s.today.prompt : s.today.promptPast;
+  const stored = useLiveQuery(async () => ({ row: await repos.dailyHealth.getByLocalDate(date) }), [repos, date]);
   if (stored === undefined) return null;
-  const open = () => navigate(checkInPath(today), { state: { returnTo: '/today' } satisfies CheckInRouteState });
+  const open = () => navigate(checkInPath(date), { state: { returnTo } satisfies CheckInRouteState });
   const { row } = stored;
 
   if (row === undefined) {
     return (
-      <div className={listCardClass} role="group" aria-label={s.today.prompt}>
+      <div className={listCardClass} role="group" aria-label={prompt}>
         <div className={rowClass}>
           <SunTile />
-          <span className={`${labelClass} min-w-0 flex-1`}>{s.today.prompt}</span>
+          <span className={`${labelClass} min-w-0 flex-1`}>{prompt}</span>
           <button type="button" className={`${buttonClass('text')} c-cover`} onClick={open}>
             {s.today.checkIn} <Icon name="chevron-right" size={18} />
           </button>
@@ -55,11 +67,12 @@ const SunTile = () => (
   </span>
 );
 
-/** Quick-add Check-in tile status (AC6): "Done ✓" when today's check-in exists; the tile still opens the form. */
-export function CheckInTileStatus() {
+/** Quick-add Check-in tile status (AC6): "Done ✓" when the check-in of today, or of the Journal day being added to, exists; the tile still opens the form. */
+export function CheckInTileStatus({ day }: { day?: LocalDateString }) {
   const { repos } = useServices();
   const today = useToday();
-  const row = useLiveQuery(async () => (await repos.dailyHealth.getByLocalDate(today)) ?? null, [repos, today]);
+  const date = day ?? today;
+  const row = useLiveQuery(async () => (await repos.dailyHealth.getByLocalDate(date)) ?? null, [repos, date]);
   if (row === undefined || row === null) return null;
   return (
     <span className={metaClass}>

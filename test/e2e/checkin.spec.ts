@@ -60,22 +60,20 @@ test('AC3: a value set without Done survives a reload (autosave)', async ({ page
   await expect(page.getByRole('button', { name: 'Notes · Slept in the chair, edit' })).toBeVisible();
 });
 
-test('T30: Journal day → Add entry for this day → Check-in for that past date; Done returns there (AC30, AC33)', async ({
+test('T30: Journal day → Check in for that past date; Done returns there (AC30, AC33)', async ({
   page,
 }) => {
   await setUp(page);
   await page.goto('/journal/2026-10-22');
-  const add = page.getByRole('region', { name: 'Add entry for this day' });
-  // No check-in yet: only the add entry, no marker.
-  await expect(page.getByRole('button', { name: 'Check-in' })).toHaveCount(1);
-  await add.getByRole('button', { name: 'Check-in' }).click();
+  // No check-in yet: a neutral question, not "Checked in".
+  await expect(page.getByText('Checked in')).toHaveCount(0);
+  await page.getByRole('group', { name: 'How did you feel?' }).getByRole('button', { name: 'Check in' }).click();
   await expect(page).toHaveURL(/\/log\/checkin\/2026-10-22$/);
   await expect(page.locator('main h1')).toHaveText('Check-in · Oct 22');
   await scale(page, 'Overall', 5).click();
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page).toHaveURL(/\/journal\/2026-10-22$/);
-  // The marker now shows for that day.
-  await expect(page.getByRole('button', { name: 'Check-in' })).toHaveCount(2);
+  await expect(page.getByRole('group', { name: 'Checked in' })).toContainText('Overall 5');
 });
 
 test('AC31: a future date redirects to today’s check-in', async ({ page }) => {

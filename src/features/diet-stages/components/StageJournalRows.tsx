@@ -39,3 +39,11 @@ export function StageDayLabel({ date }: { date: LocalDateString }) {
   const entry = stageOnDate(history, date, clock.tz(), clock.now());
   return entry === undefined ? null : <span className={metaClass}>{stageShortLabel(entry.stageCode)}</span>;
 }
+
+/** The stage line of a Journal day (spec 016 FR-2): what changed that day, else the stage it was on. */
+export function StageOnDay({ date }: { date: LocalDateString }) {
+  const { clock } = useServices();
+  const history = useStageHistory();
+  const changed = history?.some((entry) => localDateOf(entry.startedAt, clock.tz()) === date);
+  return changed ? <StageJournalRows date={date} /> : <StageDayLabel date={date} />;
+}

@@ -3,6 +3,8 @@
 import type { UserTableName } from '../../domain/schemas/export-envelope';
 import type { ModuleId } from '../../domain/schemas/settings';
 import type { PatientProfile } from '../../domain/schemas/patient-profile';
+import type { MealService } from '../meals/meal-service';
+import type { ReactionService } from '../reactions/reaction-service';
 import type { DomainEvent } from '../events/domain-events';
 import type {
   CustomSymptomsRepository,
@@ -36,10 +38,13 @@ export interface AddSheetTile {
   order: number;
   labelKey: string;
   icon: string;
-  /** Opens the tile's flow; the sheet passes the router's navigate (paths carry no entry content). */
-  open(navigate: (path: string) => void): void;
   /**
-   * Optional live status line rendered inside the tile under its label (spec 006 Check-in "Done ✓"); typed as
+   * Opens the tile's flow; the sheet passes the router's navigate (paths carry no entry content). `day` is set when
+   * adding to a Journal day (spec 016); the sheet also passes it on in the router's state.
+   */
+  open(navigate: (path: string) => void, day?: string): void;
+  /**
+   * Optional live status line rendered inside the tile under its label (spec 006 Check-in "Done ✓"), given `{ day }`; typed as
    * `unknown` here (React-free) and narrowed by the sheet. Renders nothing when there is no status.
    */
   status?: unknown;
@@ -117,15 +122,13 @@ export interface CheckInSectionContribution {
 }
 
 /**
- * Minimal Journal day contribution (`/journal/:date`; master plan spec gap "Journal tab has no owning spec" — accepted
- * default "Plans add minimal row contributions only"). `journal-day` renders day content (e.g. a check-in marker);
- * `journal-add` renders an entry under "Add entry for this day". The component receives `{ date }` (a LocalDate) and is
- * typed as `unknown` here (React-free), narrowed by the Journal screen.
+ * Content above a Journal day's entries (`/journal/:date`, spec 016), such as its check-in. The component receives
+ * `{ date }` (a LocalDate) and is typed as `unknown` here (React-free), narrowed by the Journal screen.
  */
 export interface JournalContribution {
   id: string;
   order: number;
-  slot: 'journal-day' | 'journal-add';
+  slot: 'journal-day';
   component: unknown;
 }
 
@@ -141,7 +144,29 @@ export interface JournalContext {
   clock: { now(): Date; tz(): string };
 }
 
-/** One module's part of the Journal (spec 016). Reads only. */
+/** The services a Journal row may delete and restore with. */
+export interface JournalServices {
+  meals: Pick<MealService, 'deleteMeal' | 'restoreMeal'>;
+  reactions: Pick<ReactionService, 'delete' | 'restore'>;
+}
+
+/** One row of a Journal day. */
+export interface JournalEntry {
+  id: string;
+  /** Instant it is sorted by. */
+  at: string;
+  /** What the module's own row component shows. */
+  data: unknown;
+  /** "Lunch deleted." */
+  deletedText: string;
+}
+
+export interface JournalEntryRowProps {
+  entry: JournalEntry;
+  onDelete(): void;
+}
+
+/** One module's part of the Journal (spec 016). */
 export interface JournalSource {
   id: string;
   order: number;
@@ -155,6 +180,14 @@ export interface JournalSource {
   mark?(ctx: JournalContext, date: string): Promise<{ icon: string; text: string } | undefined>;
   /** Short text beside the date, e.g. the diet stage. */
   label?(ctx: JournalContext, date: string): Promise<string | undefined>;
+  /** Its rows on one day, merged with other modules' rows by time. */
+  entries?: {
+    load(ctx: JournalContext, date: string): Promise<JournalEntry[]>;
+    /** `<li>` component taking `JournalEntryRowProps` (typed `unknown` here, React-free; narrowed by the Journal). */
+    Row: unknown;
+    remove(services: JournalServices, id: string): Promise<unknown>;
+    restore(services: JournalServices, id: string): Promise<unknown>;
+  };
 }
 
 export type EventHandlerRegistration = {

@@ -1,9 +1,14 @@
 // `diet` module Journal source (spec 016 FR-2): the stage on a day, or the change when it changed that day.
-import type { JournalSource } from '../../application/modules/types';
+import type { JournalContribution, JournalSource } from '../../application/modules/types';
 import { localDateOf } from '../../domain/dates/local-date';
 import { stageOnDate } from '../../domain/diet/stage-at';
+import { StageOnDay } from './components/StageJournalRows';
 import { stageShortLabel } from './components/stage-labels';
 import { dietStageStrings as s } from './strings';
+
+export const dietStageJournalContributions: JournalContribution[] = [
+  { id: 'stage', order: 5, slot: 'journal-day', component: StageOnDay },
+];
 
 export const dietStageJournalSources: JournalSource[] = [
   {

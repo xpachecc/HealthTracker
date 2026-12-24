@@ -1,6 +1,7 @@
 // Route screens for the meal form: `/log/meal/new` (`?type=drink`, `?repeat=<mealId>`) and `/log/meal/:mealId/edit`
 // (spec 004 §UX notes, §B12).
 import { useEffect, useMemo, useState } from 'react';
+import { homeOf, startOn, useEntryDay } from '../../_shared';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useServices } from '../../../app/providers';
 import { localDateOf } from '../../../domain/dates/local-date';
@@ -34,15 +35,16 @@ export function NewMealScreen() {
   const repeatId = params.get('repeat');
   const draft = useMealDraft();
   const source = useMealOnce(repeatId);
+  const day = useEntryDay();
 
   const prepared = useMemo(() => {
     if (source === undefined) return undefined;
     const now = clock.now();
     // An unknown or deleted repeat source opens an empty form, without an error (§B12).
-    if (source === null) return { initial: emptyForm(now, clock.tz(), drinkMode), banner: undefined };
+    if (source === null) return { initial: emptyForm(startOn(day, now, clock.tz()), clock.tz(), drinkMode), banner: undefined };
     const copy = copyMealForRepeat(source, ids, now);
     const today = localDateOf(now, clock.tz());
-    const day =
+    const sourceDay =
       source.localDate === today
         ? s.repeat.today
         : source.localDate === previousLocalDate(today)
@@ -57,8 +59,8 @@ export function NewMealScreen() {
       drinkMode: copy.mealType === 'drink',
       items: copy.items.map(loadedItem),
     };
-    return { initial, banner: s.repeat.banner(day, s.mealType[copy.mealType]) };
-  }, [source, clock, ids, env.locale, drinkMode]);
+    return { initial, banner: s.repeat.banner(sourceDay, s.mealType[copy.mealType]) };
+  }, [source, clock, ids, env.locale, drinkMode, day]);
 
   if (!draft.loaded || prepared === undefined) return null;
   return (
@@ -96,11 +98,12 @@ export function EditMealScreen() {
   const navigate = useNavigate();
   const draft = useMealDraft(mealId);
   const meal = useMealOnce(mealId);
+  const day = useEntryDay();
 
   useEffect(() => {
     // An edit draft whose meal no longer exists is discarded when opened (DATA_MODEL §3.13).
-    if (meal === null && draft.loaded) void draft.discard().then(() => navigate('/today', { replace: true }));
-  }, [meal, draft, navigate]);
+    if (meal === null && draft.loaded) void draft.discard().then(() => navigate(homeOf(day), { replace: true }));
+  }, [meal, draft, navigate, day]);
 
   const initial = useMemo(() => (meal ? formFromMeal(meal) : undefined), [meal]);
   if (!draft.loaded || initial === undefined) return null;
