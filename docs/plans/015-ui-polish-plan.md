@@ -59,7 +59,7 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
 - [x] **4.1** Apply the same cards, lists, and spacing
 - [x] **4.2** New pictures of every screen and sheet in both themes, checked against findings 1 to 11
 - [x] **4.3** Update `docs/ux/000-app-ui.md` with the wording below, the user guide, and the roadmap
-- [ ] **4.4** `/check-readiness`, `/review-build`, then refresh the test copy for the owner's iPhone trial
+- [x] **4.4** `/check-readiness`, `/review-build`, then refresh the test copy for the owner's iPhone trial
 
 **Checks**
 - [x] `bash scripts/check.sh all` passes; the 8 Safari-engine tests that failed before 013 are compared by name
@@ -110,3 +110,4 @@ Each phase leaves a working app. Everything stays on `feat/015-ui-polish`.
   - Review fixes: the menu now covers the bottom tabs, the Fluids sheet no longer takes the tile styles, focus outlines on
     Today are drawn inside the cards, the header wraps at 200% text, and Back on a journal day goes to the Journal.
   - The full-check boxes for phases 1 to 3 were checked on the finished work, not after each phase.
+  - 2026-12-24: The owner accepted the look on the test copy ("Looks good").

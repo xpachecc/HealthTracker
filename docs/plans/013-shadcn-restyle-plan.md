@@ -143,7 +143,7 @@ names, `docs/ux/000-app-ui.md`, `docs/platform/`, `docs/USER_GUIDE.md`
       change for the review.
 - [x] **6.2** Delete the old style rules and the `legacy` layer.
 - [x] **6.3** Test: a script fails if a class from the old files is still used in `src/`.
-- [ ] **6.4** Take the screenshots from 1.2 again and compare each pair by eye. Show them to the user for acceptance.
+- [x] **6.4** Take the screenshots from 1.2 again and compare each pair by eye. Show them to the user for acceptance.
 - [x] **6.5** Update old data safely: open the old build, add made-up entries, serve the new build at the same address,
       and confirm they still show. Restore a backup made in the old build. Then serve the old build again and confirm
       it reads the same entries (E4).
@@ -291,3 +291,5 @@ for each component stay as they are.
 - 2026-12-23, from the iPhone trial (6.8): the user could not save a meal with a new food, because no preparation was
   chosen. New foods now start as "As is" (spec 004 AC12, Q-004-1). `item-defaults.test.ts` expects the new default,
   `FoodPicker.test.tsx` has a new test, and `focus.spec.ts` now uses "Other" to get a refused Save.
+- 2026-12-24: The owner accepted the look on the test copy, with spec 015 applied ("Looks good"). They did not report
+  results for 6.8 step by step or a timed meal, so those boxes stay open.
