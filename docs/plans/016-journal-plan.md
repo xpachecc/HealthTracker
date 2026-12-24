@@ -102,7 +102,7 @@ because it changes three forms that already work. Entry rows, the check-in card,
       wide font too, because GitHub's Linux machine found faults that way in 015.
 - [x] **4.2** Take light and dark pictures of the four mockup screens and compare them.
 - [x] **4.3** Correct the user guide ("Past days") and the design guide (6.8, and search and filters marked as later).
-- [ ] **4.4** Run `/review-build`, then refresh the test copy for the owner's iPhone trial.
+- [x] **4.4** Run `/review-build`, then refresh the test copy for the owner's iPhone trial.
 
 **Checks**
 - [x] The 8 Safari-engine tests that failed before 013 are compared by name, and no other test fails

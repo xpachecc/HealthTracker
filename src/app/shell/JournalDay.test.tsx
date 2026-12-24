@@ -138,6 +138,63 @@ describe('one day', () => {
     expect(screen.queryByRole('link', { name: /^Yesterday/ })).not.toBeInTheDocument();
   });
 
+  it('E5: a check-in dated tomorrow here is shown on its day, without a way to open it', async () => {
+    test.clock.setTz('Asia/Tokyo');
+    await test.services.dailyHealth.patch('2026-10-25', { overall: 6 });
+    test.clock.setTz('America/Chicago');
+    const { router } = renderApp(test, '/journal');
+    await user.click(await screen.findByRole('link', { name: /^Sun, Oct 25/ }));
+    expect(await screen.findByText(/^Checked in · Overall 6/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Edit' })).not.toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/journal/2026-10-25');
+  });
+
+  it('E5: Undo on a day that is tomorrow here stays on the day', async () => {
+    test.clock.setTz('Asia/Tokyo');
+    await log(NOW);
+    test.clock.setTz('America/Chicago');
+    const { router } = renderApp(test, '/journal/2026-10-25');
+    await openMenu('Actions for lunch');
+    await user.click(await screen.findByRole('button', { name: 'Delete' }));
+    expect(await screen.findByText('No entries on this day.')).toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: 'Undo' }));
+    await waitFor(async () => expect(await titles()).toHaveLength(1));
+    expect(router.state.location.pathname).toBe('/journal/2026-10-25');
+  });
+
+  it('a failed Delete says the entry is still saved', async () => {
+    await log('2026-10-23T14:00:00.000Z');
+    vi.spyOn(test.services.meals, 'deleteMeal').mockRejectedValue(new Error('full'));
+    renderApp(test, `/journal/${PAST}`);
+    await openMenu('Actions for lunch');
+    await user.click(await screen.findByRole('button', { name: 'Delete' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Your entry is still saved');
+    expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument();
+  });
+
+  it('a failed Undo keeps Undo, so it can be tried again', async () => {
+    const meal = await log('2026-10-23T14:00:00.000Z');
+    const spy = vi.spyOn(test.services.meals, 'restoreMeal').mockRejectedValue(new Error('full'));
+    renderApp(test, `/journal/${PAST}`);
+    await openMenu('Actions for lunch');
+    await user.click(await screen.findByRole('button', { name: 'Delete' }));
+    await user.click(await screen.findByRole('button', { name: 'Undo' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("Couldn't restore just now. Try again.");
+    spy.mockRestore();
+    await user.click(screen.getByRole('button', { name: 'Undo' }));
+    await waitFor(async () => expect(await test.repos.meals.get(meal.id)).toBeDefined());
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument());
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('E8: when nothing can be read, the check-in too, the day offers Try again', async () => {
+    vi.spyOn(test.repos.meals, 'listByLocalDate').mockRejectedValue(new Error('read failed'));
+    vi.spyOn(test.repos.dailyHealth, 'getByLocalDate').mockRejectedValue(new Error('read failed'));
+    renderApp(test, `/journal/${PAST}`);
+    expect(await screen.findByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.queryByText(/Something went wrong/)).not.toBeInTheDocument();
+  });
+
   it('E8: a failed read offers Try again, not "No entries"', async () => {
     const spy = vi.spyOn(test.repos.meals, 'listByLocalDate').mockRejectedValue(new Error('read failed'));
     renderApp(test, `/journal/${PAST}`);
@@ -255,6 +312,69 @@ describe('adding to a day', () => {
     await save();
     await at(router, `/journal/${PAST}`);
     expect(await screen.findByText('Saved to October 22.')).toBeInTheDocument();
+  });
+
+  it('AC-8, E3: Start new drops the waiting draft and uses the day', async () => {
+    await test.repos.drafts.put('form:meal-new', {
+      eatenAt: '2026-10-22T14:00:00.000Z',
+      mealType: 'breakfast',
+      mealTypeTouched: true,
+      drinkMode: false,
+      items: [{ ...item, id: '00000000-0000-4000-8000-000000000001' }],
+    });
+    const { router } = renderApp(test, `/journal/${PAST}`);
+    await add('Meal');
+    await user.click(await screen.findByRole('button', { name: /Start new/ }));
+    expect(await screen.findByText('Yesterday 12:40 PM')).toBeInTheDocument();
+    await chooseFood();
+    await save();
+    await at(router, `/journal/${PAST}`);
+    expect(await test.repos.meals.listByLocalDate(PAST)).toHaveLength(1);
+    expect(await test.repos.meals.listByLocalDate('2026-10-22')).toHaveLength(0);
+  });
+
+  it('"Saved to today." is not shown again after a later save on the day', async () => {
+    await log('2026-10-23T14:00:00.000Z', 'breakfast');
+    const { router } = renderApp(test, `/journal/${PAST}`);
+    await openMenu('Actions for breakfast');
+    await user.click(await screen.findByRole('button', { name: 'Log again' }));
+    await screen.findByText(/^Now · /);
+    await save();
+    expect(await screen.findByText('Saved to today.')).toBeInTheDocument();
+    await add('Meal');
+    await chooseFood();
+    await save();
+    await at(router, `/journal/${PAST}`);
+    await waitFor(async () => expect(await titles()).toHaveLength(2));
+    expect(screen.queryByText('Saved to today.')).not.toBeInTheDocument();
+  });
+
+  it('AC-9: moving a meal or a symptom with Edit says where it went', async () => {
+    await log('2026-10-23T14:00:00.000Z', 'breakfast');
+    await gas('2026-10-23T16:00:00.000Z');
+    const { router } = renderApp(test, `/journal/${PAST}`);
+    for (const name of ['Actions for breakfast', 'Actions for Gas']) {
+      await openMenu(name);
+      await user.click(await screen.findByRole('button', { name: 'Edit' }));
+      await user.click(await screen.findByRole('button', { name: 'Now' }));
+      await save();
+      await at(router, `/journal/${PAST}`);
+      expect(await screen.findByText('Saved to today.')).toBeInTheDocument();
+    }
+    expect(await test.repos.meals.listByLocalDate('2026-10-24')).toHaveLength(1);
+    expect(await test.repos.reactions.listByLocalDate('2026-10-24')).toHaveLength(1);
+  });
+
+  it('editing a meal without moving it shows no message', async () => {
+    await log('2026-10-23T14:00:00.000Z', 'breakfast');
+    const { router } = renderApp(test, `/journal/${PAST}`);
+    await openMenu('Actions for breakfast');
+    await user.click(await screen.findByRole('button', { name: 'Edit' }));
+    await user.type(await screen.findByLabelText(/Notes/), 'slow');
+    await save();
+    await at(router, `/journal/${PAST}`);
+    await waitFor(async () => expect(await titles()).toHaveLength(1));
+    expect(screen.queryByText(/^Saved to/)).not.toBeInTheDocument();
   });
 
   it('E4: a failed save keeps the form and its date', async () => {

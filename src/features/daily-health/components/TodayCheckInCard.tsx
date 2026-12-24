@@ -18,8 +18,7 @@ export function TodayCheckInCard() {
 
 /** The same card on a Journal day (spec 016 FR-7; 006 AC30, AC33): Done returns there. */
 export function JournalCheckInCard({ date }: { date: LocalDateString }) {
-  // A day after today has no check-in to open.
-  return date > useToday() ? null : <CheckInCard date={date} returnTo={journalDayPath(date)} />;
+  return <CheckInCard date={date} returnTo={journalDayPath(date)} />;
 }
 
 function CheckInCard({ date, returnTo }: { date: LocalDateString; returnTo: string }) {
@@ -32,8 +31,10 @@ function CheckInCard({ date, returnTo }: { date: LocalDateString; returnTo: stri
   const open = () => navigate(checkInPath(date), { state: { returnTo } satisfies CheckInRouteState });
   const { row } = stored;
 
+  // A day after today exists only after travelling west (016 E5): what was logged shows, but it can't be opened yet.
+  const later = date > today;
   if (row === undefined) {
-    return (
+    return later ? null : (
       <div className={listCardClass} role="group" aria-label={prompt}>
         <div className={rowClass}>
           <SunTile />
@@ -53,9 +54,11 @@ function CheckInCard({ date, returnTo }: { date: LocalDateString; returnTo: stri
       <div className={rowClass}>
         <SunTile />
         <span className="min-w-0 flex-1">{parts.join(' · ')}</span>
-        <button type="button" className={`${buttonClass('text')} c-cover`} onClick={open}>
-          {s.today.edit}
-        </button>
+        {!later && (
+          <button type="button" className={`${buttonClass('text')} c-cover`} onClick={open}>
+            {s.today.edit}
+          </button>
+        )}
       </div>
     </div>
   );

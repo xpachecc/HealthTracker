@@ -1,7 +1,8 @@
 // The Journal day an entry is being looked at or added from (spec 016 FR-8 to FR-10, FR-13). It is read from the
 // address on a Journal day, and travels to forms in the router's state, so no form address changes.
 import { TZDate } from '@date-fns/tz';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { localDateOf } from '../../domain/dates/local-date';
 import { isValidLocalDate, type LocalDateString } from '../../domain/schemas/common';
 
@@ -47,6 +48,22 @@ export function startOn(day: LocalDateString | undefined, now: Date, tz: string)
 /** The state for the day a form returns to: set when the entry went to another day, so the person is told where. */
 export function savedElsewhere(day: LocalDateString | undefined, savedOn: string | undefined): SavedElsewhereState | null {
   return day === undefined || savedOn === undefined || savedOn === day ? null : { savedOn };
+}
+
+/**
+ * A message left in the router's state, and how to dismiss it. It is read once and taken out of the history entry, so
+ * coming back to the screen never shows it again.
+ */
+export function useMessageOnce<T>(read: (state: unknown) => T | undefined): [T | undefined, () => void] {
+  const { pathname, state } = useLocation();
+  const navigate = useNavigate();
+  const [message, setMessage] = useState(() => read(state));
+  useEffect(() => {
+    if (message !== undefined) navigate(pathname, { replace: true, state: null });
+    // Only when the screen opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return [message, () => setMessage(undefined)];
 }
 
 export const savedOnOf = (state: unknown) => validDay((state as SavedElsewhereState | null)?.savedOn);

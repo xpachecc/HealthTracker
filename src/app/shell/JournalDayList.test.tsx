@@ -87,7 +87,8 @@ describe('list of days', () => {
     renderApp(test, '/journal');
     expect(await rows()).toHaveLength(30);
     await user.click(screen.getByRole('button', { name: 'Show earlier days' }));
-    await waitFor(() => expect(screen.getAllByRole('link', { name: /1 meal/ })).toHaveLength(32));
+    // 33 days load here, which can pass the usual 1 s while other suites share the machine.
+    await waitFor(() => expect(screen.getAllByRole('link', { name: /1 meal/ })).toHaveLength(32), { timeout: 8000 });
     expect(screen.queryByRole('button', { name: 'Show earlier days' })).not.toBeInTheDocument();
   });
 

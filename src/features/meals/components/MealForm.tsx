@@ -108,7 +108,8 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
       await draft.discard();
       announce(s.form.saved(typeLabel, result.alerts.length));
       // Saved on another day than the one it was opened from (Log again, a changed date): that day says so.
-      const elsewhere = mode.kind === 'new' ? savedElsewhere(day, result.meal.localDate) : null;
+      const moved = mode.kind === 'new' || form.eatenAt !== initial.eatenAt;
+      const elsewhere = moved ? savedElsewhere(day, result.meal.localDate) : null;
       if (returnTo !== undefined) {
         navigate(returnTo, { replace: true, state: { loggedMealId: result.meal.id, day } satisfies MealLoggedState });
       } else if (elsewhere !== null) navigate(homeOf(day), { replace: true, state: elsewhere });

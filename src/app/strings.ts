@@ -73,6 +73,7 @@ export const appStrings = {
     addToDay: 'Add to this day',
     undo: 'Undo',
     changeFailed: "Couldn't update just now. Your entry is still saved — try again.",
+    undoFailed: "Couldn't restore just now. Try again.",
     savedToday: 'Saved to today.',
     savedOn: (day: string) => `Saved to ${day}.`,
   },
