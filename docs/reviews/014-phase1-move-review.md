@@ -14,7 +14,7 @@ No critical finding. The fixes were checked by the builder's tests. The reviewer
 ## Findings
 | # | Severity | Finding | State |
 |---|---|---|---|
-| 1 | Important | The release steps don't mention Cloudflare. Merging first would point the old app to an address that isn't live | Order and rollback are in `DEVELOPMENT.md`. The `/release` skill itself is unchanged until the owner agrees |
+| 1 | Important | The release steps don't mention Cloudflare. Merging first would point the old app to an address that isn't live | Fixed in `DEVELOPMENT.md`, and in the `/release` skill with the owner's agreement |
 | 2 | Important | The publish command sent whatever was in `dist/`, such as a build for the old address | Fixed: `scripts/publish.sh` builds from a clean commit and checks the result |
 | 3 | Important, unlikely | Opening the app seconds after publishing could store a mixed copy and leave it blank | Reduced: the script waits until the new version is served ten times in a row. Not ruled out for every server |
 | 4 | Important | The note didn't warn about drafts, or say to choose Combine for late entries | Fixed, tested |
