@@ -235,7 +235,7 @@ Speed: 30 seconds between devices and 2 minutes for a first sync (phases 3 and 4
 
 ## Changes to this plan
 - 2026-12-24: First draft.
-- 2026-12-24: Phase 1 notes. The size limit stays at 251 KB, because the app is at 250.8 KB. The new address is shown as text
+- 2026-12-24: Phase 1 notes. The size limit is 252 KB as approved. The app is at 251.0 KB. The new address is shown as text
   and not as a link, because a link from an installed iPhone app opens a window with separate storage. Backup file names
   keep `healthtracker-`. `wrangler` is 4.170.0, the newest found that supports this Mac's Node. The exact table comparison
   between the live build and the new one was run by script on this Mac. The lasting test is `round-trip.test.ts`.
