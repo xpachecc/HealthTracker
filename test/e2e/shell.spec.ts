@@ -22,7 +22,7 @@ test.describe('app shell', () => {
       await page.goto(route);
       const h1 = page.locator('main h1');
       await expect(h1).toBeFocused();
-      await expect(page).toHaveTitle(/^HealthTracker — [A-Za-z &]+$/);
+      await expect(page).toHaveTitle(/^Daily Health — [A-Za-z &]+$/);
 
       const nav = page.getByRole('navigation', { name: 'Main' });
       await expect(nav.getByRole('listitem')).toHaveText(NAV_ITEMS);
@@ -45,7 +45,7 @@ test.describe('app shell', () => {
     await expect(page).toHaveURL(/\/journal$/);
     await expect(page.locator('main h1')).toHaveText('Journal');
     await expect(page.locator('main h1')).toBeFocused();
-    await expect(page).toHaveTitle('HealthTracker — Journal');
+    await expect(page).toHaveTitle('Daily Health — Journal');
   });
 
   test('Add opens the Quick-add sheet without a URL change; Esc and Close return focus to Add (AC18)', async ({ page }) => {
@@ -72,6 +72,6 @@ test('the nav is hidden on /welcome (AC22)', async ({ page }) => {
   await page.goto('/today');
   await expect(page).toHaveURL(/\/welcome$/);
   await expect(page.locator('main h1')).toBeFocused();
-  await expect(page).toHaveTitle('HealthTracker — Welcome');
+  await expect(page).toHaveTitle('Daily Health — Welcome');
   await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
 });

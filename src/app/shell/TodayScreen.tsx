@@ -4,6 +4,7 @@ import { EmptyState } from '../../ui/EmptyState';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
 import { headingClass, listCardClass } from '../../ui/classes';
+import { MovedNote } from '../pwa/MovedNote';
 import { ScreenHeading } from './ScreenHeading';
 
 /** Components contributed by enabled modules to a Today slot, in order. */
@@ -34,6 +35,7 @@ export function TodayScreen() {
   return (
     <>
       <ScreenHeading name={appStrings.screens.today} subtitle={date} />
+      <MovedNote />
       <div data-slot="today-header" className={`${listCardClass} relative mb-4 empty:hidden`}>
         {header.map(({ id, Component }) => (
           <Component key={id} />

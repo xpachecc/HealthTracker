@@ -76,13 +76,13 @@ describe('DeleteAllSheet', () => {
     expect(deleteAll).toHaveBeenCalledTimes(1);
   });
 
-  it('AC40: other open tabs → "Close other HealthTracker tabs, then try again. Nothing was deleted."', async () => {
+  it('AC40: other open tabs → "Close other Daily Health tabs, then try again. Nothing was deleted."', async () => {
     const { sheet, deleteAll } = await openSheet();
     deleteAll.mockRejectedValue(new OtherTabsOpenError());
     await userEvent.type(within(sheet).getByLabelText('Type DELETE to confirm'), 'DELETE');
     await userEvent.click(within(sheet).getByRole('button', { name: 'Delete permanently' }));
     expect(await within(sheet).findByRole('alert')).toHaveTextContent(
-      'Close other HealthTracker tabs, then try again. Nothing was deleted.',
+      'Close other Daily Health tabs, then try again. Nothing was deleted.',
     );
   });
 
@@ -93,7 +93,7 @@ describe('DeleteAllSheet', () => {
     await userEvent.click(within(sheet).getByRole('button', { name: 'Delete permanently' }));
     const alert = await within(sheet).findByRole('alert');
     expect(alert).toHaveTextContent(
-      'Your data will be deleted as soon as the other HealthTracker tabs are closed. Close them to finish.',
+      'Your data will be deleted as soon as the other Daily Health tabs are closed. Close them to finish.',
     );
     expect(alert).not.toHaveTextContent('Nothing was deleted');
     expect(within(sheet).getByRole('button', { name: 'Delete permanently' })).toBeDisabled();

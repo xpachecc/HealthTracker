@@ -5,7 +5,7 @@
 // working. If a delete still gets blocked (a tab opened in between), it is reported as pending — it finishes when the
 // other tabs close, and this tab then reloads to `/welcome`.
 
-/** Other HealthTracker tabs are open: "Close other HealthTracker tabs, then try again. Nothing was deleted." */
+/** Other app tabs are open: "Close other Daily Health tabs, then try again. Nothing was deleted." */
 export class OtherTabsOpenError extends Error {
   override readonly name = 'OtherTabsOpenError';
   constructor() {

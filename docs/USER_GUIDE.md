@@ -1,7 +1,7 @@
-# HealthTracker — User guide
-Updated: 2026-11-09 (specs 001–007 · expanded as features ship)
+# Daily Health — User guide
+Updated: 2026-12-24 (specs 001–007 · expanded as features ship)
 
-HealthTracker is a private journal for your meals, symptoms and recovery. It is not a medical device and doesn't
+Daily Health is a private journal for your meals, symptoms and recovery. It is not a medical device and doesn't
 give medical advice. Everything you log stays on your phone.
 
 ## Install it on your home screen
@@ -10,6 +10,21 @@ Installing keeps the app working offline and makes it less likely that your phon
 - **Android (Chrome):** open the app's address, tap the **⋮** menu, then **Install app** (or **Add to Home screen**).
 
 After the first visit the app opens without internet.
+
+## Moving from the old address
+The app was called HealthTracker and lived at a `github.io` address. It now lives at
+`daily-health.journal-sync-test.workers.dev`. Your entries don't move by themselves, because a browser keeps them
+separately for each address.
+1. In the old app, open **More → Your data** and tap **Export backup (JSON)**. Save the file. Finish or discard any
+   half-filled form first, because drafts aren't in the backup.
+2. Open the new address in Safari or Chrome and add it to your Home Screen.
+3. Open **Daily Health** from its new icon. Do this before restoring: on iPhone, the installed app and Safari keep
+   separate entries.
+4. Tap **Restore from a backup** on the Welcome screen and pick the file. It's named `healthtracker-backup-<date>.json`.
+5. Compare a few days in **Journal** in both apps. Then use only the new one, and keep the old one until you're sure.
+
+If you add something in the old app later, export again and restore that file in the new app with **Combine with what's
+here**.
 
 ## First-time setup
 The first time you open the app it shows a short welcome, then five quick steps. Every step has **Skip for now**,
@@ -228,7 +243,7 @@ share them only with people you trust.
     is in both, the more recently changed one is kept. Restoring the same file again shows "Nothing new to add."
   - **Save a backup of current data first** (on by default) saves a backup file of what's on the phone before
     restoring. If you cancel that, nothing is changed.
-  A file that isn't a HealthTracker backup, comes from a newer version of the app, or has damaged entries is refused,
+  A file that isn't a Daily Health backup, comes from a newer version of the app, or has damaged entries is refused,
   and nothing is changed. After a restore you land on Today with "Restored. …".
 - **Undo last restore (<date>)** puts your data back the way it was before the last restore. The app keeps a safety
   copy of your data before every restore (the two most recent safety copies are kept, including ones taken before app
@@ -237,7 +252,7 @@ share them only with people you trust.
   keep yet) and takes you to Today, or to setup if the backup has no profile.
 - **Delete all my data** removes every entry, your profile, settings and your AI key from this phone. It can't be
   undone, so you can tap **Export backup first**. Type `DELETE` and tap **Delete permanently**; the app returns to
-  Welcome and still works offline. If HealthTracker is open in another tab or window, the app tells you to close it
+  Welcome and still works offline. If Daily Health is open in another tab or window, the app tells you to close it
   first and deletes nothing. In the rare case another tab opens just as you delete, the app says your data will be
   deleted as soon as that tab is closed — closing it finishes the deletion.
 

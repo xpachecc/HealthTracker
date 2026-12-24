@@ -2,7 +2,7 @@
 
 | Status | Approved by | Approved on | Spec |
 |---|---|---|---|
-| Draft | | | `docs/specs/014-login-sync.md` |
+| Approved | User | 2026-12-24 | `docs/specs/014-login-sync.md` |
 
 Decision record: `docs/adr/0014-login-sync-service.md`. App name `daily-health` chosen by the user on 2026-12-24.
 
@@ -40,14 +40,14 @@ Found while reading the code. Approving this plan approves them, and step 2.1 re
 **Files:** `cloudflare/app/wrangler.jsonc`, `cloudflare/app/worker.js`, `public/_headers`, `vite.config.ts`, `index.html`,
 `src/app/strings.ts`, `src/features/data-transfer/strings.ts`, `.github/workflows/deploy-pages.yml`, `docs/USER_GUIDE.md`
 
-- [ ] **1.1** Add the Worker that serves the app. A missing file is a 404, and other addresses open the app. Copy the
+- [x] **1.1** Add the Worker that serves the app. A missing file is a 404, and other addresses open the app. Copy the
       restyle test copy, which fixed the blank-app fault. Turn preview addresses off and ask search engines not to list it.
-- [ ] **1.2** Show the new name. Keep `DB_NAME`, `EXPORT_FORMAT`, and the backup file check unchanged.
-- [ ] **1.3** Add a "This app has moved" note to the GitHub build only, on Today and in More, with the steps to export and
+- [x] **1.2** Show the new name. Keep `DB_NAME`, `EXPORT_FORMAT`, and the backup file check unchanged.
+- [x] **1.3** Add a "This app has moved" note to the GitHub build only, on Today and in More, with the steps to export and
       restore. It never blocks logging.
-- [ ] **1.4** Test: a backup made by the live version restores in the new build, and all 11 tables match exactly, deleted
+- [x] **1.4** Test: a backup made by the live version restores in the new build, and all 11 tables match exactly, deleted
       entries included (AC-25).
-- [ ] **1.5** Test against the Worker running locally: headers, inner addresses, a missing file, offline use, and updating.
+- [x] **1.5** Test against the Worker running locally: headers, inner addresses, a missing file, offline use, and updating.
 - [ ] **1.6** Update the user guide. Release with `/release`. The user exports, restores, compares, and confirms.
 
 **Checks**
@@ -235,3 +235,8 @@ Speed: 30 seconds between devices and 2 minutes for a first sync (phases 3 and 4
 
 ## Changes to this plan
 - 2026-12-24: First draft.
+- 2026-12-24: Phase 1 notes. The size limit stays at 251 KB, because the app is at 250.8 KB. The new address is shown as text
+  and not as a link, because a link from an installed iPhone app opens a window with separate storage. Backup file names
+  keep `healthtracker-`. `wrangler` is 4.170.0, the newest found that supports this Mac's Node. The exact table comparison
+  between the live build and the new one was run by script on this Mac. The lasting test is `round-trip.test.ts`.
+- 2026-12-24: Approved by the user, including the address, name, publishing from the Mac, `wrangler`, and size limits.

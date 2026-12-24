@@ -22,3 +22,7 @@ reviews/*.diff
 *.pem
 *.key
 *.p12
+
+# Cloudflare tool working files
+.wrangler/
+.dev.vars*

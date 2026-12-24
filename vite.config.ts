@@ -54,8 +54,8 @@ export default defineConfig({
         navigateFallback: `${base}index.html`,
       },
       manifest: {
-        name: 'HealthTracker',
-        short_name: 'HealthTracker',
+        name: 'Daily Health',
+        short_name: 'Daily Health',
         description: 'A private, offline health journal for recovery after surgery.',
         display: 'standalone',
         orientation: 'portrait',
@@ -74,5 +74,7 @@ export default defineConfig({
   ],
   define: {
     'import.meta.env.APP_VERSION': JSON.stringify(version),
+    // Set only by the GitHub Pages workflow, for the note that the app has moved (plan 014).
+    'import.meta.env.MOVED_TO': JSON.stringify(process.env.MOVED_TO ?? ''),
   },
 });

@@ -1,4 +1,4 @@
-// Import step 2 (spec 007 B3, AC15/AC16): decides whether a picked file is a HealthTracker backup this build can read,
+// Import step 2 (spec 007 B3, AC15/AC16): decides whether a picked file is a Daily Health backup this build can read,
 // before any upgrade or validation. Pure; never reads field values beyond `format` and `exportVersion`.
 import { CURRENT_EXPORT_VERSION, EXPORT_FORMAT } from '../../domain/schemas/export-envelope';
 

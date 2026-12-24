@@ -6,7 +6,7 @@ import { configDefaults, defineConfig } from 'vitest/config';
 // infra, scripts). Playwright specs in test/e2e are not Vitest tests.
 const setupFiles = ['fake-indexeddb/auto', '@testing-library/jest-dom/vitest'];
 const domTests = ['src/features/**/*.test.{ts,tsx}', 'src/ui/**/*.test.{ts,tsx}', 'src/app/**/*.test.tsx'];
-const nodeTests = ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'];
+const nodeTests = ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'cloudflare/**/*.test.ts'];
 
 export default defineConfig({
   plugins: [react()],

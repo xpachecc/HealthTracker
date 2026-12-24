@@ -33,7 +33,15 @@ Build-artifact suites (`scripts/check-sw.test.ts`, `check-csp.test.ts`, `check-b
 | `bash scripts/check.sh all` | full, then browser tests on `mobile-390` |
 
 ## Where it runs
-GitHub Pages at https://xpachecc.github.io/HealthTracker/. `.github/workflows/deploy-pages.yml` publishes every push to
+**Cloudflare (new home, plan 014, not published yet):** the Worker `daily-health` serves `dist/`. Its settings and code are in `cloudflare/app/`.
+- `npm run build && npm run preview:cloudflare` runs it on this Mac. `E2E_HOST=cloudflare npm run test:e2e -- --project=mobile-390`
+  runs the browser tests on it.
+- It is published only as part of `/release`, from the owner's Mac: `npx wrangler deploy --config cloudflare/app/wrangler.jsonc`.
+  Publish it before merging, so the new address works when the old one starts pointing to it.
+- A missing file must answer 404. `cloudflare/app/worker.ts` says why.
+- `wrangler` stays at a version that supports Node 22.14. Later ones need 22.19.
+
+**Old address:** GitHub Pages at https://xpachecc.github.io/HealthTracker/, built with `MOVED_TO`, which shows how to move. `.github/workflows/deploy-pages.yml` publishes every push to
 `main` after `npm test`. `.github/workflows/ci.yml` runs all checks, but only on pull requests. Each release is recorded
 in [`RELEASES.md`](RELEASES.md).
 

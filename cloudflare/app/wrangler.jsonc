@@ -1,0 +1,13 @@
+{
+  // Serves the built app at daily-health.journal-sync-test.workers.dev (plan 014, phase 1). Published only by /release,
+  // from the owner's Mac. Settings that are private go in Cloudflare secrets, never here.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "daily-health",
+  "main": "worker.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  // "none": a missing file must reach worker.ts, which answers 404. See the note there.
+  "assets": { "directory": "../../dist", "binding": "ASSETS", "not_found_handling": "none" }
+}

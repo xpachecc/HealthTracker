@@ -32,7 +32,7 @@ describe('/welcome (AC1)', () => {
       'You can export your data any time.',
     ]);
     expect(screen.getByRole('button', { name: 'Get started' })).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe('HealthTracker — Welcome'));
+    await waitFor(() => expect(document.title).toBe('Daily Health — Welcome'));
   });
 
   it('Get started → /setup/surgery', async () => {

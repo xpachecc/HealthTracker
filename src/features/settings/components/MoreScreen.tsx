@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEnabledModules } from '../../../app/providers';
+import { MovedNote } from '../../../app/pwa/MovedNote';
 import { StorageNote } from '../../../app/pwa/StorageNote';
 import { UpdateRow } from '../../../app/pwa/UpdateRow';
 import { ScreenHeading } from '../../../app/shell/ScreenHeading';
@@ -31,6 +32,7 @@ export function MoreScreen() {
     <>
       <ScreenHeading name={settingsStrings.screens.more} />
       <UpdateRow />
+      <MovedNote steps />
       <nav
         aria-label={settingsStrings.screens.more}
         className={listCardClass}

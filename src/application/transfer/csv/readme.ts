@@ -112,7 +112,7 @@ function careTeamLines({ tables, labels }: ReadmeInput): string[] {
 /** The README text (CRLF line ends). */
 export function buildReadme(input: ReadmeInput): string {
   const lines = [
-    'HealthTracker — spreadsheet export',
+    'Daily Health — spreadsheet export',
     '',
     `Exported: ${localDateTime(input.exportedAt, input.exportedTz)} (${input.exportedTz})`,
     `App version: ${input.appVersion}`,

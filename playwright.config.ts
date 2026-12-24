@@ -2,6 +2,8 @@ import { defineConfig, type Project } from '@playwright/test';
 
 const PORT = 4173;
 const BASE_URL = `http://localhost:${PORT}`;
+/** E2E_HOST=cloudflare runs the same tests on the Cloudflare server code, run locally by wrangler (plan 014). */
+const onCloudflare = process.env.E2E_HOST === 'cloudflare';
 
 const viewports = [
   { name: 'mobile-390', viewport: { width: 390, height: 844 } },
@@ -25,7 +27,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   use: { baseURL: BASE_URL },
   webServer: {
-    command: 'npm run preview',
+    command: onCloudflare ? 'npm run preview:cloudflare' : 'npm run preview',
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
   },

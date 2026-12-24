@@ -140,7 +140,7 @@ describe('restore preview (T19)', () => {
 
 describe('restore rejections', () => {
   it.each([
-    ['not a backup', jsonFile('not json'), "This file doesn't look like a HealthTracker backup. Nothing was changed."],
+    ['not a backup', jsonFile('not json'), "This file doesn't look like a Daily Health backup. Nothing was changed."],
     [
       'a newer version',
       jsonFile({ ...golden, exportVersion: 2 }),

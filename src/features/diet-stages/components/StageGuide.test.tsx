@@ -68,6 +68,6 @@ describe('StageGuide (AC1)', () => {
 
   it('sets the static screen title', () => {
     renderGuide();
-    expect(document.title).toBe('HealthTracker — Diet stage guide');
+    expect(document.title).toBe('Daily Health — Diet stage guide');
   });
 });

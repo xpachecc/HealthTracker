@@ -1,6 +1,6 @@
 // User-facing strings for the app shell (ADR-0013). Screen names are static: titles never contain entry content.
 export const appStrings = {
-  appName: 'HealthTracker',
+  appName: 'Daily Health',
   screens: {
     today: 'Today',
     journal: 'Journal',
@@ -101,7 +101,7 @@ export const appStrings = {
   },
 } as const;
 
-/** `document.title` for a screen: "HealthTracker — <static screen name>". */
+/** `document.title` for a screen: "Daily Health — <static screen name>". */
 export function screenTitle(name: string): string {
   return `${appStrings.appName} — ${name}`;
 }
