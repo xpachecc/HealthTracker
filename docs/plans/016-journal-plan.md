@@ -53,6 +53,7 @@ because it changes three forms that already work. Entry rows, the check-in card,
       by time, newest first. Reuse `MealTimelineRow` and `ReactionTimelineRow` unchanged.
 - [ ] **2.2** Give `TodayCheckInCard` a date, with today as the default, and use it here. Remove `CheckInJournalMarker` and
       `CheckInJournalAddEntry` once nothing uses them.
+      Their tests in `CheckInJournal.test.tsx` move to the new card and keep proving the same criteria (006 AC30, AC33).
 - [ ] **2.3** Add previous and next day, the stage line, and one Undo message for the whole day. A future or invalid date
       goes to the Journal list. Test: AC-6, AC-11, E1, E6.
 - [ ] **2.4** Test: moving a meal to another date updates both days (AC-9), and an entry keeps its day after a time zone
