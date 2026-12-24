@@ -354,7 +354,7 @@ Five-slot bottom nav, **fixed from v1**:
 | Slot | Tab | Purpose | v1 | v2 adds | v3 adds |
 |---|---|---|---|---|---|
 | 1 | **Today** | Today's status & timeline | Day counters, stage badge, meals/fluids tally, check-in card, unread alerts, timeline | Exercise in timeline; "Ready to confirm" goal cards; goal progress strip | — |
-| 2 | **Journal** | Past entries by day, search & filter | Meals, drinks, symptoms, check-ins, stage changes | Exercise filter | — |
+| 2 | **Journal** | Past entries by day, and adding to a past day | Meals, drinks, symptoms, check-ins, stage changes | Exercise | — |
 | 3 | **Add** (center) | Quick-add sheet | Meal, Drink, Symptom, Check-in | Exercise | — |
 | 4 | **Progress** | What I'm learning over time | Segments: **Stage · Foods** | **+ Goals** | **+ Reports** |
 | 5 | **More** | Profile, care team, settings, data | Profile, care team, stage guide, units, symptoms, data, about | — | AI notes (key) |
@@ -391,8 +391,8 @@ entry content.
 | `/log/checkin/:date` | Daily check-in for local date | v1 | 006 |
 | `/log/exercise/new` | Log exercise | v2 | 008 |
 | `/log/exercise/:sessionId` | Exercise detail / edit | v2 | 008 |
-| `/journal` | Journal (day-grouped list, filters) | v1 | 004–006 |
-| `/journal/:date` | Day detail | v1 | 004–006 |
+| `/journal` | Journal (list of days) | v1 | 016 |
+| `/journal/:date` | One day | v1 | 016 |
 | `/alerts` | Notes & prompts inbox | v1 | 004/005 |
 | `/alerts/:alertId` | Alert detail | v1 | 004/005 |
 | `/progress` | → redirects to last-used segment (default `/progress/stage`) | v1 | — |
@@ -1045,32 +1045,33 @@ Food names link to food detail. Stage shown is the stage at `eatenAt`.
   Thick liquid → `thick_liquid`, Paste-like → `paste`, Formed → `formed`; "Bag emptied" → `ostomyOutput.emptyings`;
   §11 D-6 resolved this way); Fluids lists "N item(s) not counted (no volume)" under the total; Bowel and Ostomy output
   both show when both modules are on. Weight/temperature use a kg|lb / °C|°F toggle and show "Check the value" when
-  out of range. `/journal/:date` (minimal, no Journal spec yet) shows a "Check-in ✓" marker when that day has a
-  check-in and a **Check-in** entry under "Add entry for this day"; the red-flag notice also shows there after Done.
+  out of range. A Journal day shows the same check-in card as Today ("Checked in · Overall 6", or "How did you feel?" with
+  Check in), and the red-flag notice also shows there after Done (spec 016).
 
 ### 6.8 Journal — `/journal` and `/journal/:date`
+Built in spec 016. Pictures: `docs/ux/016-journal-mockup.html`.
 ```
 +----------------------------------------+
-| Journal                          🔍    |
-| [All✓][Meals][Symptoms][Check-ins]     |
-| [Stage][Exercise v2]                   |
-|                                        |
-| Today · Sat Oct 24       ⑤ Soft foods  |
-|   4 entries · check-in ✓          ▸    |
-| Yesterday · Fri Oct 23                 |
-|   7 entries · check-in ✓          ▸    |
-|   ⑤ Moved to Soft foods                |
-| Thu Oct 22                ④ Pureed     |
-|   5 entries                       ▸    |
-| ...                                    |
+| Journal                        ☾  (o)  |
+| Days                    ▦ Another day  |
+| Today                    ⑤ Soft foods  |
+|   2 meals · 1 drink                 ▸  |
+| Yesterday       ⑤ Moved to Soft foods  |
+|   2 meals · 1 drink · 1 symptom     ▸  |
+|   ☼ Checked in                         |
+| Thu, Oct 22                  ④ Pureed  |
+|   3 meals · 4 drinks                ▸  |
+| [ Show earlier days ]                  |
 |[nav]                                   |
 +----------------------------------------+
 ```
-- Day rows expand inline or open `/journal/:date` (day detail: same timeline as Today for that date + that day's
-  check-in summary + "Add entry for this day" which opens Add sheet with date preset).
-- Search (🔍) searches food names, symptoms, notes across all entries; results grouped by date. Search text not in URL.
-- Filter chips are multi-select; "All" clears.
-- Empty: "Your entries will appear here, grouped by day."
+- Today is always first. Other days are listed only when they have something on them. 30 at first, then 30 more.
+- `/journal/:date`: previous and next day, the stage, the day's check-in, and its entries in one list with Today's rows and
+  menus. "Add to this day" and the green + both open the Add sheet titled with the day ("Add to Fri, Oct 23").
+- Forms opened from a day start on it at the current clock time and return to it. If the entry was saved on another day,
+  the day says so ("Saved to today."). "Log again" is always for now.
+- Empty: "Your entries will appear here, grouped by day.", with Add an entry and Another day.
+- Later, not built: search (never in the URL) and filter chips.
 
 ### 6.9 Notes & prompts — `/alerts`
 ```

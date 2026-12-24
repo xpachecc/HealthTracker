@@ -121,7 +121,7 @@ describe('one day', () => {
     expect(await log(NOW)).toMatchObject({ localDate: '2026-10-25' });
     test.clock.setTz('America/Chicago');
     renderApp(test, '/journal');
-    await user.click(await screen.findByRole('link', { name: 'Sun, Oct 25, 1 meal' }));
+    await user.click(await screen.findByRole('link', { name: /^Sun, Oct 25.*1 meal/ }));
     await waitFor(async () => expect(await titles()).toEqual(['2:40 AM · Lunch']));
     expect(screen.queryByRole('button', { name: 'Add to this day' })).not.toBeInTheDocument();
   });

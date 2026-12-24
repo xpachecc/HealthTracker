@@ -144,21 +144,34 @@ function Days({ days, onEarlier }: { days: DayList; onEarlier(): void }) {
   );
 }
 
+/** Read between the parts of a row, so it sounds like one sentence while its name stays what is shown. */
+const Comma = () => <span className="sr-only">, </span>;
+
 function DayLink({ row, today }: { row: DayRow; today: LocalDateString }) {
   const name = dayName(row.date, today);
   const line = row.counts.join(' · ');
-  const sentence = [name, row.label, line, ...row.marks.map((mark) => mark.text)].filter(Boolean).join(', ');
   return (
-    <Link to={journalDayPath(row.date)} className="c-list-row" aria-label={sentence}>
+    <Link to={journalDayPath(row.date)} className="c-list-row">
       <span className="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere">
         <span className="flex flex-wrap items-baseline justify-between gap-x-2">
           <span className={labelClass}>{name}</span>
-          {row.label && <span className={metaClass}>{row.label}</span>}
+          {row.label && (
+            <span className={metaClass}>
+              <Comma />
+              {row.label}
+            </span>
+          )}
         </span>
-        {line && <span>{line}</span>}
+        {line && (
+          <span>
+            <Comma />
+            {line}
+          </span>
+        )}
         {row.marks.map((mark) => (
           <span key={mark.text} className={`${metaClass} flex items-center gap-1.5`}>
             {isIconName(mark.icon) && <Icon name={mark.icon} size={18} />}
+            <Comma />
             {mark.text}
           </span>
         ))}

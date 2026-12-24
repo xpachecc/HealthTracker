@@ -44,7 +44,7 @@ async function rows() {
   const list = await screen.findByRole('region', { name: 'Days' });
   return within(list)
     .getAllByRole('link')
-    .map((link) => link.getAttribute('aria-label'));
+    .map((link) => link.textContent);
 }
 
 describe('list of days', () => {

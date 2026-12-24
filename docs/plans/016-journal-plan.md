@@ -23,24 +23,24 @@ because it changes three forms that already work. Entry rows, the check-in card,
 `src/app/shell/JournalScreen.tsx`, `src/app/shell/JournalDayList.tsx` (new), `src/app/strings.ts`,
 `scripts/check-size.test.ts`
 
-- [ ] **1.1** Add `newestLocalDates(limit)` to the three repositories: live rows only, newest first, read through the
+- [x] **1.1** Add `newestLocalDates(limit)` to the three repositories: live rows only, newest first, read through the
       `localDate` index. Stop reading once enough days are found. Copy the pattern of `listEarlierByDay`. Test: deleted
       rows and days with only deleted rows are left out.
-- [ ] **1.2** Add pure functions that merge the dates, count meals, drinks, and symptom groups, and always put today
+- [x] **1.2** Add pure functions that merge the dates, count meals, drinks, and symptom groups, and always put today
       first. Test: AC-1, AC-2, a check-in-only day, and a stage-change-only day (V5).
-- [ ] **1.3** Let each module contribute its own part of a day's summary, as `todayContributions` does, so the Journal does
+- [x] **1.3** Let each module contribute its own part of a day's summary, as `todayContributions` does, so the Journal does
       not import from features directly.
-- [ ] **1.4** Build the list from the mockup: day rows, "Another day" with a date limit of today, "Show earlier days", the
+- [x] **1.4** Build the list from the mockup: day rows, "Another day" with a date limit of today, "Show earlier days", the
       empty state with Add an entry, and the load error with Try again. Place `StageDayLabel` and `StageJournalRows`, which
       were made for this list. Test: AC-3, AC-4, AC-5, E8.
-- [ ] **1.5** Time test on the two-year dataset plus daily check-ins: the first 30 days in under 1 second (AC-13).
-- [ ] **1.6** Set the approved script limit, with a comment that names this plan.
+- [x] **1.5** Time test on the two-year dataset plus daily check-ins: the first 30 days in under 1 second (AC-13).
+- [x] **1.6** Set the approved script limit, with a comment that names this plan.
 
 **Checks**
-- [ ] The empty message is not in the page while entries load, or when loading fails
-- [ ] A row is one link that reads as one sentence, and is at least 48 px tall
-- [ ] No text mentions missed days or days in a row (`npm run lint:copy` and a test)
-- [ ] `bash scripts/check.sh full` passes
+- [x] The empty message is not in the page while entries load, or when loading fails
+- [x] A row is one link that reads as one sentence, and is at least 48 px tall
+- [x] No text mentions missed days or days in a row (`npm run lint:copy` and a test)
+- [x] `bash scripts/check.sh full` passes
 
 **To undo:** revert the phase's commit. No stored data is involved.
 
@@ -49,20 +49,20 @@ because it changes three forms that already work. Entry rows, the check-in card,
 **Files:** `src/app/shell/JournalDay.tsx` (new), `src/application/modules/types.ts`, `src/features/meals/`,
 `src/features/reactions/`, `src/features/daily-health/components/`
 
-- [ ] **2.1** Let meals and reactions contribute rows for a date: load, time, row component, delete, and restore. Merge them
+- [x] **2.1** Let meals and reactions contribute rows for a date: load, time, row component, delete, and restore. Merge them
       by time, newest first. Reuse `MealTimelineRow` and `ReactionTimelineRow` unchanged.
-- [ ] **2.2** Give `TodayCheckInCard` a date, with today as the default, and use it here. Remove `CheckInJournalMarker` and
+- [x] **2.2** Give `TodayCheckInCard` a date, with today as the default, and use it here. Remove `CheckInJournalMarker` and
       `CheckInJournalAddEntry` once nothing uses them.
       Their tests in `CheckInJournal.test.tsx` move to the new card and keep proving the same criteria (006 AC30, AC33).
-- [ ] **2.3** Add previous and next day, the stage line, and one Undo message for the whole day. A future or invalid date
+- [x] **2.3** Add previous and next day, the stage line, and one Undo message for the whole day. A future or invalid date
       goes to the Journal list. Test: AC-6, AC-11, E1, E6.
-- [ ] **2.4** Test: moving a meal to another date updates both days (AC-9), and an entry keeps its day after a time zone
+- [x] **2.4** Test: moving a meal to another date updates both days (AC-9), and an entry keeps its day after a time zone
       change (AC-10).
 
 **Checks**
-- [ ] Today looks and works as before: its tests pass unchanged
-- [ ] After Delete then Undo, the entry is back with the same details
-- [ ] `bash scripts/check.sh full` passes
+- [x] Today looks and works as before: its tests pass unchanged
+- [x] After Delete then Undo, the entry is back with the same details
+- [x] `bash scripts/check.sh full` passes
 
 **To undo:** revert the phase's commit. Phase 1 keeps working, and days show the previous minimal page.
 
@@ -72,25 +72,25 @@ because it changes three forms that already work. Entry rows, the check-in card,
 `src/features/meals/components/MealFormScreens.tsx`, `src/features/reactions/components/` (`NewReactionScreen`,
 `ReactionForm`, `EditReactionScreen`), `src/features/daily-health/`
 
-- [ ] **3.1** Add one shared helper: the day a form was opened from, its start time (that date at the current clock time),
+- [x] **3.1** Add one shared helper: the day a form was opened from, its start time (that date at the current clock time),
       and where to return. The day travels in the router's state, as `MealFormReturnState` does, not in the address.
       Test: time zones, and a day when the clocks change.
-- [ ] **3.2** On a day page, + and "Add to this day" open the Add sheet titled "Add to Fri, Oct 23", and its tiles pass the
+- [x] **3.2** On a day page, + and "Add to this day" open the Add sheet titled "Add to Fri, Oct 23", and its tiles pass the
       day. The Check-in tile shows "Done" for that day, not for today. Test: AC-14, both ways.
-- [ ] **3.3** Meal and drink forms start on that day. A waiting draft keeps its own date, and Start new uses the day.
+- [x] **3.3** Meal and drink forms start on that day. A waiting draft keeps its own date, and Start new uses the day.
       Test: AC-8.
-- [ ] **3.4** The symptom form always goes to Today after Save, Cancel, or Delete. Make it return to the day it came from,
+- [x] **3.4** The symptom form always goes to Today after Save, Cancel, or Delete. Make it return to the day it came from,
       for new and edited symptoms, with its "Symptom saved" message. Keep the day through "Log that meal" and back.
-- [ ] **3.5** "Log symptom after this" starts on that day. "Log again" follows decision 2.
-- [ ] **3.6** Browser test: from a past day, add each of the four types, and check the stored day and the return (AC-7).
+- [x] **3.5** "Log symptom after this" starts on that day. "Log again" follows decision 2.
+- [x] **3.6** Browser test: from a past day, add each of the four types, and check the stored day and the return (AC-7).
       Count the taps (AC-15).
 
 **Checks**
-- [ ] Opened from anywhere else, every form still starts as Now and returns where it does today
-- [ ] A meal added to a past day gets the stage note of that day's stage, not today's
-- [ ] A failed save keeps the form and its date (E4)
-- [ ] No food, symptom, or note text is in any page address
-- [ ] `bash scripts/check.sh all` passes
+- [x] Opened from anywhere else, every form still starts as Now and returns where it does today
+- [x] A meal added to a past day gets the stage note of that day's stage, not today's
+- [x] A failed save keeps the form and its date (E4)
+- [x] No food, symptom, or note text is in any page address
+- [x] `bash scripts/check.sh all` passes
 
 **To undo:** revert the phase's commit. Entries already added stay on their days, and older versions can read them.
 
@@ -98,15 +98,15 @@ because it changes three forms that already work. Entry rows, the check-in card,
 **Delivers:** proof on phone sizes, corrected guides, and a test copy.
 **Files:** `test/e2e/`, `docs/USER_GUIDE.md`, `docs/ux/000-app-ui.md`, `docs/ROADMAP.md`
 
-- [ ] **4.1** Add both screens to the layout, accessibility, header, and offline tests (AC-12). Run the layout tests with a
+- [x] **4.1** Add both screens to the layout, accessibility, header, and offline tests (AC-12). Run the layout tests with a
       wide font too, because GitHub's Linux machine found faults that way in 015.
-- [ ] **4.2** Take light and dark pictures of the four mockup screens and compare them.
-- [ ] **4.3** Correct the user guide ("Past days") and the design guide (6.8, and search and filters marked as later).
+- [x] **4.2** Take light and dark pictures of the four mockup screens and compare them.
+- [x] **4.3** Correct the user guide ("Past days") and the design guide (6.8, and search and filters marked as later).
 - [ ] **4.4** Run `/review-build`, then refresh the test copy for the owner's iPhone trial.
 
 **Checks**
-- [ ] The 8 Safari-engine tests that failed before 013 are compared by name, and no other test fails
-- [ ] Sizes are within the limits
+- [x] The 8 Safari-engine tests that failed before 013 are compared by name, and no other test fails
+- [x] Sizes are within the limits
 
 **To undo:** revert the feature's merge.
 
@@ -141,4 +141,14 @@ because it changes three forms that already work. Entry rows, the check-in card,
 - How we'll know it works live: open Yesterday, add a test meal to it, see it there, and delete it.
 
 ## Changes to this plan
-- None yet.
+- 2026-12-24: Phases 2 and 3 are one commit, because both change the same row and form files. To undo them, revert that
+  one commit. Phase 1 keeps working without it.
+- 2026-12-24: The list and the day page use a new `journalSources` contribution in each module. `StageJournalRows` and
+  `StageDayLabel` are used on the day page. The list says the stage in one line instead.
+- 2026-12-24: "Saved to today." became a general rule: when an entry opened from a day is saved on another day (Log again,
+  a continued draft, a changed date), the day says where it went.
+- 2026-12-24: "Log symptom after this" starts at the meal's time when the current clock time is earlier than the meal.
+  A symptom can't be saved before the meal it follows.
+- 2026-12-24: "Repeat yesterday's lunch" isn't offered while adding to a Journal day, as in the mockup.
+- 2026-12-24: Drinks show the drink icon in the day's list, as in the mockup. Today uses the same rows, so it does too.
+- 2026-12-24: After travelling west, an entry can be dated tomorrow. Its day opens, without Add and check-in.
