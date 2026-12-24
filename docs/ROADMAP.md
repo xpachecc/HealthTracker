@@ -19,9 +19,9 @@ Status flow: Idea → Spec'd → Designed → Planned → In progress → In rev
 | 006 | Daily check-in | Done | Built before the simplification; kept |
 | 007 | Export (CSV/JSON) + backup/restore + delete all | Done | Core (data for reporting) |
 | 012 | Food & symptom summary (one list: eaten N · symptoms after M) | Done | Core — the correlation view |
-| 013 | New look (shadcn restyle) | In review | Not live. Waits for the owner's iPhone trial |
+| 013 | New look (shadcn restyle) | Done | Live 2026-12-24. Owner's iPhone check pending |
 | 014 | Login and sync | Planned | Spec and ADR-0014 approved, not built |
-| 015 | UI polish: header, theme button, menu, alignment | In review | Built on 013; goes live with it |
+| 015 | UI polish: header, theme button, menu, alignment | Done | Live 2026-12-24 with 013 |
 
 ## Future roadmap (not scheduled)
 | Item | Source | Notes |
