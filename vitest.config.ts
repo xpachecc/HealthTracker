@@ -15,6 +15,8 @@ export default defineConfig({
     alias: { 'virtual:pwa-register': fileURLToPath(new URL('./src/test/utils/pwa-register-stub.ts', import.meta.url)) },
   },
   test: {
+    // Only a guard against tests that hang. GitHub's machine is much slower than a Mac, so it gets more room.
+    testTimeout: process.env.CI ? 20_000 : 5_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
