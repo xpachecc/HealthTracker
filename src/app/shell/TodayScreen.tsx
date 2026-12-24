@@ -35,7 +35,7 @@ export function TodayScreen() {
   return (
     <>
       <ScreenHeading name={appStrings.screens.today} subtitle={date} />
-      <MovedNote />
+      <MovedNote place="today" />
       <div data-slot="today-header" className={`${listCardClass} relative mb-4 empty:hidden`}>
         {header.map(({ id, Component }) => (
           <Component key={id} />

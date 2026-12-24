@@ -36,8 +36,12 @@ Build-artifact suites (`scripts/check-sw.test.ts`, `check-csp.test.ts`, `check-b
 **Cloudflare (new home, plan 014, not published yet):** the Worker `daily-health` serves `dist/`. Its settings and code are in `cloudflare/app/`.
 - `npm run build && npm run preview:cloudflare` runs it on this Mac. `E2E_HOST=cloudflare npm run test:e2e -- --project=mobile-390`
   runs the browser tests on it.
-- It is published only as part of `/release`, from the owner's Mac: `npx wrangler deploy --config cloudflare/app/wrangler.jsonc`.
-  Publish it before merging, so the new address works when the old one starts pointing to it.
+- It is published only as part of `/release`, from the owner's Mac, with `bash scripts/publish.sh publish`. Never run
+  `wrangler deploy` by itself: it sends whatever is in `dist/`. `publish.sh check` does everything except publishing.
+- Order: checks pass on the pull request, publish that commit to Cloudflare, check it live, then merge. Merging updates the old
+  address, which then points to the new one.
+- To go back: `npx wrangler rollback --config cloudflare/app/wrangler.jsonc`, then revert on `main`. Reverting `main` alone
+  changes only the old address.
 - A missing file must answer 404. `cloudflare/app/worker.ts` says why.
 - `wrangler` stays at a version that supports Node 22.14. Later ones need 22.19.
 

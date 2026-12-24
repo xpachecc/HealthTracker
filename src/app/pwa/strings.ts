@@ -7,13 +7,15 @@ export const pwaStrings = {
   moved: {
     title: 'This app has moved.',
     how: 'How to move',
-    intro: 'Your entries stay here until you bring them over. The new address is:',
+    intro: 'Your entries stay here until you bring them over.',
+    newAddress: 'The new address is:',
     steps: [
-      'Export a backup here and save the file.',
+      'Finish or discard any half-filled form, because drafts stay behind. Then export a backup here and save the file.',
       "Open the new address in your phone's browser and add it to your Home Screen.",
       'Open Daily Health from its new icon, tap Restore from a backup, and pick the file.',
       'Check that your entries are there, then use only the new app.',
     ],
+    later: 'If you add something here later, export again and choose Combine when you restore it.',
     backup: 'Export a backup',
   },
 } as const;

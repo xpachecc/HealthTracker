@@ -32,7 +32,7 @@ export function MoreScreen() {
     <>
       <ScreenHeading name={settingsStrings.screens.more} />
       <UpdateRow />
-      <MovedNote steps />
+      <MovedNote place="more" />
       <nav
         aria-label={settingsStrings.screens.more}
         className={listCardClass}

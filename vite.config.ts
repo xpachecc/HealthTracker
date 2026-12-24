@@ -36,6 +36,9 @@ const stripTailwindUrl = (): Plugin => ({
   },
 });
 
+/** The build for the old address keeps the old name, so a phone with both apps shows which is which (plan 014). */
+const name = process.env.MOVED_TO ? 'HealthTracker' : 'Daily Health';
+
 export default defineConfig({
   base,
   plugins: [
@@ -54,8 +57,8 @@ export default defineConfig({
         navigateFallback: `${base}index.html`,
       },
       manifest: {
-        name: 'Daily Health',
-        short_name: 'Daily Health',
+        name,
+        short_name: name,
         description: 'A private, offline health journal for recovery after surgery.',
         display: 'standalone',
         orientation: 'portrait',

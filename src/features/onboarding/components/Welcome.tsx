@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { MovedNote } from '../../../app/pwa/MovedNote';
 import { ScreenHeading } from '../../../app/shell/ScreenHeading';
 import { WelcomeRestoreLink } from '../../data-transfer';
 import { onboardingStrings as s } from '../strings';
@@ -11,6 +12,7 @@ export function Welcome() {
   return (
     <div className="flex min-h-[calc(100dvh-1.5rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
       <ScreenHeading name={s.screens.welcome} text={s.welcome.title} />
+      <MovedNote place="welcome" />
       <p>{s.welcome.intro}</p>
       <ul className="flex flex-col gap-3">
         {s.welcome.statements.map((statement) => (

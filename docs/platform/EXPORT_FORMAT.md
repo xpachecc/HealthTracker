@@ -44,7 +44,7 @@ UTF-8 JSON, 2-space indent, built one table at a time (`envelopeJsonParts`).
 ## 2. Import pipeline
 `ImportService.inspect(file, mode)` writes nothing; `commit` writes only after the user confirms the preview.
 
-1. Read the file (≤ 50 MB, else "doesn't look like a HealthTracker backup").
+1. Read the file (≤ 50 MB, else "doesn't look like a Daily Health backup").
 2. `detect`: JSON object, `format = "healthtracker-export"`, integer `exportVersion ≥ 1`; above
    `CURRENT_EXPORT_VERSION` → "This backup is from a newer version of the app…".
 3. `upgrade`: `steps.slice(exportVersion − 1)` from `application/transfer/importers/` (empty in v1).
