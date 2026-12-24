@@ -25,7 +25,7 @@ export function ListRow({ title, meta, icon, href, renderLink = defaultLink }: L
             <Icon name={icon} size={20} />
           </span>
         )}
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere">
           <span className={labelClass}>{title}</span>
           {meta && <span className={metaClass}>{meta}</span>}
         </span>

@@ -52,7 +52,7 @@
   grid-template-columns: repeat(auto-fit, minmax(4.125rem, 1fr));
 }
 .c-segments > .c-option {
-  @apply gap-0.5 rounded-[12px] border-transparent px-0;
+  @apply flex-wrap gap-0.5 rounded-[12px] border-transparent px-0;
 }
 .c-segments > .c-option:not(.c-option-on) {
   @apply bg-transparent;

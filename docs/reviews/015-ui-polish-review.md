@@ -42,3 +42,8 @@ passed alone and in two later full runs.
 
 ## Not checked
 A real iPhone: the status bar area, the keyboard, Airplane Mode, and the 30-second meal.
+
+## Found by GitHub's check on `5d21aae` (2026-12-24)
+Linux has a wider system font. At 200% text, labels in the tabs, menu rows, Add sheet, two-part switches, and stage guide
+did not fit. Reproduced on the Mac with Verdana, then fixed by letting long words wrap and capping the tab labels. One
+focus test counted Today's controls before they had loaded; it now waits for them.

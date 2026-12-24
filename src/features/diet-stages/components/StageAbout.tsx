@@ -34,7 +34,7 @@ export interface StageAboutProps {
 export function StageAbout({ code, showTips = true, showDescription = true }: StageAboutProps) {
   return (
     <div className="flex flex-col gap-2">
-      <dl className="grid gap-1 [&_dd]:mb-2">
+      <dl className="grid gap-1 wrap-anywhere [&_dd]:mb-2">
         {showDescription && (
           <>
             <dt className={labelClass}>{s.about.description}</dt>

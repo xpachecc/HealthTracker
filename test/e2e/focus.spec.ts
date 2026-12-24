@@ -51,7 +51,8 @@ test('the focus ring is not cut off on the cards of Today', async ({ page }) => 
   await logMealViaForm(page, ['Applesauce']);
   await page.keyboard.press('Tab');
   const controls = page.locator('main .c-list :is(a, button)');
-  expect(await controls.count()).toBeGreaterThanOrEqual(5);
+  // The entry list loads after the title.
+  await expect.poll(() => controls.count()).toBeGreaterThanOrEqual(5);
   for (const control of await controls.all()) {
     await control.focus();
     expect(await ringIsWhole(page), (await control.textContent()) ?? '').toBe(true);

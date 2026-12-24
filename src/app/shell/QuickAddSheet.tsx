@@ -46,7 +46,7 @@ export function QuickAddSheet({ open, onClose }: QuickAddSheetProps) {
                 <Icon name={tile.icon} size={20} />
               </span>
             )}
-            <span className="flex min-w-0 flex-col items-start gap-1">
+            <span className="flex min-w-0 flex-col items-start gap-1 wrap-anywhere">
               <span className={labelClass}>{appStrings.quickAdd.tiles[tile.labelKey] ?? tile.labelKey}</span>
               {tile.status !== undefined && <TileStatus Status={tile.status as ComponentType} />}
             </span>
