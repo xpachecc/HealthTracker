@@ -34,6 +34,10 @@ test.beforeAll(async () => {
   server = createServer((request, response) => {
     const path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
     let file = join(current, path);
+    if (!existsSync(file) && extname(path) !== '') {
+      response.writeHead(404).end(); // like the real host: a missing file is never the app (cloudflare/app/worker.ts)
+      return;
+    }
     if (!existsSync(file) || path.endsWith('/')) file = join(current, 'index.html'); // SPA fallback
     response.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
     response.end(readFileSync(file));

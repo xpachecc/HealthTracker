@@ -87,10 +87,11 @@ describe('list of days', () => {
     renderApp(test, '/journal');
     expect(await rows()).toHaveLength(30);
     await user.click(screen.getByRole('button', { name: 'Show earlier days' }));
-    // 33 days load here, which can pass the usual 1 s while other suites share the machine.
-    await waitFor(() => expect(screen.getAllByRole('link', { name: /1 meal/ })).toHaveLength(32), { timeout: 8000 });
+    // 33 days load here, which can pass the usual limits on GitHub's machine. Waiting by text is quicker than by role.
+    await waitFor(() => expect(screen.getAllByText('1 meal')).toHaveLength(32), { timeout: 10_000 });
+    expect(await rows()).toHaveLength(33);
     expect(screen.queryByRole('button', { name: 'Show earlier days' })).not.toBeInTheDocument();
-  });
+  }, 20_000);
 
   it('AC-5: "Another day" opens an empty day, and refuses a day after today', async () => {
     const user = userEvent.setup();

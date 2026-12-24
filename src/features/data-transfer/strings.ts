@@ -38,7 +38,7 @@ export const dataTransferStrings = {
     title: 'Restore from backup',
     close: 'Cancel',
     reading: 'Reading the file…',
-    invalid: "This file doesn't look like a HealthTracker backup. Nothing was changed.",
+    invalid: "This file doesn't look like a Daily Health backup. Nothing was changed.",
     newer: 'This backup is from a newer version of the app. Update the app, then try again.',
     problems: (count: number) =>
       `This backup has ${count} ${plural(count, 'problem', 'problems')} and can't be restored. Nothing was changed.`,
@@ -81,8 +81,8 @@ export const dataTransferStrings = {
     confirm: 'Delete permanently',
     deleting: 'Deleting…',
     close: 'Cancel',
-    otherTabs: 'Close other HealthTracker tabs, then try again. Nothing was deleted.',
-    pending: 'Your data will be deleted as soon as the other HealthTracker tabs are closed. Close them to finish.',
+    otherTabs: 'Close other Daily Health tabs, then try again. Nothing was deleted.',
+    pending: 'Your data will be deleted as soon as the other Daily Health tabs are closed. Close them to finish.',
     failed: "Couldn't delete your data. Try again.",
   },
   outcome: {

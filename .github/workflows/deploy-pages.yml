@@ -31,6 +31,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /HealthTracker/
+          # The app now lives on Cloudflare (plan 014). This build shows how to move there.
+          MOVED_TO: daily-health.journal-sync-test.workers.dev
       # Refresh/deep-link fix: Pages answers unknown paths (e.g. /HealthTracker/today) with 404.html,
       # so make that the app itself and let the router show the right screen.
       - run: cp dist/index.html dist/404.html

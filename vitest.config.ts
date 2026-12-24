@@ -6,7 +6,7 @@ import { configDefaults, defineConfig } from 'vitest/config';
 // infra, scripts). Playwright specs in test/e2e are not Vitest tests.
 const setupFiles = ['fake-indexeddb/auto', '@testing-library/jest-dom/vitest'];
 const domTests = ['src/features/**/*.test.{ts,tsx}', 'src/ui/**/*.test.{ts,tsx}', 'src/app/**/*.test.tsx'];
-const nodeTests = ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'];
+const nodeTests = ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'cloudflare/**/*.test.ts'];
 
 export default defineConfig({
   plugins: [react()],
@@ -15,6 +15,8 @@ export default defineConfig({
     alias: { 'virtual:pwa-register': fileURLToPath(new URL('./src/test/utils/pwa-register-stub.ts', import.meta.url)) },
   },
   test: {
+    // Only a guard against tests that hang. GitHub's machine is much slower than a Mac, so it gets more room.
+    testTimeout: process.env.CI ? 20_000 : 5_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

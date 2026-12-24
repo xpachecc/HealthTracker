@@ -89,7 +89,8 @@ describe('AC15 — volume in the user fluid unit', () => {
     await waitFor(async () => expect((await stored())?.ostomyOutput?.volumeMl).toBe(296), { timeout: 2000 });
     cleanup();
     await open();
-    await user.click(screen.getByRole('button', { name: 'Ostomy output · 10 fl oz, edit' }));
+    // The unit setting loads after the form, so the summary can say ml for a moment.
+    await user.click(await screen.findByRole('button', { name: 'Ostomy output · 10 fl oz, edit' }));
     expect(screen.getByRole('textbox', { name: 'Volume (optional, fl oz)' })).toHaveValue('10');
   });
 

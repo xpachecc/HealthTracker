@@ -20,7 +20,7 @@ const ENTERED = [
   'soft',
   'pureed',
 ];
-const TITLE = /^HealthTracker — [A-Za-z &]+$/;
+const TITLE = /^Daily Health — [A-Za-z &]+$/;
 
 async function expectPrivate(page: Page) {
   await expect(page.locator('main h1')).toBeVisible();

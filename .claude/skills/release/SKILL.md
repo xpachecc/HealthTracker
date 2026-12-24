@@ -6,9 +6,10 @@ disable-model-invocation: true
 
 # Release
 
-Any push to `main` publishes the live app at
-https://xpachecc.github.io/HealthTracker/. Merging to `main` is the release.
-There is no test environment.
+The live app is on Cloudflare at https://daily-health.journal-sync-test.workers.dev.
+It is published from the owner's Mac with `bash scripts/publish.sh publish`, and
+only as part of this skill. Any push to `main` also publishes the old address,
+https://xpachecc.github.io/HealthTracker/, which shows how to move.
 
 ## Prepare
 
@@ -38,8 +39,10 @@ for a clear yes for this release. An earlier approval doesn't cover it.
 
 ## Release and check
 
-1. Merge the pull request into `main`, and follow the "Deploy to GitHub Pages"
-   workflow until it finishes.
+1. On the commit that passed CI, run `bash scripts/publish.sh publish`. Don't open
+   the installed app until it says PUBLISHED. Test the live address with made-up
+   data. Then merge the pull request into `main`, and follow the "Deploy to GitHub
+   Pages" workflow until it finishes.
 2. Do the live check. A finished workflow isn't proof. Installed phones keep the
    old version until the user taps "Restart app" on the update notice, so check
    there too:
@@ -55,5 +58,7 @@ for a clear yes for this release. An earlier approval doesn't cover it.
 
 ## Roll back
 
-Confirm with the user, revert the release on a branch, merge it to `main`, repeat
-the live check, and record it. Then use `/fix-bug`.
+Confirm with the user. Run
+`npx wrangler rollback --config cloudflare/app/wrangler.jsonc`, then revert the
+release on a branch and merge it to `main`. Reverting `main` alone changes only
+the old address. Repeat the live check, and record it. Then use `/fix-bug`.

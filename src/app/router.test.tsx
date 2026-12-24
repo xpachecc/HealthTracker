@@ -153,12 +153,12 @@ describe('focus and title (AC23)', () => {
     const router = renderAt('/today');
     const today = await screen.findByRole('heading', { level: 1, name: 'Today' });
     await waitFor(() => expect(today).toHaveFocus());
-    expect(document.title).toBe('HealthTracker — Today');
+    expect(document.title).toBe('Daily Health — Today');
 
     await act(() => router.navigate('/journal/2026-10-23'));
     const journal = await screen.findByRole('heading', { level: 1, name: /Oct 23|Yesterday/ });
     await waitFor(() => expect(journal).toHaveFocus());
-    expect(document.title).toBe('HealthTracker — Journal');
+    expect(document.title).toBe('Daily Health — Journal');
   });
 });
 

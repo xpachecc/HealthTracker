@@ -27,3 +27,7 @@ jobs:
           REQUIRE_DIST: '1'
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e -- --project=mobile-390
+      # The parts that depend on the host, on the Cloudflare server code (plan 014).
+      - run: npm run test:e2e -- --project=mobile-390 cloudflare offline
+        env:
+          E2E_HOST: cloudflare

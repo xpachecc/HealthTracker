@@ -143,6 +143,37 @@ Binding user answers that close Q1 and the goal-rule questions raised by specs 0
 3. **Regressing below the target stage before confirming** a "reach stage" goal returns it to not met (`active`) —
    confirmed (closes 009 OQ-10).
 
+### D19 — Login and syncing between devices (user answers, 2026-12-23)
+Changes D5 ("single user, one phone, local storage"): still a single user, now on several devices. Not built, and no
+spec yet.
+1. **Purpose:** log and see the same entries on several devices.
+2. **Who:** one account, for the user only. No public sign-up, invitations, or sharing.
+3. **Online privacy:** entries are encrypted on the device before upload, so the hosting service can't read them.
+4. **Sign-in:** email and password. A recovery code covers a forgotten password.
+5. **Sign-in is optional:** the app keeps working without it, offline too. Signing in turns on syncing.
+6. **Lock:** a privacy screen after 15 minutes away, opened with a short PIN, or Face ID / Touch ID where supported.
+   It keeps out casual viewers. It does not encrypt entries stored on the device.
+7. **Conflicts:** entries from all devices are kept. If the same entry changed in two places, the latest change wins.
+8. **Sign out:** ask, with "Keep on this device" as the default. "Remove from this device" only once everything has
+   synced.
+9. **Hosting:** a managed service, chosen after comparing providers and prices.
+
+*Assumptions, not confirmed by the user:* the lock is only offered when signed in; a forgotten PIN is reset by signing
+in with the password; on first sign-in, entries already on the device are kept and uploaded; the Claude API key is
+never synced; "Delete all my data" also deletes the online copy.
+
+*Conflicts with existing rules, to settle before building:* ADR-0001 (no backend), ADR-0012 and the content security
+policy (one permitted network origin), the data location section of `health-data-privacy.md`, CLAUDE.md "Data stays on
+the device", and the Welcome text "Everything stays on this phone. No account, no cloud."
+
+### D20 — Cloudflare for hosting, sign-in, and storage (user answers, 2026-12-23)
+Changes D19 items 4 and 9.
+1. **Service:** Cloudflare, on the user's own free account. It hosts the app, signs the user in, and stores the
+   encrypted data.
+2. **Sign-in:** a one-time code by email (Cloudflare Zero Trust), plus a separate encryption password typed once on
+   each new device. The recovery code covers a forgotten encryption password.
+3. **Location:** the database is restricted to the United States.
+
 ## Open questions (for specs)
 | # | Question | Owner | Resolution |
 |---|---|---|---|
