@@ -9,5 +9,6 @@ export { StageAbout, StageTips } from './components/StageAbout';
 export { MoreStageGuideRow } from './components/StageGuide';
 export { stageFullLabel, stageShortLabel } from './components/stage-labels';
 export { dietStageRoutes } from './routes';
+export { dietStageJournalSources } from './contributions';
 export { StageBadgeContainer } from './components/StageBadgeContainer';
 export { StageDayLabel, StageJournalRows } from './components/StageJournalRows';

@@ -4,6 +4,7 @@ import { mealFoodIds, mealLocalDate } from '../../domain/meals/derive';
 import { MealSchema, type Meal } from '../../domain/schemas/meal';
 import type { EarlierMealsPage, MealWriteInput, MealsRepository, ReadOptions } from '../types';
 import { DexieRepository, type RepositoryContext } from './base-repository';
+import { newestLocalDates } from './newest-local-dates';
 
 export const MEAL_SCHEMA_VERSION = 1;
 
@@ -34,6 +35,10 @@ export class DexieMealsRepository extends DexieRepository<Meal> implements Meals
       foodIds: mealFoodIds(meal.items),
     }));
     await super.bulkUpsert(derived, opts);
+  }
+
+  newestLocalDates(limit: number): Promise<string[]> {
+    return newestLocalDates(this.table(), limit);
   }
 
   async listByLocalDate(localDate: string, opts?: ReadOptions): Promise<Meal[]> {

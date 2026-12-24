@@ -53,6 +53,18 @@ export const appStrings = {
   },
   journal: {
     empty: 'Your entries will appear here, grouped by day.',
+    addFirst: 'Add an entry',
+    days: 'Days',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    anotherDay: 'Another day',
+    chooseDay: 'Choose a day',
+    openDay: 'Open day',
+    notAfterToday: 'Choose today or an earlier day.',
+    close: 'Close',
+    earlier: 'Show earlier days',
+    loadFailed: "Couldn't load your entries. They are still saved.",
+    tryAgain: 'Try again',
     addForDay: 'Add entry for this day',
   },
   placeholder: {

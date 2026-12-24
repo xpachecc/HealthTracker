@@ -3,12 +3,17 @@
 import { ReactionSchema, type Reaction } from '../../domain/schemas/reaction';
 import type { ReactionsRepository, ReadOptions } from '../types';
 import { DexieRepository, type RepositoryContext } from './base-repository';
+import { newestLocalDates } from './newest-local-dates';
 
 export const REACTION_SCHEMA_VERSION = 1;
 
 export class DexieReactionsRepository extends DexieRepository<Reaction> implements ReactionsRepository {
   constructor(ctx: RepositoryContext) {
     super(ctx, { table: 'reactions', schema: ReactionSchema, schemaVersion: REACTION_SCHEMA_VERSION });
+  }
+
+  newestLocalDates(limit: number): Promise<string[]> {
+    return newestLocalDates(this.table(), limit);
   }
 
   async listByLocalDate(localDate: string, opts?: ReadOptions): Promise<Reaction[]> {

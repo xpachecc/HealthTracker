@@ -4,6 +4,13 @@ import type { UserTableName } from '../../domain/schemas/export-envelope';
 import type { ModuleId } from '../../domain/schemas/settings';
 import type { PatientProfile } from '../../domain/schemas/patient-profile';
 import type { DomainEvent } from '../events/domain-events';
+import type {
+  CustomSymptomsRepository,
+  DailyHealthRepository,
+  DietStageEntriesRepository,
+  MealsRepository,
+  ReactionsRepository,
+} from '../../repositories/types';
 import type { ReleaseFlag } from './feature-flags';
 
 export type { ModuleId };
@@ -122,6 +129,34 @@ export interface JournalContribution {
   component: unknown;
 }
 
+/** What a Journal source may read. */
+export interface JournalContext {
+  repos: {
+    meals: MealsRepository;
+    reactions: ReactionsRepository;
+    customSymptoms: CustomSymptomsRepository;
+    dailyHealth: DailyHealthRepository;
+    dietStages: DietStageEntriesRepository;
+  };
+  clock: { now(): Date; tz(): string };
+}
+
+/** One module's part of the Journal (spec 016). Reads only. */
+export interface JournalSource {
+  id: string;
+  order: number;
+  /** Newest days this module has something on, at most `limit`, newest first. */
+  dates(ctx: JournalContext, limit: number): Promise<string[]>;
+  /** True when its days aren't entries the person logged (diet stages): the "no entries yet" prompt then stays. */
+  background?: boolean;
+  /** Parts of the day's line, e.g. "3 meals". */
+  counts?(ctx: JournalContext, date: string): Promise<string[]>;
+  /** A line of its own with an icon, e.g. "Checked in". */
+  mark?(ctx: JournalContext, date: string): Promise<{ icon: string; text: string } | undefined>;
+  /** Short text beside the date, e.g. the diet stage. */
+  label?(ctx: JournalContext, date: string): Promise<string | undefined>;
+}
+
 export type EventHandlerRegistration = {
   [T in DomainEvent['type']]: { type: T; handle(event: Extract<DomainEvent, { type: T }>): void | Promise<void> };
 }[DomainEvent['type']];
@@ -145,6 +180,7 @@ export interface ModuleDefinition {
   mealDetailSections?: MealDetailContribution[];
   checkInSections?: CheckInSectionContribution[];
   journalContributions?: JournalContribution[];
+  journalSources?: JournalSource[];
   eventHandlers?: EventHandlerRegistration[];
   /** User tables this module owns (documentation + CSV file list, ARCH §5). */
   exportTables?: UserTableName[];

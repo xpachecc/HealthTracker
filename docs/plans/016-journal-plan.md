@@ -2,7 +2,7 @@
 
 | Status | Approved by | Approved on | Spec |
 |---|---|---|---|
-| Draft | | | `docs/specs/016-journal.md` |
+| Approved | User | 2026-12-24 | `docs/specs/016-journal.md` |
 
 ## Approach
 Reading comes first, because it is safe and useful alone: the list of days, then one day. Adding to a past day comes last,

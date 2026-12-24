@@ -1,5 +1,4 @@
-// Journal contributions (spec 003 AC17; UX §6.8). The Journal day list has no owning spec yet (master plan gap: "plans
-// add minimal row contributions only"), so these are exported for the spec that builds it to place in each day row.
+// The stage on a Journal day (spec 003 AC17; UX §6.8). The list of days says it in one line: see `../contributions`.
 import { useServices } from '../../../app/providers';
 import { localDateOf } from '../../../domain/dates/local-date';
 import { stageOnDate } from '../../../domain/diet/stage-at';

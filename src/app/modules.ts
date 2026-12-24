@@ -2,12 +2,13 @@
 import { bowelDefaultEnabled, ostomyDefaultEnabled } from '../application/modules/ostomy-bowel-defaults';
 import type { ModuleDefinition } from '../application/modules/types';
 import { alertJournalContributions, alertRoutes, alertTodayContributions, AlertsTodayCard } from '../features/alerts';
-import { dietStageRoutes, MoreStageGuideRow, StageBadgeContainer } from '../features/diet-stages';
+import { dietStageJournalSources, dietStageRoutes, MoreStageGuideRow, StageBadgeContainer } from '../features/diet-stages';
 import { foodRoutes } from '../features/foods';
 import {
   mealAddSheetRepeat,
   mealAddSheetTiles,
   mealExportTables,
+  mealJournalSources,
   mealRoutes,
   mealTodayContributions,
 } from '../features/meals';
@@ -17,6 +18,7 @@ import { ostomyCheckInSections } from '../features/ostomy';
 import {
   reactionAddSheetTiles,
   reactionExportTables,
+  reactionJournalSources,
   reactionMealDetailSections,
   reactionMealMenuItems,
   reactionRoutes,
@@ -27,6 +29,7 @@ import {
   dailyHealthAddSheetTiles,
   dailyHealthCheckInSections,
   dailyHealthJournalContributions,
+  dailyHealthJournalSources,
   dailyHealthRoutes,
   dailyHealthTodayContributions,
 } from '../features/daily-health';
@@ -78,6 +81,7 @@ export const moduleDefinitions: ModuleDefinition[] = [
     defaultEnabled: always,
     // Spec 003: stage guide, Stage screen, change flow, entry edit (routes added by the task that builds each screen).
     routes: dietStageRoutes,
+    journalSources: dietStageJournalSources,
     moreRows: [
       { id: 'stage-guide', order: 30, labelKey: 'more.stageGuide', path: '/more/stages', component: MoreStageGuideRow },
     ],
@@ -93,6 +97,7 @@ export const moduleDefinitions: ModuleDefinition[] = [
     addSheetTiles: mealAddSheetTiles,
     addSheetRepeat: mealAddSheetRepeat,
     exportTables: mealExportTables,
+    journalSources: mealJournalSources,
     todayContributions: mealTodayContributions,
     progressSegments: [{ id: 'foods', order: 2, labelKey: 'progress.foods', path: '/progress/foods' }],
   },
@@ -106,6 +111,7 @@ export const moduleDefinitions: ModuleDefinition[] = [
     moreRows: symptomsMoreRows,
     addSheetTiles: reactionAddSheetTiles,
     exportTables: reactionExportTables,
+    journalSources: reactionJournalSources,
     todayContributions: reactionTodayContributions,
     mealMenuItems: reactionMealMenuItems,
     mealDetailSections: reactionMealDetailSections,
@@ -121,6 +127,7 @@ export const moduleDefinitions: ModuleDefinition[] = [
     todayContributions: dailyHealthTodayContributions,
     addSheetTiles: dailyHealthAddSheetTiles,
     journalContributions: dailyHealthJournalContributions,
+    journalSources: dailyHealthJournalSources,
   },
   // Spec 002 AC30: ostomy on with a colostomy/ileostomy; bowel otherwise (incl. no answer). Overrides win.
   { id: 'ostomy', required: false, defaultEnabled: ostomyDefaultEnabled, checkInSections: ostomyCheckInSections },

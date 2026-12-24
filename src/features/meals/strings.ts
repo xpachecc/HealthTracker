@@ -94,6 +94,11 @@ export const mealStrings = {
     } satisfies Record<QuantityUnit, string>,
     groups: { volume: 'Volume', weight: 'Weight', count: 'Count' },
   },
+  /** A day in the Journal list (spec 016). */
+  journal: {
+    meals: (count: number) => `${count} ${plural(count, 'meal', 'meals')}`,
+    drinks: (count: number) => `${count} ${plural(count, 'drink', 'drinks')}`,
+  },
   today: {
     mealsTile: 'Meals today',
     mealsMeta: 'small meals',

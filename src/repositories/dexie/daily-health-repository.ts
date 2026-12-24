@@ -4,6 +4,7 @@
 import { DailyHealthSchema, type DailyHealth } from '../../domain/schemas/daily-health';
 import type { DailyHealthRepository, EntityInput, ReadOptions } from '../types';
 import { DexieRepository, type RepositoryContext } from './base-repository';
+import { newestLocalDates } from './newest-local-dates';
 
 export const DAILY_HEALTH_SCHEMA_VERSION = 1;
 
@@ -21,6 +22,10 @@ export class DexieDailyHealthRepository extends DexieRepository<DailyHealth> imp
     const live = rows.filter((row) => row.deletedAt === undefined);
     const tombstones = rows.filter((row) => row.deletedAt !== undefined).sort(byUpdatedDesc);
     return [...live, ...tombstones];
+  }
+
+  newestLocalDates(limit: number): Promise<string[]> {
+    return newestLocalDates(this.table(), limit);
   }
 
   async getByLocalDate(localDate: string, opts?: ReadOptions): Promise<DailyHealth | undefined> {

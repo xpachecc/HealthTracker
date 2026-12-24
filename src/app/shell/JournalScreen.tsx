@@ -5,9 +5,9 @@
 import type { ComponentType } from 'react';
 import { useParams } from 'react-router-dom';
 import { isValidLocalDate, type LocalDateString } from '../../domain/schemas/common';
-import { EmptyState } from '../../ui/EmptyState';
 import { useEnabledModules } from '../providers';
 import { appStrings } from '../strings';
+import { JournalDayList } from './JournalDayList';
 import { ScreenHeading } from './ScreenHeading';
 import { chipRowClass, labelClass, sectionClass } from '../../ui/classes';
 
@@ -26,12 +26,7 @@ export function JournalScreen() {
   const day = useJournalSlot('journal-day');
   const add = useJournalSlot('journal-add');
   if (date === undefined || !isValidLocalDate(date)) {
-    return (
-      <>
-        <ScreenHeading name={appStrings.screens.journal} />
-        <EmptyState message={appStrings.journal.empty} />
-      </>
-    );
+    return <JournalDayList />;
   }
   const [year, month, dayOfMonth] = date.split('-').map(Number) as [number, number, number];
   // A LocalDate formatted as a calendar date (UTC midnight + UTC zone: no shift, ADR-0008).
