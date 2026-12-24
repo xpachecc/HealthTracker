@@ -269,3 +269,4 @@ screen, and in the user guide. All of them must change together.
 - 2026-12-23: Back to Draft. The user chose Cloudflare, emailed codes with a separate
   encryption password, and storage in the United States
 - 2026-12-23: Approved by the user (Cloudflare version)
+- 2026-12-24: The user named the app `daily-health`. No requirement changed
