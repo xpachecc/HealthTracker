@@ -36,7 +36,7 @@ export function ReactionsTimeline() {
   };
   return (
     <section aria-label={s.entry.timeline} hidden={data.entries.length === 0 && deleted === undefined && !failed}>
-      <ul className="meal-entries">
+      <ul>
         {data.entries.map((members) => (
           <ReactionTimelineRow
             key={members[0]?.id}
@@ -47,7 +47,7 @@ export function ReactionsTimeline() {
           />
         ))}
       </ul>
-      {failed && <p role="alert">{s.entry.undoFailed}</p>}
+      {failed && <p role="alert" className="px-4 py-3">{s.entry.undoFailed}</p>}
       {deleted !== undefined && (
         <Snackbar
           message={s.entry.deleted}

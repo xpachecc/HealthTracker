@@ -15,10 +15,10 @@ const link = ({ href, children, ...props }: LinkRenderProps) => (
 /** More → "Your profile" with its live summary line (AC36). */
 export function MoreProfileRow() {
   const profile = useProfile();
-  return <ListRow title={profileStrings.more.profile} meta={summaryLine(profileSummary(profile ?? undefined))} href="/more/profile" renderLink={link} />;
+  return <ListRow icon="user" title={profileStrings.more.profile} meta={summaryLine(profileSummary(profile ?? undefined))} href="/more/profile" renderLink={link} />;
 }
 
 /** More → "Care team". */
 export function MoreCareTeamRow() {
-  return <ListRow title={profileStrings.more.careTeam} href="/more/care-team" renderLink={link} />;
+  return <ListRow icon="team" title={profileStrings.more.careTeam} href="/more/care-team" renderLink={link} />;
 }

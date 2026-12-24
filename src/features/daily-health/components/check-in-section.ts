@@ -21,6 +21,8 @@ export interface CheckInSection {
   /** Section heading, e.g. "Sleep". */
   heading: string;
   Component: ComponentType<CheckInSectionProps>;
+  /** Leave out the card: 0–10 scales need the full width for 48 px cells. */
+  fullWidth?: boolean;
   /** Collapsed summary text after the heading ("7.5 h · Good"), or undefined when the section is empty. */
   summary(values: CheckInValues, context: CheckInSummaryContext): string | undefined;
 }

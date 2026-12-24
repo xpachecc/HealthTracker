@@ -5,6 +5,7 @@ import { volumeFromMl, volumeToMl } from '../../../domain/daily-health/field-rul
 import type { FluidDisplayUnit } from '../../../domain/reference/units';
 import { DAILY_HEALTH_LIMITS } from '../../../domain/schemas/daily-health';
 import { dailyHealthStrings as s } from '../strings';
+import { buttonClass, chipRowClass, fieldClass, fieldErrorClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface FluidOverrideProps {
   unit: FluidDisplayUnit;
@@ -29,13 +30,13 @@ export function FluidOverride({ unit, initialMl, onSave, onCancel }: FluidOverri
     }
   };
   return (
-    <div className="checkin-field">
-      <label className="t-label" htmlFor={inputId}>
+    <div className={fieldGroupClass}>
+      <label className={labelClass} htmlFor={inputId}>
         {s.fluids.overrideLabel(s.fluids.units[unit])}
       </label>
       <input
         id={inputId}
-        className="profile-input"
+        className={fieldClass}
         inputMode="decimal"
         aria-invalid={invalid}
         value={text}
@@ -45,15 +46,15 @@ export function FluidOverride({ unit, initialMl, onSave, onCancel }: FluidOverri
         }}
       />
       {invalid && (
-        <p className="ui-field-error" role="alert">
+        <p className={fieldErrorClass} role="alert">
           {s.checkValue}
         </p>
       )}
-      <div className="ui-chip-row">
-        <button type="button" className="ui-button ui-button--primary" onClick={save}>
+      <div className={chipRowClass}>
+        <button type="button" className={buttonClass('primary')} onClick={save}>
           {s.fluids.save}
         </button>
-        <button type="button" className="ui-button ui-button--text" onClick={onCancel}>
+        <button type="button" className={buttonClass('text')} onClick={onCancel}>
           {s.fluids.cancel}
         </button>
       </div>

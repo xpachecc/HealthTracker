@@ -1,66 +1,22 @@
-/* Typography — UX §3.2. System font stack only (no web fonts); rem sizes so system font scaling applies. */
-:root {
-  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 600 1.75rem / 2.125rem var(--font-family);
-  --font-title: 600 1.375rem / 1.75rem var(--font-family);
-  --font-heading: 600 1.125rem / 1.5rem var(--font-family);
-  --font-body: 400 1rem / 1.5rem var(--font-family);
-  --font-label: 600 1rem / 1.25rem var(--font-family);
-  --font-meta: 400 1rem / 1.25rem var(--font-family);
-  --font-small: 500 0.875rem / 1.125rem var(--font-family);
-  --font-numeral-lg: 600 2rem / 2.25rem var(--font-family);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
+/* Page defaults — UX §3.2. System fonts only (no web fonts); rem sizes, so the phone's text size setting applies.
+   Text styles are in theme.css. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  font: var(--font-body);
+  /* Not the `font` shorthand: the build would move it below the tabular digits and cancel them. */
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: var(--text);
   background: var(--bg);
-  font-variant-numeric: tabular-nums;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-
-.t-display {
-  font: var(--font-display);
-}
-.t-title {
-  font: var(--font-title);
-}
-.t-heading {
-  font: var(--font-heading);
-}
-.t-body {
-  font: var(--font-body);
-}
-.t-label {
-  font: var(--font-label);
-}
-.t-meta {
-  font: var(--font-meta);
-  color: var(--text-muted);
-}
-.t-small {
-  font: var(--font-small);
-}
-.t-numeral-lg {
-  font: var(--font-numeral-lg);
   font-variant-numeric: tabular-nums;
 }
 

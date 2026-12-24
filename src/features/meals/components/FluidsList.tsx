@@ -4,6 +4,7 @@ import type { Meal } from '../../../domain/schemas/meal';
 import { mealStrings as s } from '../strings';
 import { formatAmount } from './format';
 import { formatFluid, type FluidUnit } from './fluid-format';
+import { listClass, metaClass } from '../../../ui/classes';
 
 export function FluidsList({ meals, unit }: { meals: Meal[]; unit: FluidUnit }) {
   const rows = meals.flatMap((meal) =>
@@ -11,13 +12,13 @@ export function FluidsList({ meals, unit }: { meals: Meal[]; unit: FluidUnit }) 
   );
   if (rows.length === 0) return <p>{s.today.noFluids}</p>;
   return (
-    <ul className="meal-fluids">
+    <ul className={listClass}>
       {rows.map(({ meal, item, fluid }) => (
-        <li key={`${meal.id}:${item.id}`} className="meal-fluids__row">
+        <li key={`${meal.id}:${item.id}`} className="flex justify-between gap-2">
           <span>
             {item.foodName} · {formatAmount(item.quantity, item.unit)}
           </span>
-          <span className="t-meta">{fluid.notCounted ? s.today.notCounted : formatFluid(fluid.ml, unit)}</span>
+          <span className={metaClass}>{fluid.notCounted ? s.today.notCounted : formatFluid(fluid.ml, unit)}</span>
         </li>
       ))}
     </ul>

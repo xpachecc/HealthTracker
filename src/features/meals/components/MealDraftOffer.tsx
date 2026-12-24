@@ -1,5 +1,6 @@
 import { useServices } from '../../../app/providers';
 import { mealStrings as s } from '../strings';
+import { actionsClass, buttonClass, noteClass } from '../../../ui/classes';
 
 /** "Continue your meal from 12:38 PM?" [Continue] [Start new] (AC44). */
 export function MealDraftOffer({
@@ -16,13 +17,13 @@ export function MealDraftOffer({
     new Date(updatedAt),
   );
   return (
-    <div className="meal-note" role="status">
+    <div className={noteClass} role="status">
       <p>{s.form.draftOffer(time)}</p>
-      <div className="ui-sticky-save__actions">
-        <button type="button" className="ui-button ui-button--secondary" onClick={onContinue}>
+      <div className={actionsClass}>
+        <button type="button" className={buttonClass('secondary')} onClick={onContinue}>
           {s.form.continueDraft}
         </button>
-        <button type="button" className="ui-button ui-button--text" onClick={onStartNew}>
+        <button type="button" className={buttonClass('text')} onClick={onStartNew}>
           {s.form.startNew}
         </button>
       </div>

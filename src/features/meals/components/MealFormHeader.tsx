@@ -4,6 +4,7 @@ import { useServices } from '../../../app/providers';
 import { MEAL_TYPES, type MealType } from '../../../domain/schemas/meal';
 import { DateTimeField } from '../../../ui/DateTimeField';
 import { mealStrings as s } from '../strings';
+import { cardClass, fieldGroupClass, labelClass, selectClass } from '../../../ui/classes';
 
 export interface MealFormHeaderProps {
   mealType: MealType;
@@ -16,14 +17,14 @@ export function MealFormHeader({ mealType, eatenAt, onMealType, onEatenAt }: Mea
   const { clock, env } = useServices();
   const selectId = useId();
   return (
-    <div className="meal-form__header">
-      <div className="meal-form__type">
-        <label htmlFor={selectId} className="t-label">
+    <div className={`${cardClass} flex flex-col gap-4`}>
+      <div className={fieldGroupClass}>
+        <label htmlFor={selectId} className={labelClass}>
           {s.form.mealTypeLabel}
         </label>
         <select
           id={selectId}
-          className="meal-select"
+          className={selectClass}
           value={mealType}
           onChange={(event) => onMealType(MEAL_TYPES.find((t) => t === event.target.value) ?? mealType)}
         >

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ScreenHeading } from '../../../app/shell/ScreenHeading';
 import { settingsStrings } from '../strings';
+import { headingClass, metaClass, sectionClass } from '../../../ui/classes';
 
 interface LicenseEntry {
   name: string;
@@ -34,23 +35,23 @@ export function About() {
 
   return (
     <>
-      <ScreenHeading name={settingsStrings.screens.about} />
+      <ScreenHeading name={settingsStrings.screens.about} lead={{ parent: '/more' }} />
       <p>
         {copy.versionLabel} {import.meta.env.APP_VERSION ?? '0.0.0'}
       </p>
-      <section className="settings-section">
-        <h2 className="t-heading">{copy.disclaimerHeading}</h2>
+      <section className={sectionClass}>
+        <h2 className={headingClass}>{copy.disclaimerHeading}</h2>
         <p>{copy.disclaimer}</p>
       </section>
-      <section className="settings-section">
-        <h2 className="t-heading">{copy.privacyHeading}</h2>
+      <section className={sectionClass}>
+        <h2 className={headingClass}>{copy.privacyHeading}</h2>
         <p>{copy.privacy}</p>
       </section>
-      <section className="settings-section">
-        <h2 className="t-heading">{copy.licensesHeading}</h2>
-        {licenses === 'unavailable' && <p className="t-meta">{copy.licensesUnavailable}</p>}
+      <section className={sectionClass}>
+        <h2 className={headingClass}>{copy.licensesHeading}</h2>
+        {licenses === 'unavailable' && <p className={metaClass}>{copy.licensesUnavailable}</p>}
         {Array.isArray(licenses) && (
-          <ul className="settings-licenses">
+          <ul className="list-disc ps-6">
             {licenses.map((entry) => (
               <li key={`${entry.name}@${entry.version}`}>
                 {entry.name} {entry.version} — {entry.license}

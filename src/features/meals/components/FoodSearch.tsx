@@ -3,6 +3,8 @@ import { useId, useState } from 'react';
 import type { Food } from '../../../domain/schemas/food';
 import { useFoodSearch } from '../hooks/useFoodSearch';
 import { mealStrings as s } from '../strings';
+import { Icon } from '../../../ui/Icon';
+import { fieldClass, fieldGroupClass, labelClass, resultRowClass } from '../../../ui/classes';
 
 export interface FoodSearchProps {
   disabled: boolean;
@@ -16,26 +18,31 @@ export function FoodSearch({ disabled, onPick, onAddNew }: FoodSearchProps) {
   const { results, showAddRow } = useFoodSearch(text);
   const done = () => setText('');
   return (
-    <div className="meal-search">
-      <label htmlFor={inputId} className="t-label">
+    <div className={fieldGroupClass}>
+      <label htmlFor={inputId} className={labelClass}>
         {s.add.searchLabel}
       </label>
-      <input
-        id={inputId}
-        className="profile-input"
-        type="search"
-        autoComplete="off"
-        value={text}
-        disabled={disabled}
-        onChange={(event) => setText(event.target.value)}
-      />
+      <div className="relative">
+        <span className="pointer-events-none absolute inset-y-0 start-3.5 flex items-center text-muted-foreground">
+          <Icon name="search" size={20} />
+        </span>
+        <input
+          id={inputId}
+          className={`${fieldClass} ps-11`}
+          type="search"
+          autoComplete="off"
+          value={text}
+          disabled={disabled}
+          onChange={(event) => setText(event.target.value)}
+        />
+      </div>
       {text.trim() !== '' && (
-        <ul className="meal-search__results" aria-label={s.add.results}>
+        <ul className="overflow-hidden rounded-panel bg-card shadow-panel" aria-label={s.add.results}>
           {results.map((food) => (
             <li key={food.id}>
               <button
                 type="button"
-                className="meal-search__row"
+                className={resultRowClass}
                 disabled={disabled}
                 onClick={() => {
                   onPick(food);
@@ -50,7 +57,7 @@ export function FoodSearch({ disabled, onPick, onAddNew }: FoodSearchProps) {
             <li>
               <button
                 type="button"
-                className="meal-search__row meal-search__row--add"
+                className={`${resultRowClass} font-semibold`}
                 disabled={disabled}
                 onClick={() => {
                   onAddNew(text);

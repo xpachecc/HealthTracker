@@ -15,6 +15,8 @@ export const settingsStrings = {
   symptoms: {
     title: 'Your symptoms list',
     hint: 'Hidden symptoms are left out of the symptom chips. Past entries keep showing them.',
+    hideShort: 'Hide',
+    showShort: 'Show',
     hide: (name: string) => `Hide ${name}`,
     show: (name: string) => `Show ${name}`,
     hidden: 'Hidden',

@@ -4,6 +4,8 @@ import { addConstraint } from '../../../domain/profile/constraints';
 import { CONSTRAINT_SUGGESTIONS, isConstraintSuggestionCode } from '../../../domain/reference/constraint-suggestions';
 import { PROFILE_LIMITS } from '../../../domain/schemas/patient-profile';
 import { profileStrings } from '../strings';
+import { Icon } from '../../../ui/Icon';
+import { buttonClass, chipClass, chipRowClass, fieldClass, fieldGroupClass, headingClass, labelClass, metaClass } from '../../../ui/classes';
 
 const s = profileStrings.constraints;
 
@@ -43,49 +45,49 @@ export function ConstraintListEditor({ label, list, onChange }: ConstraintListEd
   };
 
   return (
-    <section className="profile-constraints" aria-labelledby={headingId}>
-      <h2 id={headingId} className="t-heading">
+    <section className={fieldGroupClass} aria-labelledby={headingId}>
+      <h2 id={headingId} className={headingClass}>
         {label}
       </h2>
-      <ul className="profile-chips">
+      <ul className={chipRowClass}>
         {list.map((entry, index) => (
           <li key={entry}>
-            <span className="ui-chip profile-chip">
+            <span className="inline-flex min-h-target items-center rounded-control border border-input bg-card ps-4">
               {constraintLabel(entry)}
-              <button type="button" className="profile-chip__remove" aria-label={s.remove(constraintLabel(entry))} onClick={() => remove(index)}>
-                ✕
+              <button type="button" className="inline-flex size-target flex-none cursor-pointer items-center justify-center rounded-control text-muted-foreground" aria-label={s.remove(constraintLabel(entry))} onClick={() => remove(index)}>
+                <Icon name="close" size={20} />
               </button>
             </span>
           </li>
         ))}
         {!open && (
           <li>
-            <button type="button" className="ui-chip" aria-label={`${s.add} — ${label}`} onClick={() => setOpen(true)}>
+            <button type="button" className={chipClass()} aria-label={`${s.add} — ${label}`} onClick={() => setOpen(true)}>
               {s.add}
             </button>
           </li>
         )}
       </ul>
       {open && (
-        <form className="profile-constraint-add" onSubmit={submitText}>
-          <label className="t-label" htmlFor={`${headingId}-text`}>
+        <form className={fieldGroupClass} onSubmit={submitText}>
+          <label className={labelClass} htmlFor={`${headingId}-text`}>
             {s.entryField(label)}
           </label>
-          <div className="profile-constraint-add__row">
+          <div className="flex gap-2">
             <input
               id={`${headingId}-text`}
-              className="profile-input"
+              className={fieldClass}
               value={text}
               maxLength={PROFILE_LIMITS.constraintEntry}
               onChange={(event) => setText(event.target.value)}
             />
-            <button type="submit" className="ui-button ui-button--secondary">
+            <button type="submit" className={buttonClass('secondary')}>
               {s.addEntry}
             </button>
           </div>
-          <div className="profile-chips" role="group" aria-label={s.suggestions(label)}>
+          <div className={chipRowClass} role="group" aria-label={s.suggestions(label)}>
             {CONSTRAINT_SUGGESTIONS.map((suggestion) => (
-              <button key={suggestion.code} type="button" className="ui-chip" onClick={() => add(suggestion.code)}>
+              <button key={suggestion.code} type="button" className={chipClass()} onClick={() => add(suggestion.code)}>
                 {s.labels[suggestion.code]}
               </button>
             ))}
@@ -93,7 +95,7 @@ export function ConstraintListEditor({ label, list, onChange }: ConstraintListEd
         </form>
       )}
       {atMax && (
-        <p className="t-meta" role="status">
+        <p className={metaClass} role="status">
           {s.max}
         </p>
       )}

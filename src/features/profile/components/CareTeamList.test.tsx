@@ -78,7 +78,7 @@ describe('/more/care-team (AC14–AC18)', () => {
     await waitFor(async () => expect(await names()).toEqual(['Ann', 'Cy', 'Ben']));
     await userEvent.click(screen.getByRole('button', { name: 'Move down: Ann' }));
     await waitFor(async () => expect(await names()).toEqual(['Cy', 'Ann', 'Ben']));
-    await waitFor(() => expect(screen.getAllByRole('listitem').map((li) => li.querySelector('.t-label')?.textContent)).toEqual(['Cy', 'Ann', 'Ben']));
+    await waitFor(() => expect(screen.getAllByRole('listitem').map((li) => li.querySelector('[data-slot="member-name"]')?.textContent)).toEqual(['Cy', 'Ann', 'Ben']));
   });
 
   it('AC17: Delete shows "Removed <name>." with Undo for ≥ 10 s; Undo restores the same position', async () => {

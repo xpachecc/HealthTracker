@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom';
 import { roleLabel, useProfile } from '../../profile';
 import { alertStrings as s } from '../strings';
+import { labelClass } from '../../../ui/classes';
 
 export function CareContacts() {
   const profile = useProfile();
@@ -19,8 +20,8 @@ export function CareContacts() {
   }
   return (
     <section aria-label={s.care.contactsHeading}>
-      <h2 className="t-label">{s.care.contactsHeading}</h2>
-      <ul className="alerts-contacts">
+      <h2 className={labelClass}>{s.care.contactsHeading}</h2>
+      <ul className="select-text">
         {team.map((member) => (
           <li key={member.id}>
             <span>{member.name}</span> · <span>{roleLabel(member.role)}</span> · <span>{member.phone}</span>

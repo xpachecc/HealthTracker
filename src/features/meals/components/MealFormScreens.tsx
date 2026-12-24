@@ -10,6 +10,7 @@ import { useMealDraft, type MealFormItem, type MealFormState } from '../hooks/us
 import { mealStrings as s } from '../strings';
 import { MealForm } from './MealForm';
 import { emptyForm } from './meal-form-state';
+import { noteClass } from '../../../ui/classes';
 
 /** Loads a live meal by id once: `undefined` while loading, `null` when missing or deleted. */
 function useMealOnce(mealId: string | null): Meal | null | undefined {
@@ -68,7 +69,7 @@ export function NewMealScreen() {
       draft={draft}
       focusSave={prepared.banner !== undefined}
       banner={
-        prepared.banner === undefined ? undefined : <p className="meal-note meal-note--info">{prepared.banner}</p>
+        prepared.banner === undefined ? undefined : <p className={noteClass}>{prepared.banner}</p>
       }
     />
   );

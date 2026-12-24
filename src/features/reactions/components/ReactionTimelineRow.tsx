@@ -9,6 +9,8 @@ import type { Reaction } from '../../../domain/schemas/reaction';
 import { Sheet } from '../../../ui/Sheet';
 import { reactionStrings as s } from '../strings';
 import { entryRowText, orderedMembers, storedSymptomLabel } from './reaction-entry';
+import { buttonClass, entryLinkClass, iconButtonClass, metaClass, rowClass, tileClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export interface ReactionTimelineRowProps {
   members: readonly Reaction[];
@@ -30,31 +32,34 @@ export function ReactionTimelineRow({ members, liveMeals, customs, onDelete }: R
     new Date(first.observedAt),
   );
   return (
-    <li className="meal-entry">
-      <Link to={`/log/reaction/${first.id}`} className="meal-entry__card">
-        <span className="meal-entry__title">{entryRowText(members, liveMeals, customs)}</span>
-        <span className="t-meta">{time}</span>
+    <li className={rowClass}>
+      <span className={tileClass}>
+        <Icon name="symptom" size={20} />
+      </span>
+      <Link to={`/log/reaction/${first.id}`} className={entryLinkClass}>
+        <span data-slot="entry-title" className="font-semibold">{entryRowText(members, liveMeals, customs)}</span>
+        <span className={metaClass}>{time}</span>
       </Link>
       <button
         type="button"
-        className="ui-chip meal-entry__menu"
+        className={`${iconButtonClass} relative z-1`}
         aria-label={s.entry.actions(symptoms)}
         onClick={() => setMenu(true)}
       >
-        <span aria-hidden="true">⋯</span>
+        <Icon name="more" />
       </button>
       <Sheet open={menu} title={s.entry.actionsTitle} closeLabel={s.entry.close} onClose={() => setMenu(false)}>
-        <div className="meal-chip-menu">
+        <div className="flex flex-col gap-2">
           <button
             type="button"
-            className="ui-button ui-button--secondary"
+            className={buttonClass('secondary')}
             onClick={() => navigate(`/log/reaction/${first.id}`)}
           >
             {s.entry.edit}
           </button>
           <button
             type="button"
-            className="ui-button ui-button--text"
+            className={buttonClass('text')}
             onClick={() => {
               setMenu(false);
               onDelete(first.id);

@@ -3,15 +3,16 @@ import { DURATION_BUCKETS } from '../../../domain/reactions/onset';
 import { REACTION_LIMITS } from '../../../domain/schemas/reaction';
 import type { ReactionFormState } from '../hooks/useReactionDraft';
 import { reactionStrings as s } from '../strings';
+import { chipClass, fieldClass, fieldGroupClass, labelClass, optionGridClass } from '../../../ui/classes';
 
 type Duration = ReactionFormState['duration'];
 
 export function DurationChips({ value, onChange }: { value: Duration; onChange(value: Duration): void }) {
   const custom = value !== undefined && 'customMinutes' in value;
   return (
-    <div role="radiogroup" aria-label={s.details.durationLabel} className="reaction-symptoms__group">
-      <p className="t-label">{s.details.durationLabel}</p>
-      <div className="reaction-form__chips">
+    <div role="radiogroup" aria-label={s.details.durationLabel} className={fieldGroupClass}>
+      <p className={labelClass}>{s.details.durationLabel}</p>
+      <div className={optionGridClass}>
         {DURATION_BUCKETS.map((bucket) => {
           const checked = value !== undefined && 'bucket' in value && value.bucket === bucket.code;
           return (
@@ -20,7 +21,7 @@ export function DurationChips({ value, onChange }: { value: Duration; onChange(v
               type="button"
               role="radio"
               aria-checked={checked}
-              className="ui-chip"
+              className={chipClass(checked)}
               onClick={() => onChange(checked ? undefined : { bucket: bucket.code })}
             >
               {checked && <span aria-hidden="true">✓ </span>}
@@ -32,7 +33,7 @@ export function DurationChips({ value, onChange }: { value: Duration; onChange(v
           type="button"
           role="radio"
           aria-checked={custom}
-          className="ui-chip"
+          className={chipClass(custom)}
           onClick={() => onChange(custom ? undefined : { customMinutes: 0 })}
         >
           {custom && <span aria-hidden="true">✓ </span>}
@@ -40,10 +41,10 @@ export function DurationChips({ value, onChange }: { value: Duration; onChange(v
         </button>
       </div>
       {custom && (
-        <label className="meal-form__notes">
-          <span className="t-label">{s.details.customMinutesLabel}</span>
+        <label className={fieldGroupClass}>
+          <span className={labelClass}>{s.details.customMinutesLabel}</span>
           <input
-            className="profile-input"
+            className={fieldClass}
             type="number"
             inputMode="numeric"
             min={0}

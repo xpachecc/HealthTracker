@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useRepeatSource } from '../hooks/useRepeatSource';
 import { mealStrings as s } from '../strings';
+import { chipClass } from '../../../ui/classes';
 
 export function RepeatChip({ onClose }: { onClose(): void }) {
   const navigate = useNavigate();
@@ -10,7 +11,7 @@ export function RepeatChip({ onClose }: { onClose(): void }) {
   return (
     <button
       type="button"
-      className="ui-chip"
+      className={chipClass()}
       onClick={() => {
         onClose();
         navigate(`/log/meal/new?repeat=${source.id}`);

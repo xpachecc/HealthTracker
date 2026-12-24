@@ -97,13 +97,12 @@ describe('detail', () => {
 });
 
 describe('Today card', () => {
-  it('"2 notes to look at" with View while unread notes exist', async () => {
+  it('a "2 notes" link, read out as "2 notes to look at", while unread notes exist', async () => {
     await logApple('2026-10-24T15:00:00.000Z');
     await logApple();
     renderApp(test, '/today', [], { liveRegion: true });
-    expect(await screen.findByText(/2 notes to look at/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View' })).toHaveAttribute('href', '/alerts');
+    expect(await screen.findByRole('link', { name: '2 notes to look at' })).toHaveAttribute('href', '/alerts');
     await test.services.alerts.markAllRead();
-    await waitFor(() => expect(screen.queryByText(/notes to look at/)).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole('link', { name: /notes to look at/ })).not.toBeInTheDocument());
   });
 });

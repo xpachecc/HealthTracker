@@ -75,7 +75,7 @@ describe('timeline rows (T38, AC38)', () => {
     expect(
       within(section)
         .getAllByRole('link')
-        .map((link) => link.querySelector('.meal-entry__title')?.textContent),
+        .map((link) => link.querySelector('[data-slot="entry-title"]')?.textContent),
     ).toEqual([
       'Bloating · 4/10 · after Lunch',
       'Bloating, Gas · 4/10 · after Lunch, Drink',

@@ -17,7 +17,8 @@ import { MealDraftOffer } from './MealDraftOffer';
 import { MealFormHeader } from './MealFormHeader';
 import { MealItems } from './MealItems';
 import { StagePromptHeader } from './StagePromptHeader';
-import { firstItemError, hasContent, toMealDraft, withEatenAt } from './meal-form-state';
+import { failureReason, firstItemError, hasContent, isInFuture, toMealDraft, withEatenAt } from './meal-form-state';
+import { buttonClass, fieldClass, fieldGroupClass, formClass, labelClass, noteClass } from '../../../ui/classes';
 
 export type MealFormMode = { kind: 'new' } | { kind: 'edit'; mealId: string };
 
@@ -49,15 +50,15 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   const [form, setForm] = useState(initial);
   const [offerDraft, setOfferDraft] = useState(draft.draft !== undefined);
   const [attempted, setAttempted] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string>();
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [saving, setSaving] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
-  const saveBarRef = useRef<HTMLDivElement>(null);
+  const saveRef = useRef<HTMLButtonElement>(null);
 
   // Runs after the heading's own focus effect (children first), so focus ends on Save.
   useEffect(() => {
-    if (focusSave) saveBarRef.current?.querySelector<HTMLButtonElement>('.ui-button--primary')?.focus();
+    if (focusSave) saveRef.current?.focus();
     // Only when the form opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -78,7 +79,11 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   };
 
   const invalid = attempted ? firstItemError(form) : undefined;
-  const disabledReason = form.items.length === 0 ? s.form.addAtLeastOne : invalid?.error.message;
+  const disabledReason = form.items.length === 0
+      ? s.form.addAtLeastOne
+      : isInFuture(form.eatenAt, clock.now())
+        ? s.form.timeInFuture
+        : invalid?.error.message;
   const typeLabel = s.mealType[form.mealType];
   const title =
     mode.kind === 'edit' ? s.form.titleEdit(typeLabel) : form.drinkMode ? s.form.titleDrink : s.form.titleMeal;
@@ -102,10 +107,10 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
       announce(s.form.saved(typeLabel, result.alerts.length));
       if (returnTo === undefined) goBack();
       else navigate(returnTo, { replace: true, state: { loggedMealId: result.meal.id } satisfies MealLoggedState });
-    } catch {
+    } catch (error) {
       // The draft keeps the meal (AC45); no data is logged.
       draft.save(form);
-      setFailed(true);
+      setFailed(failureReason(error));
       setSaving(false);
     }
   };
@@ -116,14 +121,11 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
   };
 
   return (
-    <div className="meal-form">
-      <div className="meal-form__bar">
-        <button type="button" className="ui-button ui-button--text" onClick={cancel}>
-          <span aria-hidden="true">✕ </span>
-          {s.form.cancel}
-        </button>
-      </div>
-      <ScreenHeading name={title} />
+    <div className={formClass}>
+      <ScreenHeading
+        name={title}
+        lead={{ icon: 'close', label: s.form.cancel, onClick: cancel }}
+      />
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <MealDraftOffer
           updatedAt={draft.updatedAt}
@@ -137,9 +139,9 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
           }}
         />
       )}
-      {failed && (
-        <div className="meal-note meal-note--info" role="alert">
-          {s.form.saveError}
+      {failed !== undefined && (
+        <div className={noteClass} role="alert">
+          {s.form.saveError(failed)}
         </div>
       )}
       <MealFormHeader
@@ -152,16 +154,15 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
       {banner}
       <MealItems form={form} update={update} showErrors={attempted} focusRequest={focusRequest} />
       <MealNotesField value={form.notes ?? ''} onChange={(notes) => change({ ...form, notes })} />
-      <div ref={saveBarRef}>
-        <StickySaveBar
-          label={mode.kind === 'edit' ? s.form.saveChanges : s.form.save(form.items.length)}
-          onSave={() => void save()}
-          disabledReason={disabledReason}
-        />
-      </div>
+      <StickySaveBar
+        saveRef={saveRef}
+        label={mode.kind === 'edit' ? s.form.saveChanges : s.form.save(form.items.length)}
+        onSave={() => void save()}
+        disabledReason={disabledReason}
+      />
       {/* The sheet's own close control is "Keep draft": closing keeps the autosaved draft and leaves the form. */}
       <Sheet open={confirmCancel} title={s.form.keepDraftTitle} closeLabel={s.form.keepDraft} onClose={goBack}>
-        <button type="button" className="ui-button ui-button--text" onClick={() => void draft.discard().then(goBack)}>
+        <button type="button" className={buttonClass('text')} onClick={() => void draft.discard().then(goBack)}>
           {s.form.discard}
         </button>
       </Sheet>
@@ -171,10 +172,10 @@ export function MealForm({ mode, initial, draft, banner, focusSave = false }: Me
 
 function MealNotesField({ value, onChange }: { value: string; onChange(value: string): void }) {
   return (
-    <label className="meal-form__notes">
-      <span className="t-label">{s.form.notesLabel}</span>
+    <label className={fieldGroupClass}>
+      <span className={labelClass}>{s.form.notesLabel}</span>
       <textarea
-        className="profile-input"
+        className={fieldClass}
         value={value}
         maxLength={2000}
         onChange={(event) => onChange(event.target.value)}

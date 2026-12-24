@@ -62,13 +62,13 @@ Tap **+** (Add), then **Meal** or **Drink**. The time is now and the meal type f
   Other — Other asks you to describe it), amount (− / +, quick amounts ¼ ½ 1 1½ 2, or type "1/2" or "1.5"), unit (your
   4 most used, **More** for all 11), and how much you ate (¼ ½ ¾ All, or leave it empty). **More details** has brand,
   protein g, fiber g (if you saved them on the food, the app shows "≈ 12 g from your saved food" — nothing is saved
-  unless you type a number), **Counts toward fluids**, and **Add to favorites**. A new food needs a preparation before
-  you can save; the app tells you which item and moves you to it.
+  unless you type a number), **Counts toward fluids**, and **Add to favorites**. A new food starts as **As is**, so
+  change it if you cooked it another way.
 - **Stage and food notes:** if a food isn't typical for the diet stage you were on at that time, or matches something
   you listed under Foods to watch, a short note appears under the item ("Not typical for the Full liquid stage. …
   You can still save — it's kept as a note."). Notes never stop you from saving. Without a diet stage, the form shows
   **Set your diet stage to get stage notes**. Saved notes appear on the meal, as "ⓘ 1 note" on Today, and in
-  **Notes & prompts** (Today's "notes to look at" card → **View**); opening a note or its meal marks it read.
+  **Notes & prompts** (the "2 notes" link beside **Entries** on Today); opening a note or its meal marks it read.
 - **Drafts:** a meal you started is kept as you type. If you leave or the app closes, opening Add → Meal again asks
   "Continue your meal from 12:38 PM?". **Cancel** asks whether to keep the draft or discard it.
 - **If saving fails:** "Couldn't save just now. Your meal is kept as a draft — try Save again."
@@ -80,7 +80,7 @@ Tap **+** (Add), then **Meal** or **Drink**. The time is now and the meal type f
 ## Log a symptom
 Tap **+** (Add), then **Symptom** — or on a meal in Today, tap **⋯ → Log symptom after this** (that meal is already
 chosen, so it's symptom → strength → **Save**).
-- **When:** Now, 30 min ago, 1 h ago, or **Earlier…** to pick a time.
+- **When:** Now, 30 min ago (**30 min**), 1 h ago (**1 h**), or **Earlier…** to pick a time.
 - **After which meal?** Meals and drinks from the last 6 hours are listed newest first ("Lunch · 12:40 PM · 1 h 15 min
   ago" and what you had). None is chosen for you; tap every meal it might have followed. **Earlier meal…** shows older
   meals by day (with a date picker, no time limit); if the meal isn't logged yet, **+ Log that meal** opens the meal
@@ -189,7 +189,9 @@ Phone numbers are shown as plain text you can select and copy.
 **More → Preferences**
 - **Units:** weight (kg or lb), temperature (°C or °F) and fluids (ml or fl oz). The app picks a default from your
   phone's region. Changing units only changes how values are shown; your saved entries stay as they are.
-- **Theme:** System (follows your phone), Light or Dark.
+- **Theme:** System (follows your phone), Light or Dark. The moon or sun at the top of the main screens also switches
+  between light and dark. To follow your phone again, choose System here. The person icon beside it opens your profile,
+  preferences, care team, and data.
 - **Linking symptoms to meals:** how far back meals are suggested when you log a symptom — 4 h, 6 h (default), 8 h or
   12 h. It only changes the suggestions; symptoms you already linked and your food observations stay as they are.
 - **Day counter shows:** untick "Days since surgery" or "Days at home" to hide that counter.

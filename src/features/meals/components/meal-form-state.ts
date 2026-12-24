@@ -39,6 +39,16 @@ export function withEatenAt(form: MealFormState, eatenAt: Date, timeZone: string
   return { ...form, eatenAt: eatenAt.toISOString(), mealType };
 }
 
+/** The meal schema refuses these times (§B2), so the form says so before Save. */
+export const isInFuture = (eatenAt: string, now: Date) =>
+  Date.parse(eatenAt) - now.getTime() > MEAL_LIMITS.futureToleranceMs;
+
+/** Why a save failed, for the screen only: the error's name and field, never what was typed. */
+export function failureReason(error: unknown): string {
+  const { name, issues = [] } = error as { name: string; issues?: { path: (string | number)[] }[] };
+  return [name, ...issues.flatMap((issue) => issue.path)].join(' ');
+}
+
 export type ItemErrorField = 'preparation' | 'preparationOther' | 'quantity';
 
 export interface ItemError {

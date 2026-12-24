@@ -71,6 +71,7 @@ module.exports = {
     'playwright-report/',
     'test-results/',
     'eslint-fixtures/',
+    'inputs/',
   ],
   rules: {
     'no-undef': 'off', // TypeScript handles undefined identifiers.

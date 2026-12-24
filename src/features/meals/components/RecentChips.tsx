@@ -4,6 +4,7 @@ import type { Food } from '../../../domain/schemas/food';
 import { useRecentFoods } from '../hooks/useRecentFoods';
 import { mealStrings as s } from '../strings';
 import { FoodChipMenu } from './FoodChipMenu';
+import { chipClass, chipRowClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 /** Chips shown before "+ N more" (≈ two lines at 390 px). */
 export const COLLAPSED_CHIPS = 6;
@@ -40,12 +41,12 @@ function ChipGroup({
   const shown = expanded ? foods : foods.slice(0, COLLAPSED_CHIPS);
   const hidden = foods.length - shown.length;
   return (
-    <section className="meal-chips" aria-label={title}>
-      <h2 className="t-label">{title}</h2>
-      <ul className="meal-chips__list">
+    <section className={fieldGroupClass} aria-label={title}>
+      <h2 className={labelClass}>{title}</h2>
+      <ul className={chipRowClass}>
         {shown.map((food) => (
-          <li key={food.id} className="meal-chip">
-            <button type="button" className="ui-chip" disabled={disabled} onClick={() => onPick(food)}>
+          <li key={food.id} className="flex max-w-full">
+            <button type="button" className={`${chipClass()} min-w-0 rounded-e-none`} disabled={disabled} onClick={() => onPick(food)}>
               {food.name}
             </button>
             <FoodChipMenu food={food} />
@@ -53,7 +54,7 @@ function ChipGroup({
         ))}
         {hidden > 0 && (
           <li>
-            <button type="button" className="ui-chip" onClick={() => setExpanded(true)}>
+            <button type="button" className={chipClass()} onClick={() => setExpanded(true)}>
               {s.add.more(hidden)}
             </button>
           </li>

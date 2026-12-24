@@ -21,6 +21,8 @@ export interface RouteOptions {
   modules: ModuleDefinition[];
   /** The bottom nav element (hidden on full-screen routes). */
   nav?: ReactNode;
+  /** The theme button and avatar in the header (hidden on full-screen routes). */
+  headerTools?: ReactNode;
 }
 
 const lazyCache = new WeakMap<RouteContribution['load'], ComponentType>();
@@ -51,12 +53,12 @@ function moduleRoute(module: ModuleDefinition, route: RouteContribution): RouteO
   };
 }
 
-export function createRoutes({ modules, nav }: RouteOptions): RouteObject[] {
+export function createRoutes({ modules, nav, headerTools }: RouteOptions): RouteObject[] {
   return [
     {
       element: (
         <FirstRunGuard>
-          <AppShell nav={nav} />
+          <AppShell nav={nav} headerTools={headerTools} />
         </FirstRunGuard>
       ),
       // Render errors inside routes are caught by the router; show the same calm fallback as the top-level boundary.

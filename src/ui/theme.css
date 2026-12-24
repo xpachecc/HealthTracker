@@ -1,0 +1,130 @@
+/* The app's single stylesheet entry (ADR-0015). Layers are listed lowest priority first: a Tailwind class on an element
+   wins over the shared controls, and both win over the page defaults. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import './tokens.css' layer(theme);
+@import './typography.css' layer(base);
+/* Class names are collected from src/ only, so text in docs/ and inputs/ adds no styles. */
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@import './controls.css' layer(components);
+@source not '../**/*.test.tsx';
+
+/* `dark:` follows the same rule as tokens.css: the system setting, unless data-theme overrides it. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+}
+
+/* Tailwind names for the app's tokens. tokens.css stays the only place with colour values. Don't add --font-heading
+   here: typography.css uses that name for a font shorthand. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-secondary: var(--surface-2);
+  --color-muted-foreground: var(--text-muted);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--on-primary-soft);
+  --color-track: var(--track);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--on-danger);
+  --color-ring: var(--focus);
+  --color-scrim: var(--scrim);
+  --color-info: var(--info-bg);
+  --color-info-foreground: var(--info-fg);
+  --color-info-border: var(--info-border);
+  --color-care: var(--care-bg);
+  --color-care-foreground: var(--care-fg);
+  --color-care-border: var(--care-border);
+  --radius-control: var(--radius-input);
+  --radius-panel: var(--radius-card);
+  --radius-note: 14px;
+  --shadow-panel: var(--shadow-card);
+  /* Darker on hover in both themes, so button text keeps its contrast. */
+  --color-primary-hover: color-mix(in oklab, var(--primary) 90%, black);
+
+  /* Fixed control sizes (UX 3.4): px, so they never shrink below the minimum. */
+  --spacing-target: var(--target-min);
+  --spacing-action: var(--button-height);
+  --spacing-nav: var(--nav-height);
+  --container-content: var(--content-max);
+
+  /* Tab labels: 14 px, growing with the text size until five of them fill the narrowest phone (about 17 px). */
+  --text-tab: min(0.875rem, 4vw);
+  --text-tab--line-height: 1.3;
+
+  /* Type styles from UX 3.2 */
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.125rem;
+  --text-display--font-weight: 600;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--font-weight: 600;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.5rem;
+  --text-heading--font-weight: 600;
+  --text-numeral: 2rem;
+  --text-numeral--line-height: 2.25rem;
+  --text-numeral--font-weight: 600;
+
+  --animate-fade: ui-fade var(--motion-duration) ease-out;
+  --animate-sheet: ui-slide-up var(--motion-duration) ease-out;
+}
+
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Tailwind's reset removes browser defaults that plain elements here rely on: links must look like links, and text
+   fields need a visible edge (WCAG 1.4.1, 1.4.11). Classes in later layers still win. */
+@layer base {
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  /* A legend is not spaced by its fieldset's flex gap. */
+  legend {
+    margin-bottom: 8px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  input:is([type='checkbox'], [type='radio']) {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--primary);
+  }
+  input:not([type='checkbox'], [type='radio'], [type='file']),
+  select,
+  textarea {
+    min-height: var(--target-min);
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-input);
+    background: var(--surface);
+    color: var(--text);
+  }
+}

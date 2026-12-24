@@ -11,6 +11,7 @@ import { stageShortLabel } from '../../diet-stages';
 import { alertStrings as s } from '../strings';
 import { relatedMealId } from './alert-format';
 import { CareContacts } from './CareContacts';
+import { metaClass } from '../../../ui/classes';
 
 export function AlertDetail() {
   const { alertId = '' } = useParams();
@@ -26,33 +27,33 @@ export function AlertDetail() {
   if (alert === null) {
     return (
       <>
-        <ScreenHeading name={s.detail.title} />
+        <ScreenHeading name={s.detail.title} lead={{ parent: '/alerts' }} />
         <p>{s.detail.notFound}</p>
       </>
     );
   }
   if (alert.kind === 'red_flag') {
     return (
-      <div className="alerts-detail">
-        <ScreenHeading name={s.care.title} />
+      <div className="flex flex-col gap-4">
+        <ScreenHeading name={s.care.title} lead={{ parent: '/alerts' }} />
         <AlertCard variant="care" label={s.care.label}>
           <p>{alert.message}</p>
         </AlertCard>
-        <p className="t-meta">{s.detail.source[alert.source]}</p>
+        <p className={metaClass}>{s.detail.source[alert.source]}</p>
         <CareContacts />
       </div>
     );
   }
   const mealId = relatedMealId(alert);
   return (
-    <div className="alerts-detail">
-      <ScreenHeading name={s.detail.title} />
+    <div className="flex flex-col gap-4">
+      <ScreenHeading name={s.detail.title} lead={{ parent: '/alerts' }} />
       <AlertCard variant="info" label={s.detail.title}>
         <p>{alert.message}</p>
       </AlertCard>
-      <p className="t-meta">{s.detail.source[alert.source]}</p>
+      <p className={metaClass}>{s.detail.source[alert.source]}</p>
       {alert.stageCode !== undefined && (
-        <p className="t-meta">{s.detail.stageAtTime(stageShortLabel(alert.stageCode))}</p>
+        <p className={metaClass}>{s.detail.stageAtTime(stageShortLabel(alert.stageCode))}</p>
       )}
       {mealId !== undefined && <Link to={`/log/meal/${mealId}`}>{s.detail.viewMeal}</Link>}
     </div>

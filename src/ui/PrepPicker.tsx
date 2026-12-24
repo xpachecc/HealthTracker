@@ -1,4 +1,5 @@
 import { forwardRef, useId, type ForwardedRef, type ReactElement, type Ref } from 'react';
+import { chipClass, optionGridClass, fieldClass, fieldErrorClass, labelClass } from './classes';
 
 export interface PrepOption<V extends string> {
   value: V;
@@ -42,14 +43,14 @@ export const PrepPicker = forwardRef(function PrepPicker<V extends string>(
   const errorId = useId();
   const otherId = useId();
   return (
-    <div className="ui-prep">
-      <div role="group" aria-label={label} aria-describedby={error ? errorId : undefined} className="ui-chip-row">
+    <div className="flex flex-col gap-2">
+      <div role="group" aria-label={label} aria-describedby={error ? errorId : undefined} className={optionGridClass}>
         {options.map((option, index) => (
           <button
             key={option.value}
             ref={index === 0 ? firstChipRef : undefined}
             type="button"
-            className={`ui-chip${option.value === value ? ' ui-chip--selected' : ''}`}
+            className={chipClass(option.value === value)}
             aria-pressed={option.value === value}
             onClick={() => onChange(option.value)}
           >
@@ -59,13 +60,13 @@ export const PrepPicker = forwardRef(function PrepPicker<V extends string>(
         ))}
       </div>
       {otherValue !== undefined && value === otherValue && (
-        <div className="ui-prep__other">
-          <label htmlFor={otherId} className="t-label">
+        <div className="flex flex-col gap-2">
+          <label htmlFor={otherId} className={labelClass}>
             {otherLabel}
           </label>
           <input
             id={otherId}
-            className="profile-input"
+            className={fieldClass}
             value={otherText}
             maxLength={otherMaxLength}
             onChange={(event) => onOtherText(event.target.value)}
@@ -73,7 +74,7 @@ export const PrepPicker = forwardRef(function PrepPicker<V extends string>(
         </div>
       )}
       {error && (
-        <p id={errorId} className="ui-field-error">
+        <p id={errorId} className={fieldErrorClass}>
           {error}
         </p>
       )}

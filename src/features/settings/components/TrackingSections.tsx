@@ -2,6 +2,7 @@ import { useEnabledModules, useServices } from '../../../app/providers';
 import type { ModuleId } from '../../../application/modules/types';
 import { useSettings } from '../hooks/useSettings';
 import { settingsStrings } from '../strings';
+import { choiceRowClass, headingClass, listCardClass, metaClass, sectionClass } from '../../../ui/classes';
 
 const s = settingsStrings.preferences.tracking;
 
@@ -26,23 +27,25 @@ export function TrackingSections() {
   };
 
   return (
-    <section className="settings-section" aria-labelledby="prefs-tracking">
-      <h2 id="prefs-tracking" className="t-heading">
+    <section className={sectionClass} aria-labelledby="prefs-tracking">
+      <h2 id="prefs-tracking" className={headingClass}>
         {s.heading}
       </h2>
-      <p className="t-meta">{s.hint}</p>
-      {optional.map((module) => (
-        <label key={module.id} className="settings-toggle-row">
-          <input
-            type="checkbox"
-            role="switch"
-            checked={enabled.has(module.id)}
-            disabled={!settings}
-            onChange={(event) => toggle(module.id, event.target.checked)}
-          />
-          <span>{s.modules[module.id]}</span>
-        </label>
-      ))}
+      <p className={metaClass}>{s.hint}</p>
+      <div className={listCardClass}>
+        {optional.map((module) => (
+          <label key={module.id} className={choiceRowClass}>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={enabled.has(module.id)}
+              disabled={!settings}
+              onChange={(event) => toggle(module.id, event.target.checked)}
+            />
+            <span>{s.modules[module.id]}</span>
+          </label>
+        ))}
+      </div>
     </section>
   );
 }

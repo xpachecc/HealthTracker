@@ -11,6 +11,7 @@ import { profileStrings } from '../strings';
 import { CareTeamCard } from './CareTeamCard';
 import { CareTeamEditor } from './CareTeamEditor';
 import { memberFields, memberValuesFrom, type MemberValues } from './CareTeamMemberForm';
+import { buttonClass, listClass, metaClass } from '../../../ui/classes';
 
 const s = profileStrings.careTeam;
 type Editing = { mode: 'add' } | { mode: 'edit'; id: string } | undefined;
@@ -43,10 +44,10 @@ export function CareTeamList() {
 
   return (
     <>
-      <ScreenHeading name={profileStrings.screens.careTeam} />
+      <ScreenHeading name={profileStrings.screens.careTeam} lead={{ parent: '/more' }} />
       <SaveErrorBanner failures={failures} />
       {team.length === 0 && editing === undefined && <EmptyState message={s.empty} />}
-      <ul className="profile-list">
+      <ul className={`${listClass} mb-4`}>
         {team.map((member, index) =>
           editing?.mode === 'edit' && editing.id === member.id ? (
             <li key={member.id}>
@@ -68,11 +69,11 @@ export function CareTeamList() {
       {editing?.mode === 'add' ? (
         <CareTeamEditor onSave={save} onCancel={() => setEditing(undefined)} />
       ) : (
-        <button type="button" className="ui-button ui-button--secondary" disabled={full} onClick={() => setEditing({ mode: 'add' })}>
+        <button type="button" className={buttonClass('secondary')} disabled={full} onClick={() => setEditing({ mode: 'add' })}>
           {s.addPerson}
         </button>
       )}
-      {full && <p className="t-meta">{s.max}</p>}
+      {full && <p className={metaClass}>{s.max}</p>}
       {removed && (
         <Snackbar
           key={removed.name}

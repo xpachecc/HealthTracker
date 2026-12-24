@@ -6,12 +6,12 @@ import { MealTallyTiles } from './components/MealTallyTiles';
 import { RepeatChip } from './components/RepeatChip';
 
 export const mealAddSheetTiles: AddSheetTile[] = [
-  { id: 'meal', order: 1, labelKey: 'quickAdd.meal', icon: 'plus', open: (navigate) => navigate('/log/meal/new') },
+  { id: 'meal', order: 1, labelKey: 'quickAdd.meal', icon: 'meal', open: (navigate) => navigate('/log/meal/new') },
   {
     id: 'drink',
     order: 2,
     labelKey: 'quickAdd.drink',
-    icon: 'plus',
+    icon: 'fluid',
     open: (navigate) => navigate('/log/meal/new?type=drink'),
   },
 ];

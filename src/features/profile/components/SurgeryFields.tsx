@@ -6,6 +6,7 @@ import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { profileStrings as s } from '../strings';
 import { LocalDateField } from './LocalDateField';
 import { TextField } from './TextField';
+import { fieldGroupClass, flushTextButtonClass, labelClass, metaClass } from '../../../ui/classes';
 
 export interface SurgeryValues {
   procedureType?: Procedure;
@@ -61,8 +62,8 @@ export function SurgeryFields({ values, onChange, errors, today, focusSurgeryDat
   const set = (patch: Partial<SurgeryValues>) => onChange({ ...values, ...patch });
   return (
     <>
-      <div className="profile-field">
-        <p className="t-label" aria-hidden="true">
+      <div className={fieldGroupClass}>
+        <p className={labelClass} aria-hidden="true">
           {s.surgery.procedure}
         </p>
         <SegmentedControl
@@ -72,13 +73,13 @@ export function SurgeryFields({ values, onChange, errors, today, focusSurgeryDat
           onChange={(procedureType) => set({ procedureType })}
         />
         {values.procedureType !== undefined && values.procedureType !== 'other' && (
-          <p className="t-meta">{s.procedure.name[values.procedureType]}</p>
+          <p className={metaClass}>{s.procedure.name[values.procedureType]}</p>
         )}
         {values.procedureType !== undefined && (
           // The chips can't be unselected; Clear removes the optional procedure (review 002 #4).
           <button
             type="button"
-            className="ui-button ui-button--text"
+            className={flushTextButtonClass}
             aria-label={s.surgery.clearProcedureLabel}
             onClick={() => set({ procedureType: undefined, procedureOther: '' })}
           >

@@ -77,10 +77,9 @@ detail; most days they want to log in seconds and put the phone down. They may b
 
 ### 3.1 Color tokens
 
-Calm palette: warm off-white/stone neutrals, a muted teal primary, soft blue for informative stage notes, and a
-soft plum "care" style for red-flag prompts — distinct from everything else, but deliberately **not** red,
-orange, or flashing. Red-family color (muted brick) is used **only** for destructive buttons (delete), never for
-health metrics, goals, or symptoms.
+Calm palette: neutral white and gray surfaces, a green primary, soft blue for stage notes, and a soft plum "care"
+style for red-flag prompts, deliberately not red, orange, or flashing. Red is used **only** for destructive buttons
+(delete), never for health metrics, goals, or symptoms.
 
 All text/background pairs below target WCAG 2.2 AA (≥ 4.5:1 normal text, ≥ 3:1 large text and UI component
 boundaries). Values are starting points; the developer must verify with a contrast checker and adjust lightness
@@ -88,27 +87,28 @@ only (not hue) if any pair fails.
 
 | Token | Use | Light | Dark |
 |---|---|---|---|
-| `--bg` | App background | `#F7F5F0` | `#121715` |
-| `--surface` | Cards, sheets | `#FFFFFF` | `#1B2220` |
-| `--surface-2` | Inset areas, chips (unselected), nav | `#EFECE5` | `#242C2A` |
-| `--text` | Primary text | `#1F2A2E` | `#E8ECEA` |
-| `--text-muted` | Secondary text, meta | `#55626A` | `#A7B2AE` |
-| `--border` | Dividers (decorative) | `#DDD8CE` | `#2F3936` |
-| `--border-strong` | Input/chip outlines (≥ 3:1) | `#7E888D` | `#83908B` |
-| `--primary` | Buttons, selected states, links | `#2F6F6A` | `#7CC4BB` |
-| `--on-primary` | Text on primary | `#FFFFFF` | `#0E1A18` |
-| `--primary-soft` | Selected chip bg, today highlight | `#DCEBE8` | `#1F3A37` |
+| `--bg` | App background | `#F5F5F5` | `#0A0A0A` |
+| `--surface` | Cards, sheets | `#FFFFFF` | `#171717` |
+| `--surface-2` | Inset areas, chips (unselected), nav | `#F5F5F5` | `#262626` |
+| `--text` | Primary text | `#0A0A0A` | `#FAFAFA` |
+| `--text-muted` | Secondary text, meta | `#636363` | `#A1A1A1` |
+| `--border` | Dividers (decorative) | `#E5E5E5` | `#2E2E2E` |
+| `--border-strong` | Input/chip outlines (≥ 3:1) | `#808080` | `#808080` |
+| `--primary` | Buttons, selected states, links | `#007A55` | `#00BC7D` |
+| `--on-primary` | Text on primary | `#ECFDF5` | `#002C22` |
+| `--primary-soft` | Selected chip bg, today highlight | `#D0FAE5` | `#004F3B` |
 | `--info-bg` | Stage-check note bg | `#EAF1F8` | `#1A2633` |
 | `--info-fg` | Stage-check note text/icon | `#234E73` | `#B9D3EE` |
 | `--info-border` | Stage-check note left rule | `#7FA3C6` | `#5D86AE` |
 | `--care-bg` | Red-flag prompt bg | `#F3EDF7` | `#251D2E` |
 | `--care-fg` | Red-flag prompt text/icon | `#4B2C63` | `#D9C6EA` |
 | `--care-border` | Red-flag prompt left rule / outline | `#7A5A92` | `#9C7FB6` |
-| `--met` | Goal met / confirmed (paired with ✓ icon) | `#2F6F6A` | `#7CC4BB` |
-| `--neutral-status` | Paused / ended goals, "Not tried" | `#55626A` | `#A7B2AE` |
-| `--danger` | **Destructive actions only** | `#8C3B2E` | `#E39A8C` |
-| `--focus` | Focus ring (3 px, 2 px offset) | `#2B59C3` | `#9DB7FF` |
-| `--scrim` | Behind sheets | `rgba(20,24,22,.45)` | `rgba(0,0,0,.6)` |
+| `--met` | Goal met / confirmed (paired with ✓ icon) | `#007A55` | `#00BC7D` |
+| `--neutral-status` | Paused / ended goals, "Not tried" | `#636363` | `#A1A1A1` |
+| `--danger` | **Destructive actions only** | `#C10007` | `#FF6467` |
+| `--on-danger` | Text on danger | `#FFFFFF` | `#0A0A0A` |
+| `--focus` | Focus ring (3 px, 2 px offset) | `#007A55` | `#00BC7D` |
+| `--scrim` | Behind sheets | `rgba(0,0,0,.45)` | `rgba(0,0,0,.6)` |
 
 **Tolerance status styling** (user-set; never color-only, always icon + word):
 
@@ -150,8 +150,10 @@ Minimum readable text is 16 px (rule). Use tabular numerals for quantities and t
 
 - Spacing scale (4-pt): `4, 8, 12, 16, 24, 32, 48`. Screen side gutter **16**. Card padding 16. Between
   stacked fields 16; between sections 24.
-- Radius: `8` inputs/chips, `12` cards, `16` sheets (top corners), pill for badges.
-- Elevation: flat cards with 1 px `--border`; sheets get one soft shadow. No heavy shadows.
+- Page content starts at 16 px and card content at 32 px. Options in one group have equal widths.
+- Radius: 19 px for cards, buttons, and sheets (top corners), 16 px for inputs and chips, 14 px for notes, and pill for
+  badges.
+- Elevation: cards have a soft shadow in light mode and a thin edge in dark mode.
 - Motion: 150–200 ms opacity/translate for sheets and snackbars. With `prefers-reduced-motion: reduce` → no
   translate, instant opacity. No auto-playing animation, no confetti (also for goal met).
 - Layout widths: designed at 390 px; must work at **360 px** minimum; at ≥ 600 px center content at max 560 px.
@@ -167,6 +169,16 @@ Minimum readable text is 16 px (rule). Use tabular numerals for quantities and t
 ### 3.5 Core components
 
 Shared presentational components live in `src/ui/`. Names below are suggested component names.
+Components use Tailwind classes copied from shadcn preset `bMBtakqna`. Keep the app's own focus, keyboard, and size
+rules when adding a new piece. Icons come from Hugeicons' free set.
+
+#### `AppHeader` (`ScreenHeading`, spec 015)
+Sticky, at least 64 px. Title, then the light/dark button and the avatar. Sub-screens start with Back. Full-screen forms
+show Cancel or Back and a centered title only. The title shows no focus ring, because it isn't a control.
+
+#### `ProfileMenu` (`HeaderTools`, spec 015)
+A sheet from the avatar: Your profile, Preferences, Care team, Your data. The avatar is a person icon; no name or photo is
+stored. The light/dark button switches to the opposite of what is showing and saves it as the Theme setting.
 
 #### `ScalePicker` (0–10)
 Used for: severity, overall, energy, pain, mood, appetite, pain-during-exercise.
@@ -232,9 +244,9 @@ Single row of five 64 × 52 cells, labels under: 1 Very easy · 2 Easy · 3 Mode
 
 #### `PrepPicker`
 Chips: **As is** · Raw · Boiled · Steamed · Baked · Fried · Grilled · Pureed · Other (spec 004 delta: "As is" first).
-Single-select; default = last prep for this food, else the food's default, else unset. Preparation is **required to
-save** (spec 004 Q-004-1, DATA_MODEL wins): an unset item shows "—" and Save is refused with "Choose how <food> was
-prepared" and focus on that item's chips. "Other" reveals a short text field ("Describe the preparation", ≤ 60 chars,
+Single-select; default = last prep for this food, else the food's default, else **As is** (spec 004 Q-004-1, user
+decision 2026-12-23). Preparation is still **required to save**: an older draft without one shows "—", and Save is
+refused with "Choose how <food> was prepared" and focus on that item's chips. "Other" reveals a short text field ("Describe the preparation", ≤ 60 chars,
 stored in `preparationOther`).
 
 #### `PercentEatenPicker`
@@ -321,9 +333,11 @@ closes. Focus moves to sheet title on open and returns to Add on close.
   left ("Cancel"). Always enabled once minimum data exists; shows inline reason otherwise ("Add at least one food").
 - `Snackbar`: bottom, above nav, ≥ 10 s, pauses while focused/hovered, `role="status"`; one action max
   ("Undo", "View").
-- `SegmentedControl`: for Progress sub-sections and small option sets (≤ 4).
+- `SegmentedControl`: for Progress sub-sections and small option sets. Up to 4 options share one track in equal parts; more
+  go in equal columns.
 - `DateTimeField`: shows relative label ("Now", "Today 12:40 PM", "Yesterday 7:10 PM"); tap opens native
-  date/time picker; quick chips "Now · 30 min ago · 1 h ago · Earlier…".
+  date/time picker; one track "Now · 30 min · 1 h · Earlier…"
+  (read out as "30 min ago" and "1 h ago").
 - `YesNo`: two chips Yes / No; tapping the selected chip clears it (unanswered). No "Not sure" (D18).
 - `Disclosure`: "More details ▾" — remembers state per form type.
 - `EmptyState`: icon, one calm sentence, one primary action.
@@ -730,9 +744,13 @@ unless the browser shows one.
 ### 6.2 `/today`
 ```
 +----------------------------------------+
-| Saturday, Oct 24                       |
-| Day 12 since surgery · Day 7 at home   |
-| [ ⑤ Soft foods ▸ ]                     |
+| Today                          ☾  (👤) |
+| Saturday, October 24                   |
+|----------------------------------------|
+| +------------------------------------+ |
+| | ⑤ Soft foods                     ▸ | |
+| | Day 12 since surgery · Day 7 at home |
+| +------------------------------------+ |
 |                                        |
 | +------------------+-----------------+ |
 | | 🍽 Meals today   | 💧 Fluids       | |
@@ -741,16 +759,10 @@ unless the browser shows one.
 | +------------------+-----------------+ |
 |                                        |
 | +------------------------------------+ |
-| | ☀ How are you today?               | |
-| |   A quick check-in takes ~20 sec.  | |
-| |                    [ Check in ▸ ]  | |
+| | ☀ How are you today?    Check in ▸ | |
 | +------------------------------------+ |
 |                                        |
-| +------------------------------------+ |
-| |ⓘ 2 notes to look at        [View]| |
-| +------------------------------------+ |
-|                                        |
-| Today                                  |
+| Entries                       2 notes  |
 | 12:40 PM 🍽 Lunch                    ⋯ |
 |   Chicken broth 1 cup · Saltines 4 pc  |
 |   ⓘ 1 note                             |
@@ -768,8 +780,8 @@ unless the browser shows one.
   Missing dates → counter omitted; one dismissible card "Add your surgery date to see day counts".
 - Tally tiles: neutral counts only; no targets or progress bars in v1 (no guilt). Under "Meals" a `meta` line
   "small meals" echoes the reference tip without judging. Tap Fluids → list of today's fluid items.
-- Check-in card: after completion becomes compact "☀ Checked in · Overall 6 · Pain 3 [Edit]".
-- Alerts card: shows only if unread notes exist. **Red-flag notices** that haven't been dismissed appear as the
+- Check-in card: after completion becomes "Checked in · Overall 6 · Pain 3 [Edit]" beside the sun icon.
+- "2 notes" link beside "Entries": shows only if unread notes exist. **Red-flag notices** that haven't been dismissed appear as the
   compact, dismissible Care notice (§6.6) *above* everything else — never a full card or modal.
 - Timeline: today's entries, newest first. Each row ⋯ → Edit · Log again (meal/drink) · Log symptom after this
   (meal/drink) · Delete.

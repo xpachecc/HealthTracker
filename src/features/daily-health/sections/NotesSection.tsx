@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { TEXT_LIMITS } from '../../../domain/schemas/common';
 import type { CheckInSection, CheckInSectionProps } from '../components/check-in-section';
 import { dailyHealthStrings as s } from '../strings';
+import { fieldClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 const SUMMARY_CHARS = 40;
 
@@ -10,10 +11,10 @@ export function NotesSection({ values, set }: CheckInSectionProps) {
   // The text is kept locally while typing: the stored value is trimmed, which would otherwise eat a trailing space.
   const [text, setText] = useState(values.notes ?? '');
   return (
-    <label className="meal-form__notes">
-      <span className="t-label">{s.notes.label}</span>
+    <label className={fieldGroupClass}>
+      <span className={labelClass}>{s.notes.label}</span>
       <textarea
-        className="profile-input"
+        className={fieldClass}
         maxLength={TEXT_LIMITS.notes}
         value={text}
         onChange={(event) => {

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { SYMPTOM_GROUP_CODES, type SymptomGroup } from '../../../domain/reference/symptoms';
 import { Sheet } from '../../../ui/Sheet';
 import { reactionStrings as s } from '../strings';
+import { buttonClass, checkRowClass, fieldClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface AddSymptomSheetProps {
   open: boolean;
@@ -17,19 +18,19 @@ export function AddSymptomSheet({ open, onAdd, onClose }: AddSymptomSheetProps) 
   const valid = name.trim().length > 0 && name.trim().length <= 60;
   return (
     <Sheet open={open} title={s.details.addSymptomTitle} closeLabel={s.details.close} onClose={onClose}>
-      <label className="meal-form__notes">
-        <span className="t-label">{s.details.nameLabel}</span>
+      <label className={fieldGroupClass}>
+        <span className={labelClass}>{s.details.nameLabel}</span>
         <input
-          className="profile-input"
+          className={fieldClass}
           value={name}
           maxLength={60}
           onChange={(event) => setName(event.target.value)}
         />
       </label>
-      <fieldset className="reaction-form__meals">
-        <legend className="t-label">{s.details.groupLabel}</legend>
+      <fieldset className={fieldGroupClass}>
+        <legend className={labelClass}>{s.details.groupLabel}</legend>
         {SYMPTOM_GROUP_CODES.map((code) => (
-          <label key={code} className="reaction-radio">
+          <label key={code} className={checkRowClass}>
             <input type="radio" name="symptom-group" checked={group === code} onChange={() => setGroup(code)} />
             {s.group[code]}
           </label>
@@ -37,7 +38,7 @@ export function AddSymptomSheet({ open, onAdd, onClose }: AddSymptomSheetProps) 
       </fieldset>
       <button
         type="button"
-        className="ui-button ui-button--primary"
+        className={buttonClass('primary')}
         disabled={!valid}
         onClick={() => {
           onAdd(name, group);

@@ -1,4 +1,6 @@
 import { useId, useState, type ReactNode } from 'react';
+import { flushTextButtonClass } from './classes';
+import { Icon } from './Icon';
 
 export interface DisclosureProps {
   summary: string;
@@ -17,11 +19,17 @@ export function Disclosure({ summary, children, defaultOpen = false, onToggle }:
     onToggle?.(!open);
   };
   return (
-    <div className="ui-disclosure">
-      <button type="button" className="ui-disclosure__toggle" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
-        {summary} <span aria-hidden="true">{open ? '▴' : '▾'}</span>
+    <div className="flex flex-col items-start">
+      <button
+        type="button"
+        className={flushTextButtonClass}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={toggle}
+      >
+        {summary} <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} />
       </button>
-      <div id={panelId} hidden={!open}>
+      <div id={panelId} hidden={!open} className="w-full">
         {children}
       </div>
     </div>

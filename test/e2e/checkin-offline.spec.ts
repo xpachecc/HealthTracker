@@ -32,7 +32,7 @@ test('complete a check-in with the network off: values saved, fever notice on To
   await page.getByRole('button', { name: 'Done' }).click();
 
   await expect(page.locator('main h1')).toHaveText('Today');
-  const notice = page.locator('.alerts-care-notice');
+  const notice = page.locator('[data-slot="care-notice"]');
   await expect(notice).toHaveAttribute('role', 'status');
   await expect(notice).toContainText('Noted: temperature 101.0 °F. Consider mentioning it to your care team.');
   await expect(page.getByRole('dialog')).toHaveCount(0);

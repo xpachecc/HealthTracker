@@ -7,6 +7,7 @@ import { ServicesProvider, useServices } from './providers';
 import { createAppRouter } from './router';
 import type { StaleTabState } from '../db/version-change';
 import type { AppServices } from './services';
+import { HeaderTools } from './shell/HeaderTools';
 import { StaleTabNotice } from './shell/StaleTabNotice';
 import { BottomNavContainer } from './shell/BottomNavContainer';
 
@@ -20,6 +21,7 @@ function AppRouter() {
       createAppRouter({
         modules: modules.all().filter((module) => module.releaseFlag === undefined || env.flags(module.releaseFlag)),
         nav: <BottomNavContainer />,
+        headerTools: <HeaderTools />,
       }),
     [modules, env],
   );

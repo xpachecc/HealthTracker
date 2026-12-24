@@ -1,4 +1,5 @@
 import { useId, type InputHTMLAttributes } from 'react';
+import { fieldClass, fieldErrorClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface TextFieldProps extends Pick<InputHTMLAttributes<HTMLInputElement>, 'type' | 'inputMode' | 'maxLength' | 'autoComplete'> {
   label: string;
@@ -12,13 +13,13 @@ export function TextField({ label, value, onChange, error, ...inputProps }: Text
   const id = useId();
   const errorId = `${id}-error`;
   return (
-    <div className="profile-field">
-      <label htmlFor={id} className="t-label">
+    <div className={fieldGroupClass}>
+      <label htmlFor={id} className={labelClass}>
         {label}
       </label>
       <input
         id={id}
-        className="profile-input"
+        className={fieldClass}
         type="text"
         {...inputProps}
         value={value}
@@ -27,7 +28,7 @@ export function TextField({ label, value, onChange, error, ...inputProps }: Text
         aria-describedby={error !== undefined ? errorId : undefined}
       />
       {error !== undefined && (
-        <p id={errorId} className="profile-field__error t-meta">
+        <p id={errorId} className={fieldErrorClass}>
           {error}
         </p>
       )}

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { fieldClass, fieldErrorClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface LocalDateFieldProps {
   label: string;
@@ -23,15 +24,15 @@ export function LocalDateField({ label, value, onChange, max, error, focusOnMoun
   }, [focusOnMount]);
   const errorId = `${id}-error`;
   return (
-    <div className="profile-field">
-      <label htmlFor={id} className="t-label">
+    <div className={fieldGroupClass}>
+      <label htmlFor={id} className={labelClass}>
         {label}
       </label>
       <input
         id={id}
         ref={inputRef}
         type="date"
-        className="profile-input"
+        className={fieldClass}
         value={value}
         max={max}
         onChange={(event) => onChange(event.target.value)}
@@ -39,7 +40,7 @@ export function LocalDateField({ label, value, onChange, max, error, focusOnMoun
         aria-describedby={error !== undefined ? errorId : undefined}
       />
       {error !== undefined && (
-        <p id={errorId} className="profile-field__error t-meta">
+        <p id={errorId} className={fieldErrorClass}>
           {error}
         </p>
       )}

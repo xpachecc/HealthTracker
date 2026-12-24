@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { chipClass, fieldErrorClass, fieldClass, labelClass, smallOptionGridClass, stepperClass } from './classes';
 
 export interface QuantityInputProps {
   label: string;
@@ -55,14 +56,14 @@ export function QuantityInput(props: QuantityInputProps) {
   };
 
   return (
-    <div className="ui-quantity">
-      <label htmlFor={inputId} className="t-label">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={inputId} className={labelClass}>
         {label}
       </label>
-      <div className="ui-quantity__row">
+      <div className={stepperClass}>
         <button
           type="button"
-          className="ui-chip"
+          className={chipClass()}
           aria-label={decreaseLabel}
           onClick={() => set(Math.max(step, value - step))}
         >
@@ -70,7 +71,7 @@ export function QuantityInput(props: QuantityInputProps) {
         </button>
         <input
           id={inputId}
-          className="profile-input ui-quantity__field"
+          className={`${fieldClass} text-center`}
           inputMode="decimal"
           value={text}
           aria-invalid={error ? true : undefined}
@@ -82,28 +83,29 @@ export function QuantityInput(props: QuantityInputProps) {
         />
         <button
           type="button"
-          className="ui-chip"
+          className={chipClass()}
           aria-label={increaseLabel}
           onClick={() => set(Math.min(max, value + step))}
         >
           +
         </button>
       </div>
-      <div className="ui-chip-row" role="group" aria-label={quickLabel}>
+      <div className={smallOptionGridClass} role="group" aria-label={quickLabel}>
         {quickChips.map((chip) => (
           <button
             key={chip.label}
             type="button"
-            className="ui-chip"
+            className={chipClass(chip.value === value)}
             aria-pressed={chip.value === value}
             onClick={() => set(chip.value)}
           >
+            {chip.value === value && <span aria-hidden="true">✓ </span>}
             {chip.label}
           </button>
         ))}
       </div>
       {error && (
-        <p id={errorId} className="ui-field-error">
+        <p id={errorId} className={fieldErrorClass}>
           {error}
         </p>
       )}

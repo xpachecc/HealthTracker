@@ -4,7 +4,7 @@ import { uiStrings } from './strings';
 export function SaveErrorBanner({ failures }: { failures: number }) {
   if (failures < 1) return null;
   return (
-    <div className="ui-save-error" role="alert">
+    <div className="rounded-note border-s-4 border-info-border bg-info px-4 py-3 text-info-foreground" role="alert">
       <p>{uiStrings.saveError.message}</p>
       {failures >= 2 && <p>{uiStrings.saveError.repeated}</p>}
     </div>

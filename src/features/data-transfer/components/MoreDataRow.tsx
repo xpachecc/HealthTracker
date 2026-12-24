@@ -7,6 +7,7 @@ import { dataTransferStrings as s } from '../strings';
 export function MoreDataRow() {
   return (
     <ListRow
+      icon="data"
       title={s.more.title}
       meta={useLastBackupLine()}
       href="/more/data"

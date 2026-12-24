@@ -41,7 +41,7 @@ describe('Edit stage period (AC18)', () => {
     expect(screen.getByLabelText('Start date')).toHaveAttribute('max', '2026-10-24');
     expect(screen.getByLabelText('Note (optional)')).toHaveValue('clinic');
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('ui-button--text', 'stage-danger-button');
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('c-button-danger-text');
   });
 });
 

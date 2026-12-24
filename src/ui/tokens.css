@@ -1,41 +1,39 @@
-/* Design tokens — exactly UX §3.1 (light + dark). Theme: system preference by default; [data-theme] overrides it
+/* Design tokens (light + dark), from shadcn preset bMBtakqna with contrast fixes (spec 013). tokens.test.ts checks them.
+   Theme: system preference by default; [data-theme] overrides it
    (set on <html> by the settings feature: "light" | "dark"). */
 :root {
   color-scheme: light;
-  --bg: #f7f5f0;
+  --bg: #f5f5f5;
   --surface: #ffffff;
-  --surface-2: #efece5;
-  --text: #1f2a2e;
-  --text-muted: #55626a;
-  --border: #ddd8ce;
-  --border-strong: #7e888d;
-  --primary: #2f6f6a;
-  --on-primary: #ffffff;
-  --primary-soft: #dcebe8;
+  --surface-2: #f5f5f5;
+  --text: #0a0a0a;
+  --text-muted: #636363;
+  --border: #e5e5e5;
+  --border-strong: #808080;
+  --primary: #007a55;
+  --on-primary: #ecfdf5;
+  --primary-soft: #d0fae5;
+  --on-primary-soft: #004f3b;
+  --track: #ededed;
   --info-bg: #eaf1f8;
   --info-fg: #234e73;
   --info-border: #7fa3c6;
   --care-bg: #f3edf7;
   --care-fg: #4b2c63;
   --care-border: #7a5a92;
-  --met: #2f6f6a;
-  --neutral-status: #55626a;
-  --danger: #8c3b2e;
-  --focus: #2b59c3;
-  --scrim: rgba(20, 24, 22, 0.45);
+  --met: #007a55;
+  --neutral-status: #636363;
+  --danger: #c10007;
+  --on-danger: #ffffff;
+  --focus: #007a55;
+  --scrim: rgba(0, 0, 0, 0.45);
+  --shadow-card:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(10, 10, 10, 0.06);
 
-  /* Spacing (4-pt scale), shape, sizes — UX §3.3/§3.4 */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
+  /* Shape and sizes — UX §3.3/§3.4. Spacing uses Tailwind's 4 px steps. */
   --gutter: 16px;
-  --radius-input: 8px;
-  --radius-card: 12px;
-  --radius-sheet: 16px;
+  --radius-input: 16px;
+  --radius-card: 19px;
   --target-min: 48px;
   --nav-height: 64px;
   --button-height: 56px;
@@ -46,53 +44,61 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #121715;
-    --surface: #1b2220;
-    --surface-2: #242c2a;
-    --text: #e8ecea;
-    --text-muted: #a7b2ae;
-    --border: #2f3936;
-    --border-strong: #83908b;
-    --primary: #7cc4bb;
-    --on-primary: #0e1a18;
-    --primary-soft: #1f3a37;
+    --bg: #0a0a0a;
+    --surface: #171717;
+    --surface-2: #262626;
+    --text: #fafafa;
+    --text-muted: #a1a1a1;
+    --border: #2e2e2e;
+    --border-strong: #808080;
+    --primary: #00bc7d;
+    --on-primary: #002c22;
+    --primary-soft: #004f3b;
+    --on-primary-soft: #d0fae5;
+    --track: #262626;
     --info-bg: #1a2633;
     --info-fg: #b9d3ee;
     --info-border: #5d86ae;
     --care-bg: #251d2e;
     --care-fg: #d9c6ea;
     --care-border: #9c7fb6;
-    --met: #7cc4bb;
-    --neutral-status: #a7b2ae;
-    --danger: #e39a8c;
-    --focus: #9db7ff;
+    --met: #00bc7d;
+    --neutral-status: #a1a1a1;
+    --danger: #ff6467;
+    --on-danger: #0a0a0a;
+    --focus: #00bc7d;
     --scrim: rgba(0, 0, 0, 0.6);
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #121715;
-  --surface: #1b2220;
-  --surface-2: #242c2a;
-  --text: #e8ecea;
-  --text-muted: #a7b2ae;
-  --border: #2f3936;
-  --border-strong: #83908b;
-  --primary: #7cc4bb;
-  --on-primary: #0e1a18;
-  --primary-soft: #1f3a37;
+  --bg: #0a0a0a;
+  --surface: #171717;
+  --surface-2: #262626;
+  --text: #fafafa;
+  --text-muted: #a1a1a1;
+  --border: #2e2e2e;
+  --border-strong: #808080;
+  --primary: #00bc7d;
+  --on-primary: #002c22;
+  --primary-soft: #004f3b;
+  --on-primary-soft: #d0fae5;
+  --track: #262626;
   --info-bg: #1a2633;
   --info-fg: #b9d3ee;
   --info-border: #5d86ae;
   --care-bg: #251d2e;
   --care-fg: #d9c6ea;
   --care-border: #9c7fb6;
-  --met: #7cc4bb;
-  --neutral-status: #a7b2ae;
-  --danger: #e39a8c;
-  --focus: #9db7ff;
+  --met: #00bc7d;
+  --neutral-status: #a1a1a1;
+  --danger: #ff6467;
+  --on-danger: #0a0a0a;
+  --focus: #00bc7d;
   --scrim: rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

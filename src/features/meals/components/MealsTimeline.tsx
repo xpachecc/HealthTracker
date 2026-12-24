@@ -31,13 +31,13 @@ export function MealsTimeline() {
       {day.meals.length === 0 ? (
         <EmptyState message={appStrings.today.empty} />
       ) : (
-        <ul className="meal-entries">
+        <ul>
           {day.meals.map((meal) => (
             <MealTimelineRow key={meal.id} meal={meal} onDelete={remove} />
           ))}
         </ul>
       )}
-      {failed && <p role="alert">{s.today.undoFailed}</p>}
+      {failed && <p role="alert" className="px-4 py-3">{s.today.undoFailed}</p>}
       {deleted !== undefined && (
         <Snackbar
           message={s.today.deleted(s.mealType[deleted.mealType])}

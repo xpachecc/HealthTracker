@@ -43,16 +43,16 @@ export function Snackbar({ message, actionLabel, onAction, onDismiss, durationMs
 
   return (
     <div
-      className="ui-snackbar"
+      className="c-snackbar"
       role="status"
       onMouseEnter={pause}
       onMouseLeave={resume}
       onFocus={pause}
       onBlur={resume}
     >
-      <span className="ui-snackbar__message">{message}</span>
+      <span className="min-w-0 py-2">{message}</span>
       {actionLabel && onAction && (
-        <button type="button" className="ui-button ui-button--text" onClick={onAction}>
+        <button type="button" className="c-snackbar-action" onClick={onAction}>
           {actionLabel}
         </button>
       )}

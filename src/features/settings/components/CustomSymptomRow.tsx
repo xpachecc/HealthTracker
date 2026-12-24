@@ -7,6 +7,7 @@ import type { CustomSymptom } from '../../../domain/schemas/custom-symptom';
 import { Sheet } from '../../../ui/Sheet';
 import { settingsStrings } from '../strings';
 import { SymptomVisibilityRow } from './SymptomVisibilityRow';
+import { buttonClass, fieldClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 export interface CustomSymptomRowProps {
   symptom: CustomSymptom;
@@ -39,13 +40,13 @@ export function CustomSymptomRow({ symptom, hidden, onMessage }: CustomSymptomRo
   return (
     <>
       <SymptomVisibilityRow code={`custom:${symptom.id}`} name={symptom.name} hidden={hidden} />
-      <li className="settings-symptoms__actions">
+      <li className="flex min-h-target flex-wrap items-center gap-2 border-b border-border px-1 pb-2">
         {renaming ? (
           <>
-            <label className="meal-form__notes">
-              <span className="t-label">{copy.renameLabel}</span>
+            <label className={fieldGroupClass}>
+              <span className={labelClass}>{copy.renameLabel}</span>
               <input
-                className="profile-input"
+                className={fieldClass}
                 value={name}
                 maxLength={60}
                 onChange={(event) => setName(event.target.value)}
@@ -53,22 +54,22 @@ export function CustomSymptomRow({ symptom, hidden, onMessage }: CustomSymptomRo
             </label>
             <button
               type="button"
-              className="ui-button ui-button--secondary"
+              className={buttonClass('secondary')}
               disabled={name.trim() === ''}
               onClick={() => void rename()}
             >
               {copy.save}
             </button>
-            <button type="button" className="ui-button ui-button--text" onClick={() => setRenaming(false)}>
+            <button type="button" className={buttonClass('text')} onClick={() => setRenaming(false)}>
               {copy.cancel}
             </button>
           </>
         ) : (
-          <button type="button" className="ui-button ui-button--text" onClick={() => setRenaming(true)}>
+          <button type="button" className={buttonClass('text')} onClick={() => setRenaming(true)}>
             {copy.rename(symptom.name)}
           </button>
         )}
-        <button type="button" className="ui-button ui-button--text" onClick={() => setConfirmDelete(true)}>
+        <button type="button" className={buttonClass('text')} onClick={() => setConfirmDelete(true)}>
           {copy.delete(symptom.name)}
         </button>
       </li>
@@ -78,7 +79,7 @@ export function CustomSymptomRow({ symptom, hidden, onMessage }: CustomSymptomRo
         closeLabel={copy.keep}
         onClose={() => setConfirmDelete(false)}
       >
-        <button type="button" className="ui-button ui-button--text" onClick={() => void remove()}>
+        <button type="button" className={buttonClass('text')} onClick={() => void remove()}>
           {copy.deleteConfirm}
         </button>
       </Sheet>

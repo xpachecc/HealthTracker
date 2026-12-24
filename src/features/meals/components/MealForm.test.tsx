@@ -68,6 +68,21 @@ describe('defaults (T2, AC1)', () => {
   });
 });
 
+describe('a time in the future (B2)', () => {
+  it('says so and keeps Save off until the time is changed', async () => {
+    await test.repos.drafts.put(NEW_MEAL_DRAFT_ID, draftWith([custard]));
+    await open();
+    await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Earlier…' }));
+    fireEvent.change(screen.getByLabelText('Date and time'), { target: { value: '2026-10-24T17:10' } });
+    expect(screen.getByText('Time must not be in the future.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save meal (1 item)' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Now' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save meal (1 item)' }));
+    await waitFor(async () => expect(await test.db.meals.count()).toBe(1));
+  });
+});
+
 describe('drink mode (T10, AC9)', () => {
   it('?type=drink → title "Log drink", type Drink', async () => {
     await open('/log/meal/new?type=drink');
@@ -140,7 +155,7 @@ describe('save failure (T36, AC45)', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
     await userEvent.click(screen.getByRole('button', { name: 'Save meal (1 item)' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      "Couldn't save just now. Your meal is kept as a draft — try Save again.",
+      "Couldn't save just now. Your meal is kept as a draft — try Save again. Reason: StorageFullError",
     );
     expect(router.state.location.pathname).toBe('/log/meal/new');
     expect(screen.getByText('Secret soup')).toBeInTheDocument();

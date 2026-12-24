@@ -9,6 +9,8 @@ import { OstomyFields, ostomyErrors, ostomyPatch, ostomyValuesFrom, profileStrin
 import { SETUP_STEP_PATHS } from '../routes';
 import { onlyChangedFields } from './only-changed-fields';
 import { SetupLayout } from './SetupLayout';
+import { Icon } from '../../../ui/Icon';
+import { noteClass } from '../../../ui/classes';
 
 export const SETUP_OSTOMY_DRAFT = 'setup-ostomy';
 
@@ -54,9 +56,11 @@ function OstomyStep({ initial, profile, draft }: { initial: OstomyValues; profil
     <SetupLayout step={2} heading={profileStrings.ostomy.heading} onNext={onNext} onSkip={() => void save({})}>
       <SaveErrorBanner failures={failures} />
       <OstomyFields values={values} onChange={change} errors={errors} />
-      <p className="profile-note">
-        <span aria-hidden="true">ⓘ </span>
-        {profileStrings.ostomy.info}
+      <p className={`${noteClass} flex gap-2.5`}>
+        <span className="mt-0.5 flex-none">
+          <Icon name="info" size={20} />
+        </span>
+        <span>{profileStrings.ostomy.info}</span>
       </p>
     </SetupLayout>
   );

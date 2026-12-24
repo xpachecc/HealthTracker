@@ -4,6 +4,15 @@
 import { useId, useState } from 'react';
 import { uiStrings } from '../../../ui/strings';
 import { dailyHealthStrings as s } from '../strings';
+import {
+  buttonClass,
+  chipClass,
+  fieldErrorClass,
+  fieldGroupClass,
+  inlineFieldClass,
+  labelClass,
+  stepperClass,
+} from '../../../ui/classes';
 
 export interface NumberStepperProps {
   label: string;
@@ -53,57 +62,15 @@ export function NumberStepper({ label, value, onChange, min, max, step, unit, ty
   };
 
   return (
-    <div className="checkin-stepper" role="group" aria-labelledby={labelId}>
-      <span id={labelId} className="t-label">
-        {label}
-      </span>
-      <div className="ui-chip-row">
-        <button
-          type="button"
-          className="ui-chip"
-          aria-label={s.stepper.less(label)}
-          disabled={value !== undefined && value <= min}
-          onClick={() => stepBy(-1)}
-        >
-          −
-        </button>
-        {typed ? (
-          <input
-            className="profile-input checkin-stepper__input"
-            inputMode="decimal"
-            aria-labelledby={labelId}
-            aria-invalid={invalid}
-            aria-describedby={invalid ? errorId : undefined}
-            value={shown}
-            onChange={(event) => setText(event.target.value)}
-            onBlur={commit}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') commit();
-            }}
-          />
-        ) : (
-          <output
-            aria-live="polite"
-            className="t-numeral-lg"
-            aria-label={value === undefined ? s.stepper.unset : undefined}
-          >
-            {value === undefined ? '–' : value}
-          </output>
-        )}
-        {unit !== undefined && <span aria-hidden="true">{unit}</span>}
-        <button
-          type="button"
-          className="ui-chip"
-          aria-label={s.stepper.more(label)}
-          disabled={value !== undefined && value >= max}
-          onClick={() => stepBy(1)}
-        >
-          +
-        </button>
+    <div className={fieldGroupClass} role="group" aria-labelledby={labelId}>
+      <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-2">
+        <span id={labelId} className={labelClass}>
+          {label}
+        </span>
         {value !== undefined && (
           <button
             type="button"
-            className="ui-button ui-button--text"
+            className={`${buttonClass('text')} -my-2 me-[-13px]`}
             onClick={() => {
               setText(undefined);
               setInvalid(false);
@@ -114,8 +81,54 @@ export function NumberStepper({ label, value, onChange, min, max, step, unit, ty
           </button>
         )}
       </div>
+      <div className={stepperClass}>
+        <button
+          type="button"
+          className={chipClass()}
+          aria-label={s.stepper.less(label)}
+          disabled={value !== undefined && value <= min}
+          onClick={() => stepBy(-1)}
+        >
+          −
+        </button>
+        <span className="flex min-w-0 items-center justify-center gap-2">
+          {typed ? (
+            <input
+              className={`${inlineFieldClass} w-full text-center`}
+              inputMode="decimal"
+              aria-labelledby={labelId}
+              aria-invalid={invalid}
+              aria-describedby={invalid ? errorId : undefined}
+              value={shown}
+              onChange={(event) => setText(event.target.value)}
+              onBlur={commit}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') commit();
+              }}
+            />
+          ) : (
+            <output
+              aria-live="polite"
+              className="text-numeral"
+              aria-label={value === undefined ? s.stepper.unset : undefined}
+            >
+              {value === undefined ? '–' : value}
+            </output>
+          )}
+          {unit !== undefined && <span aria-hidden="true">{unit}</span>}
+        </span>
+        <button
+          type="button"
+          className={chipClass()}
+          aria-label={s.stepper.more(label)}
+          disabled={value !== undefined && value >= max}
+          onClick={() => stepBy(1)}
+        >
+          +
+        </button>
+      </div>
       {invalid && (
-        <p id={errorId} className="ui-field-error" role="alert">
+        <p id={errorId} className={fieldErrorClass} role="alert">
           {s.checkValue}
         </p>
       )}

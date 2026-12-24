@@ -74,7 +74,7 @@ async function setup() {
 const rows = () =>
   within(screen.getByRole('list', { name: 'Foods' }))
     .getAllByRole('link')
-    .map((link) => link.querySelector('.meal-entry__title')?.textContent);
+    .map((link) => link.querySelector('[data-slot="entry-title"]')?.textContent);
 
 async function open() {
   renderApp(test, '/progress/foods');
@@ -112,7 +112,7 @@ describe('Foods list (T27, AC32)', () => {
       within(filters)
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['All', 'Tolerated', 'Caution', 'Avoid for now', 'Not tried']);
+    ).toEqual(['✓All', 'Tolerated', 'Caution', 'Avoid for now', 'Not tried']);
     await userEvent.click(within(filters).getByRole('button', { name: 'Avoid for now' }));
     await waitFor(() => expect(rows()).toEqual(['Milk']));
     await userEvent.click(within(filters).getByRole('button', { name: 'Tolerated' }));

@@ -1,5 +1,5 @@
-// One item of the meal (spec 004 AC10–AC15; UX §6.4): a collapsed summary that expands to the item fields. A new food
-// without a preparation opens expanded; a refused Save expands the row, shows its error and focuses its preparation
+// One item of the meal (spec 004 AC10–AC15; UX §6.4): a collapsed summary that expands to the item fields. A food just typed in
+// opens expanded, so its preparation is easy to change; a refused Save expands the row, shows its error and focuses its preparation
 // chips (AC12).
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { UnitUsage } from '../../../domain/meals/unit-chips';
@@ -10,9 +10,13 @@ import { formatAmount } from './format';
 import { ItemFields } from './ItemFields';
 import { ItemMoreDetails } from './ItemMoreDetails';
 import type { ItemError } from './meal-form-state';
+import { buttonClass, cardClass, fieldErrorClass, iconButtonClass, metaClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 export interface ItemRowProps {
   item: MealFormItem;
+  /** Opens the details when the row first appears. */
+  startOpen: boolean;
   food: Food | undefined;
   foodUsage: UnitUsage;
   globalUsage: UnitUsage;
@@ -36,6 +40,7 @@ export function summaryOf(item: MealFormItem): string {
 
 export function ItemRow({
   item,
+  startOpen,
   food,
   foodUsage,
   globalUsage,
@@ -45,7 +50,7 @@ export function ItemRow({
   onRemove,
   notes,
 }: ItemRowProps) {
-  const [open, setExpanded] = useState(item.preparation === undefined);
+  const [open, setExpanded] = useState(startOpen || item.preparation === undefined);
   const prepRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   // A refused Save that names this row keeps it open until the problem is fixed.
@@ -59,28 +64,28 @@ export function ItemRow({
   }, [focusRequest]);
 
   return (
-    <li className="meal-item meal-item--row">
-      <div className="meal-item__head">
+    <li data-slot="meal-item" className={`${cardClass} flex flex-col gap-2`}>
+      <div className="flex items-center justify-between gap-2">
         <button
           type="button"
-          className="meal-item__toggle"
+          className="flex min-h-target min-w-0 flex-1 flex-col items-start justify-center text-start"
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={() => setExpanded(!expanded)}
         >
-          <span className="ui-visually-hidden">{s.item.expandPrefix}</span>{' '}
-          <span className="meal-item__name">{item.foodName}</span> <span className="t-meta">{summaryOf(item)}</span>
+          <span className="sr-only">{s.item.expandPrefix}</span>{' '}
+          <span className="font-semibold">{item.foodName}</span> <span className={metaClass}>{summaryOf(item)}</span>
         </button>
         <button
           type="button"
-          className="ui-button ui-button--text"
+          className={`${iconButtonClass} me-[-12px]`}
           aria-label={s.form.removeItem(item.foodName)}
           onClick={onRemove}
         >
-          ✕
+          <Icon name="close" size={20} />
         </button>
       </div>
-      {!expanded && error !== undefined && <p className="ui-field-error">{error.message}</p>}
+      {!expanded && error !== undefined && <p className={fieldErrorClass}>{error.message}</p>}
       <div id={panelId} hidden={!expanded}>
         {expanded && (
           <>
@@ -93,7 +98,7 @@ export function ItemRow({
               prepRef={prepRef}
             />
             <ItemMoreDetails item={item} food={food} onChange={onChange} />
-            <button type="button" className="ui-button ui-button--secondary" onClick={() => setExpanded(false)}>
+            <button type="button" className={buttonClass('secondary')} onClick={() => setExpanded(false)}>
               {s.item.done}
             </button>
           </>

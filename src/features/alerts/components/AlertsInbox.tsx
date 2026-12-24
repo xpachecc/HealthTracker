@@ -11,6 +11,7 @@ import { EmptyState } from '../../../ui/EmptyState';
 import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { alertStrings as s } from '../strings';
 import { alertWhen } from './alert-format';
+import { buttonClass, headingClass, listClass, metaClass } from '../../../ui/classes';
 
 type Filter = 'unread' | 'all';
 
@@ -31,8 +32,8 @@ export function AlertsInbox() {
   ];
   const now = clock.now();
   return (
-    <div className="alerts-inbox">
-      <ScreenHeading name={s.inbox.title} />
+    <div className="flex flex-col gap-4">
+      <ScreenHeading name={s.inbox.title} lead={{ parent: '/today' }} />
       <SegmentedControl<Filter>
         label={s.inbox.filter}
         options={[
@@ -46,15 +47,15 @@ export function AlertsInbox() {
       {groups
         .filter((group) => group.items.length > 0)
         .map((group) => (
-          <section key={group.title} aria-label={group.title}>
-            <h2 className="t-heading">{group.title}</h2>
-            <ul className="meal-entries">
+          <section key={group.title} aria-label={group.title} className="flex flex-col gap-2">
+            <h2 className={headingClass}>{group.title}</h2>
+            <ul className={listClass}>
               {group.items.map((alert) => (
                 <li key={alert.id}>
-                  <Link to={`/alerts/${alert.id}`} className="alerts-row">
+                  <Link to={`/alerts/${alert.id}`} className="block text-inherit no-underline">
                     <AlertCard variant="info" label={s.detail.title}>
                       <p>
-                        <span className="t-meta">{alertWhen(alert, now, env.locale)} · </span>
+                        <span className={metaClass}>{alertWhen(alert, now, env.locale)} · </span>
                         {alert.message}
                       </p>
                     </AlertCard>
@@ -67,7 +68,7 @@ export function AlertsInbox() {
       {unread.length > 0 && (
         <button
           type="button"
-          className="ui-button ui-button--secondary"
+          className={buttonClass('secondary')}
           onClick={() => void services.alerts.markAllRead().catch(() => undefined)}
         >
           {s.inbox.markAllRead}

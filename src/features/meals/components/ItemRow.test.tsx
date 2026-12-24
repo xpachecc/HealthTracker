@@ -60,7 +60,7 @@ describe('item fields (T11, AC10)', () => {
       within(screen.getByRole('group', { name: 'Quick amounts' }))
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['¼', '½', '1', '1½', '2']);
+    ).toEqual(['¼', '½', '✓ 1', '1½', '2']);
     const units = screen.getByRole('group', { name: 'Unit' });
     expect(within(units).getAllByRole('button')).toHaveLength(5);
     expect(within(units).getByRole('button', { name: 'cup, cups' })).toHaveAttribute('aria-pressed', 'true');
@@ -91,7 +91,7 @@ describe('item fields (T11, AC10)', () => {
 
   it('stepper steps per unit: ¼ for cup, 10 for g; quick chip and typed "1/2" set the amount', async () => {
     await openWith([baseItem(), baseItem({ foodName: 'yogurt', unit: 'g', quantity: 100 })]);
-    const [cupRow, gramRow] = screen.getAllByRole('listitem').filter((li) => li.classList.contains('meal-item--row'));
+    const [cupRow, gramRow] = screen.getAllByRole('listitem').filter((li) => li.dataset.slot === 'meal-item');
     if (!cupRow || !gramRow) throw new Error('rows');
     await userEvent.click(within(cupRow).getByRole('button', { name: 'Increase amount' }));
     expect(within(cupRow).getByLabelText('Amount')).toHaveValue('1.25');
@@ -117,7 +117,7 @@ describe('item fields (T11, AC10)', () => {
 });
 
 describe('preparation rules (T12 AC11, T13 AC12)', () => {
-  it('T13: a new food without preparation → Save refused with "Choose how custard was prepared" and focus on its chips', async () => {
+  it('T13: an older draft without preparation → Save refused with "Choose how custard was prepared" and focus on its chips', async () => {
     await openWith([baseItem()]);
     await userEvent.click(saveButton());
     expect(screen.getAllByText('Choose how custard was prepared').length).toBeGreaterThanOrEqual(1);

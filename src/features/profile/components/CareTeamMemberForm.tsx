@@ -3,6 +3,7 @@ import { CareTeamMemberSchema, PROFILE_ISSUES, PROFILE_LIMITS, type CareTeamMemb
 import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { profileStrings } from '../strings';
 import { TextField } from './TextField';
+import { cardClass, fieldErrorClass, fieldGroupClass, labelClass } from '../../../ui/classes';
 
 const s = profileStrings.careTeam;
 export const ROLE_PRESETS = ['surgeon', 'oncologist', 'nurse', 'dietitian', 'gp'] as const;
@@ -64,10 +65,10 @@ export interface CareTeamMemberFormProps {
 export function CareTeamMemberForm({ values, onChange, errors }: CareTeamMemberFormProps) {
   const set = (patch: Partial<MemberValues>) => onChange({ ...values, ...patch });
   return (
-    <div className="profile-card">
+    <div className={`${cardClass} flex flex-col gap-3`}>
       <TextField label={s.name} value={values.name} onChange={(name) => set({ name })} maxLength={PROFILE_LIMITS.memberName} error={errors.name} autoComplete="off" />
-      <div className="profile-field">
-        <p className="t-label" aria-hidden="true">
+      <div className={fieldGroupClass}>
+        <p className={labelClass} aria-hidden="true">
           {s.role}
         </p>
         <SegmentedControl
@@ -76,7 +77,7 @@ export function CareTeamMemberForm({ values, onChange, errors }: CareTeamMemberF
           value={values.role}
           onChange={(role) => set({ role })}
         />
-        {errors.role !== undefined && values.role !== 'other' && <p className="profile-field__error t-meta">{errors.role}</p>}
+        {errors.role !== undefined && values.role !== 'other' && <p className={fieldErrorClass}>{errors.role}</p>}
       </div>
       {values.role === 'other' && (
         <TextField label={s.roleOther} value={values.roleOther} onChange={(roleOther) => set({ roleOther })} maxLength={PROFILE_LIMITS.memberRole} error={errors.role} />

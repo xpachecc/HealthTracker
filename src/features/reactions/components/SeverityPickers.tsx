@@ -3,6 +3,7 @@
 import { ScalePicker } from '../../../ui/ScalePicker';
 import type { ReactionFormState } from '../hooks/useReactionDraft';
 import { reactionStrings as s } from '../strings';
+import { checkRowClass } from '../../../ui/classes';
 
 const anchors = { low: s.details.anchorLow, high: s.details.anchorHigh };
 
@@ -14,7 +15,7 @@ export interface SeverityPickersProps {
 
 export function SeverityPickers({ form, labels, change }: SeverityPickersProps) {
   return (
-    <div className="reaction-severity">
+    <div className="flex flex-col gap-4">
       {form.perSymptomSeverity && form.symptoms.length > 0 ? (
         form.symptoms.map((symptom, index) => (
           <ScalePicker
@@ -41,7 +42,7 @@ export function SeverityPickers({ form, labels, change }: SeverityPickersProps) 
         />
       )}
       {form.symptoms.length >= 2 && (
-        <label className="reaction-radio">
+        <label className={checkRowClass}>
           <input
             type="checkbox"
             checked={form.perSymptomSeverity}

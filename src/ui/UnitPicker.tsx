@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Sheet } from './Sheet';
+import { chipClass, optionGridClass, labelClass } from './classes';
+import { Icon } from './Icon';
 
 export interface UnitOption<U extends string> {
   value: U;
@@ -36,7 +38,7 @@ export function UnitPicker<U extends string>({
     <button
       key={unit.value}
       type="button"
-      className={`ui-chip${unit.value === value ? ' ui-chip--selected' : ''}`}
+      className={chipClass(unit.value === value)}
       aria-pressed={unit.value === value}
       // The name keeps the visible abbreviation and adds the full word ("fl oz, fluid ounces"; WCAG 2.5.3).
       aria-label={unit.spoken === unit.label ? undefined : `${unit.label}, ${unit.spoken}`}
@@ -50,18 +52,18 @@ export function UnitPicker<U extends string>({
     </button>
   );
   return (
-    <div className="ui-unit">
-      <div className="ui-chip-row" role="group" aria-label={label}>
+    <div>
+      <div className={optionGridClass} role="group" aria-label={label}>
         {chips.map((unit) => chip(unit))}
-        <button type="button" className="ui-chip" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          {moreLabel} <span aria-hidden="true">▾</span>
+        <button type="button" className={chipClass()} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          {moreLabel} <Icon name="chevron-down" size={18} />
         </button>
       </div>
       <Sheet open={open} title={label} closeLabel={closeLabel} onClose={() => setOpen(false)}>
         {groups.map((group) => (
           <section key={group.title} aria-label={group.title}>
-            <h3 className="t-label">{group.title}</h3>
-            <div className="ui-chip-row">{group.units.map((unit) => chip(unit, () => setOpen(false)))}</div>
+            <h3 className={`${labelClass} mb-2`}>{group.title}</h3>
+            <div className={optionGridClass}>{group.units.map((unit) => chip(unit, () => setOpen(false)))}</div>
           </section>
         ))}
       </Sheet>

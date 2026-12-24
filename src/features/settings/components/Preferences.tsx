@@ -7,6 +7,15 @@ import { DayCounterPrefs } from './DayCounterPrefs';
 import { LinkingWindowSetting } from './LinkingWindowSetting';
 import { TrackingSections } from './TrackingSections';
 import { settingsStrings } from '../strings';
+import {
+  cardClass,
+  headingClass,
+  labelClass,
+  listCardClass,
+  metaClass,
+  sectionClass,
+  settingClass,
+} from '../../../ui/classes';
 
 const UNIT_OPTIONS = {
   weight: ['kg', 'lb'],
@@ -30,7 +39,8 @@ export function Preferences() {
   const setTheme = (theme: Settings['theme']) => void services.settings.update({ theme });
 
   const unitControl = (key: UnitKey, label: string) => (
-    <div className="settings-field">
+    <div className={settingClass}>
+      <h3 className={labelClass}>{label}</h3>
       <SegmentedControl
         label={label}
         options={UNIT_OPTIONS[key].map((value) => ({ value, label: copy.unitLabels[value] ?? value }))}
@@ -42,32 +52,33 @@ export function Preferences() {
 
   return (
     <>
-      <ScreenHeading name={settingsStrings.screens.preferences} />
-      <section className="settings-section" aria-labelledby="prefs-units">
-        <h2 id="prefs-units" className="t-heading">
+      <ScreenHeading name={settingsStrings.screens.preferences} lead={{ parent: '/more' }} />
+      <section className={sectionClass} aria-labelledby="prefs-units">
+        <h2 id="prefs-units" className={headingClass}>
           {copy.unitsHeading}
         </h2>
-        <p className="t-meta">{copy.unitsHint}</p>
-        <h3 className="t-label">{copy.weight}</h3>
-        {unitControl('weight', copy.weight)}
-        <h3 className="t-label">{copy.temperature}</h3>
-        {unitControl('temperature', copy.temperature)}
-        <h3 className="t-label">{copy.fluids}</h3>
-        {unitControl('fluid', copy.fluids)}
+        <p className={metaClass}>{copy.unitsHint}</p>
+        <div className={listCardClass}>
+          {unitControl('weight', copy.weight)}
+          {unitControl('temperature', copy.temperature)}
+          {unitControl('fluid', copy.fluids)}
+        </div>
       </section>
-      <section className="settings-section" aria-labelledby="prefs-theme">
-        <h2 id="prefs-theme" className="t-heading">
+      <section className={sectionClass} aria-labelledby="prefs-theme">
+        <h2 id="prefs-theme" className={headingClass}>
           {copy.theme}
         </h2>
-        <SegmentedControl<Settings['theme']>
-          label={copy.theme}
-          options={(['system', 'light', 'dark'] as const).map((value) => ({
-            value,
-            label: copy.themeLabels[value] ?? value,
-          }))}
-          value={settings?.theme}
-          onChange={setTheme}
-        />
+        <div className={cardClass}>
+          <SegmentedControl<Settings['theme']>
+            label={copy.theme}
+            options={(['system', 'light', 'dark'] as const).map((value) => ({
+              value,
+              label: copy.themeLabels[value] ?? value,
+            }))}
+            value={settings?.theme}
+            onChange={setTheme}
+          />
+        </div>
       </section>
       <LinkingWindowSetting />
       <DayCounterPrefs />

@@ -17,6 +17,17 @@ export const appStrings = {
     progress: 'Progress',
     more: 'More',
   },
+  header: {
+    back: 'Back',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
+    menu: 'Profile and settings',
+    close: 'Close',
+    profile: 'Your profile',
+    preferences: 'Preferences',
+    careTeam: 'Care team',
+    data: 'Your data',
+  },
   quickAdd: {
     title: 'Add',
     close: 'Close',
@@ -37,6 +48,7 @@ export const appStrings = {
     emptyFoods: 'Foods you log will appear here so you can keep track of how each one sits with you.',
   },
   today: {
+    entries: 'Entries',
     empty: "Nothing logged yet today. Tap + when you're ready.",
   },
   journal: {

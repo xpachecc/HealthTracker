@@ -60,10 +60,10 @@ export const moduleDefinitions: ModuleDefinition[] = [
     ],
     // Spec 002: day counters in the Today header and one gentle profile card.
     todayContributions: [
-      { id: 'day-counters', order: 10, slot: 'today-header', component: DayCounters },
+      { id: 'day-counters', order: 25, slot: 'today-header', component: DayCounters },
       { id: 'profile-cards', order: 10, slot: 'today-cards', component: TodayProfileCards },
-      // Spec 004 D8: "N notes to look at [View]" while unread notes exist.
-      { id: 'alerts-card', order: 30, slot: 'today-cards', component: AlertsTodayCard },
+      // Spec 004 D8: a link to the unread notes while unread notes exist.
+      { id: 'alerts-card', order: 30, slot: 'today-entries', component: AlertsTodayCard },
       // Spec 005: the red-flag care notice, first among the cards while a red flag is unread.
       ...alertTodayContributions,
       // Spec 007: "Restored. …" after a restore.

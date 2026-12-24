@@ -30,8 +30,8 @@ async function openToday() {
   return view;
 }
 const careNotice = async () => {
-  await waitFor(() => expect(document.querySelector('.alerts-care-notice')).not.toBeNull());
-  const element = document.querySelector('.alerts-care-notice');
+  await waitFor(() => expect(document.querySelector('[data-slot="care-notice"]')).not.toBeNull());
+  const element = document.querySelector('[data-slot="care-notice"]');
   if (!(element instanceof HTMLElement)) throw new Error('no notice');
   return element;
 };
@@ -88,7 +88,7 @@ describe('read state (T29, T30, T32)', () => {
     ]);
     await openToday();
     const element = await careNotice();
-    expect([...element.querySelectorAll('.ui-alert-card__body > p:not(.t-meta)')].map((p) => p.textContent)).toEqual([
+    expect([...element.querySelectorAll('[data-slot="care-message"]')].map((p) => p.textContent)).toEqual([
       'Noted: bleeding. Consider mentioning it to your care team.',
       'Noted: belly pain at 9/10. Consider mentioning it to your care team.',
       'Noted: fever. Consider mentioning it to your care team.',
@@ -96,7 +96,7 @@ describe('read state (T29, T30, T32)', () => {
     ]);
     expect(within(element).getAllByRole('button', { name: 'Dismiss note' })).toHaveLength(1);
     await userEvent.click(within(element).getByRole('button', { name: 'Dismiss note' }));
-    await waitFor(() => expect(document.querySelector('.alerts-care-notice')).toBeNull());
+    await waitFor(() => expect(document.querySelector('[data-slot="care-notice"]')).toBeNull());
     const all = await test.repos.alerts.all();
     expect(all).toHaveLength(4);
     for (const alert of all) expect(alert).toMatchObject({ status: 'read', readAt: NOW });
@@ -119,11 +119,11 @@ describe('read state (T29, T30, T32)', () => {
     await openToday();
     expect(await careNotice()).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Dismiss note' }));
-    await waitFor(() => expect(document.querySelector('.alerts-care-notice')).toBeNull());
+    await waitFor(() => expect(document.querySelector('[data-slot="care-notice"]')).toBeNull());
     const third = await flagged([{ code: 'pain_site.bleeding', severity: 2 }]);
     expect(third.showNotice).toBe(false);
     await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(document.querySelector('.alerts-care-notice')).toBeNull();
+    expect(document.querySelector('[data-slot="care-notice"]')).toBeNull();
   });
 });
 

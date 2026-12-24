@@ -8,6 +8,8 @@ import { RED_FLAG_RULE_IDS } from '../../../domain/alerts/red-flag-rules';
 import type { Alert } from '../../../domain/schemas/alert';
 import { AlertCard } from '../../../ui/AlertCard';
 import { alertStrings as s } from '../strings';
+import { iconButtonClass, metaClass } from '../../../ui/classes';
+import { Icon } from '../../../ui/Icon';
 
 const ruleOrder = (alert: Alert) => {
   const index = (RED_FLAG_RULE_IDS as readonly string[]).indexOf(alert.ruleId ?? '');
@@ -27,12 +29,12 @@ export function RedFlagNotice({ alerts }: { alerts: readonly Alert[] }) {
   // A failure leaves them unread (the notice stays); nothing is logged.
   const markRead = () => void services.alerts.markRead(ordered.map((alert) => alert.id)).catch(() => undefined);
   return (
-    <div className="alerts-care-notice" role="status" aria-live="polite">
+    <div data-slot="care-notice" className="relative" role="status" aria-live="polite">
       <AlertCard variant="care" label={s.care.label}>
         {ordered.map((alert) => (
-          <p key={alert.id}>{alert.message}</p>
+          <p key={alert.id} data-slot="care-message">{alert.message}</p>
         ))}
-        <p className="t-meta">
+        <p className={metaClass}>
           {s.care.meta}{' '}
           <Link to={`/alerts/${first.id}`} onClick={markRead}>
             {s.care.details}
@@ -41,11 +43,11 @@ export function RedFlagNotice({ alerts }: { alerts: readonly Alert[] }) {
       </AlertCard>
       <button
         type="button"
-        className="ui-chip alerts-care-notice__dismiss"
+        className={`${iconButtonClass} absolute end-1 top-1 text-care-foreground`}
         aria-label={s.care.dismiss}
         onClick={markRead}
       >
-        <span aria-hidden="true">✕</span>
+        <Icon name="close" size={20} />
       </button>
     </div>
   );

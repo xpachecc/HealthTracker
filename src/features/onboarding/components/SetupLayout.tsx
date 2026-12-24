@@ -4,6 +4,7 @@ import { ScreenHeading } from '../../../app/shell/ScreenHeading';
 import { StickySaveBar } from '../../../ui/StickySaveBar';
 import { previousSetupPath, SETUP_STEP_COUNT } from '../routes';
 import { onboardingStrings as s } from '../strings';
+import { metaClass } from '../../../ui/classes';
 
 export interface SetupLayoutProps {
   /** 1-based step number. */
@@ -22,19 +23,18 @@ export function SetupLayout({ step, heading, intro, children, onNext, onSkip, ne
   const navigate = useNavigate();
   const progress = s.layout.step(step, SETUP_STEP_COUNT);
   return (
-    <div className="onboarding-screen">
-      <div className="onboarding-topbar">
-        <button type="button" className="ui-button ui-button--text" onClick={() => navigate(previousSetupPath(step))}>
-          ‹ {s.layout.back}
-        </button>
-        <p className="onboarding-progress t-meta">
-          <span>{progress}</span>
-          <span className="onboarding-dots" aria-hidden="true">
-            {Array.from({ length: SETUP_STEP_COUNT }, (_, i) => (i < step ? '●' : '○')).join('')}
-          </span>
-        </p>
-      </div>
-      <ScreenHeading name={s.screens.setup} text={heading} />
+    <div className="flex min-h-[calc(100dvh-1.5rem)] flex-col gap-4 [&>.c-save-bar]:-mx-(--gutter) [&>.c-save-bar]:mt-auto">
+      <ScreenHeading
+        name={s.screens.setup}
+        text={heading}
+        lead={{ label: s.layout.back, onClick: () => navigate(previousSetupPath(step)) }}
+      />
+      <p className={`${metaClass} flex flex-wrap items-center gap-2`}>
+        <span>{progress}</span>
+        <span className="tracking-widest" aria-hidden="true">
+          {Array.from({ length: SETUP_STEP_COUNT }, (_, i) => (i < step ? '●' : '○')).join('')}
+        </span>
+      </p>
       {intro && <p>{intro}</p>}
       {children}
       <StickySaveBar

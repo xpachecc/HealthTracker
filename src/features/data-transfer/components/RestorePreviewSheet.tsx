@@ -10,6 +10,7 @@ import { displayInstantDate, displayLocalDate } from '../format-date';
 import type { PreviewState } from '../hooks/useImportPreview';
 import { dataTransferStrings as s } from '../strings';
 import { ProblemList } from './ProblemList';
+import { buttonClass, choiceRowClass, labelClass, metaClass } from '../../../ui/classes';
 
 export interface RestorePreviewSheetProps {
   state: PreviewState;
@@ -53,12 +54,12 @@ function PreviewBody({
   return (
     <>
       <p>{s.restore.file(m.fileName)}</p>
-      <p className="t-meta">{s.restore.exported(displayInstantDate(m.exportedAt, clock.tz()), m.formatVersion)}</p>
+      <p className={metaClass}>{s.restore.exported(displayInstantDate(m.exportedAt, clock.tz()), m.formatVersion)}</p>
       <p>
         {s.restore.contains} {counts.join(' · ')}
       </p>
       {m.dateRange && (
-        <p className="t-meta">
+        <p className={metaClass}>
           {s.restore.dateRange(displayLocalDate(m.dateRange.from), displayLocalDate(m.dateRange.to))}
         </p>
       )}
@@ -67,16 +68,16 @@ function PreviewBody({
       ))}
       {showChoices && (
         <>
-          <fieldset className="profile-radio-group">
-            <legend className="t-label">{s.restore.modeLegend}</legend>
+          <fieldset className="min-w-0">
+            <legend className={labelClass}>{s.restore.modeLegend}</legend>
             {(['replace', 'merge'] as const).map((value) => (
-              <label key={value} className="profile-radio-row">
+              <label key={value} className={choiceRowClass}>
                 <input type="radio" name="restore-mode" checked={mode === value} onChange={() => onModeChange(value)} />
                 {value === 'replace' ? s.restore.replace : s.restore.merge}
               </label>
             ))}
           </fieldset>
-          <label className="settings-toggle-row">
+          <label className={choiceRowClass}>
             <input type="checkbox" checked={backupFirst} onChange={(event) => setBackupFirst(event.target.checked)} />
             {s.restore.backupFirst}
           </label>
@@ -85,7 +86,7 @@ function PreviewBody({
       {noop && <p id="restore-noop">{s.restore.nothingNew}</p>}
       <button
         type="button"
-        className="ui-button ui-button--primary"
+        className={buttonClass('primary')}
         disabled={noop}
         aria-describedby={noop ? 'restore-noop' : undefined}
         onClick={() => onConfirm(preview, { userBackupFirst: showChoices && backupFirst })}

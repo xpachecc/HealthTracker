@@ -6,6 +6,7 @@ import { useServices } from '../../../app/providers';
 import type { Meal } from '../../../domain/schemas/meal';
 import { reactionStrings as s } from '../strings';
 import { entryRowText, groupEntries } from './reaction-entry';
+import { buttonClass, fieldGroupClass, labelClass, listClass } from '../../../ui/classes';
 
 export function MealSymptomsSection({ mealId }: { mealId: string }) {
   const { repos } = useServices();
@@ -20,10 +21,10 @@ export function MealSymptomsSection({ mealId }: { mealId: string }) {
   }, [repos, mealId]);
   if (data === undefined) return null;
   return (
-    <section aria-label={s.entry.afterMealHeading} className="reaction-symptoms__group">
-      <h2 className="t-label">{s.entry.afterMealHeading}</h2>
+    <section aria-label={s.entry.afterMealHeading} className={fieldGroupClass}>
+      <h2 className={labelClass}>{s.entry.afterMealHeading}</h2>
       {data.entries.length > 0 && (
-        <ul className="meal-entries">
+        <ul className={listClass}>
           {data.entries.map((members) => (
             <li key={members[0]?.id}>
               <Link to={`/log/reaction/${members[0]?.id ?? ''}`}>
@@ -33,7 +34,7 @@ export function MealSymptomsSection({ mealId }: { mealId: string }) {
           ))}
         </ul>
       )}
-      <Link to={`/log/reaction/new?meal=${mealId}`} className="ui-button ui-button--secondary">
+      <Link to={`/log/reaction/new?meal=${mealId}`} className={buttonClass('secondary')}>
         {s.entry.logAfterMeal}
       </Link>
     </section>

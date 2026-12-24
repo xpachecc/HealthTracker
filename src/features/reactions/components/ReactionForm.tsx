@@ -18,6 +18,7 @@ import { ReactionDraftOffer } from './ReactionDraftOffer';
 import { SymptomSection } from './SymptomSection';
 import { WhenChips } from './WhenChips';
 import { hasContent, saveBlock, toReactionDraft } from './reaction-form-state';
+import { buttonClass, fieldClass, fieldGroupClass, formClass, labelClass, metaClass, noteClass } from '../../../ui/classes';
 
 export type ReactionFormMode = { kind: 'new' } | { kind: 'edit'; reactionId: string };
 
@@ -90,14 +91,11 @@ export function ReactionForm(props: ReactionFormProps) {
   };
 
   return (
-    <div className="meal-form reaction-form">
-      <div className="meal-form__bar">
-        <button type="button" className="ui-button ui-button--text" onClick={cancel}>
-          <span aria-hidden="true">✕ </span>
-          {s.form.cancel}
-        </button>
-      </div>
-      <ScreenHeading name={mode.kind === 'edit' ? s.form.titleEdit : s.form.title} />
+    <div className={formClass}>
+      <ScreenHeading
+        name={mode.kind === 'edit' ? s.form.titleEdit : s.form.title}
+        lead={{ icon: 'close', label: s.form.cancel, onClick: cancel }}
+      />
       {offerDraft && draft.draft !== undefined && draft.updatedAt !== undefined && (
         <ReactionDraftOffer
           updatedAt={draft.updatedAt}
@@ -112,7 +110,7 @@ export function ReactionForm(props: ReactionFormProps) {
         />
       )}
       {error !== undefined && (
-        <div className="meal-note meal-note--info" role="alert">
+        <div className={noteClass} role="alert">
           {error}
         </div>
       )}
@@ -127,16 +125,16 @@ export function ReactionForm(props: ReactionFormProps) {
           returnPath={returnPath}
         />
       )}
-      <section className="reaction-form__symptoms" aria-labelledby="reaction-feeling">
-        <h2 id="reaction-feeling" className="t-label">
-          {s.form.feelingHeading} <span className="t-meta">{s.form.chooseAny}</span>
+      <section className="flex flex-col gap-4" aria-labelledby="reaction-feeling">
+        <h2 id="reaction-feeling" className={labelClass}>
+          {s.form.feelingHeading} <span className={metaClass}>{s.form.chooseAny}</span>
         </h2>
         <SymptomSection form={form} change={change} selectedMeals={selectedMeals} />
       </section>
-      <label className="meal-form__notes">
-        <span className="t-label">{s.form.notesLabel}</span>
+      <label className={fieldGroupClass}>
+        <span className={labelClass}>{s.form.notesLabel}</span>
         <textarea
-          className="profile-input"
+          className={fieldClass}
           value={form.notes ?? ''}
           maxLength={2000}
           onChange={(event) => change({ ...form, notes: event.target.value })}
@@ -149,7 +147,7 @@ export function ReactionForm(props: ReactionFormProps) {
       />
       {/* The sheet's own close control is "Keep draft": closing keeps the autosaved draft and leaves the form. */}
       <Sheet open={confirmCancel} title={s.form.keepDraftTitle} closeLabel={s.form.keepDraft} onClose={leave}>
-        <button type="button" className="ui-button ui-button--text" onClick={() => void draft.discard().then(leave)}>
+        <button type="button" className={buttonClass('text')} onClick={() => void draft.discard().then(leave)}>
           {s.form.discard}
         </button>
       </Sheet>

@@ -7,6 +7,7 @@ import { useServices } from '../../../app/providers';
 import { DeletePendingError, OtherTabsOpenError } from '../../../application/data/data-service';
 import { Sheet } from '../../../ui/Sheet';
 import { dataTransferStrings as s } from '../strings';
+import { buttonClass, fieldClass, labelClass, metaClass } from '../../../ui/classes';
 
 export function isDeleteConfirmed(input: string): boolean {
   return input.trim().toUpperCase() === s.deleteAll.confirmWord;
@@ -60,31 +61,31 @@ export function DeleteAllSheet({ open, onClose }: { open: boolean; onClose(): vo
       <p>{s.deleteAll.body}</p>
       <button
         type="button"
-        className="ui-button ui-button--secondary"
+        className={buttonClass('secondary')}
         disabled={busy}
         onClick={() => void exportFirst()}
       >
         {s.deleteAll.exportFirst}
       </button>
-      <label htmlFor={inputId} className="t-label">
+      <label htmlFor={inputId} className={labelClass}>
         {s.deleteAll.typeLabel}
       </label>
       <input
         id={inputId}
-        className="profile-input"
+        className={fieldClass}
         autoComplete="off"
         autoCapitalize="characters"
         spellCheck={false}
         value={input}
         onChange={(event) => setInput(event.target.value)}
       />
-      <p role="status" className="t-meta">
+      <p role="status" className={metaClass}>
         {status === 'exporting' ? s.backUp.preparing : status === 'deleting' ? s.deleteAll.deleting : ''}
       </p>
       {message !== undefined && <p role="alert">{message}</p>}
       <button
         type="button"
-        className="ui-button ui-button--primary data-delete-confirm"
+        className={buttonClass('danger')}
         disabled={busy || !isDeleteConfirmed(input)}
         onClick={() => void deleteAll()}
       >

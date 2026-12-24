@@ -6,6 +6,7 @@ import type { ItemNote } from '../../../application/meals/build-notes';
 import { INLINE_SUFFIX } from '../../../domain/alerts/messages';
 import { AlertCard } from '../../../ui/AlertCard';
 import { mealStrings as s } from '../strings';
+import { metaClass } from '../../../ui/classes';
 
 export function ItemNotes({ note, foodId }: { note: ItemNote | undefined; foodId: string | undefined }) {
   if (note === undefined) return null;
@@ -17,7 +18,7 @@ export function ItemNotes({ note, foodId }: { note: ItemNote | undefined; foodId
         </AlertCard>
       )}
       {note.stageOutcome === 'unknown' && (
-        <p className="t-meta">
+        <p className={metaClass}>
           {s.notes.noTypicalStage}{' '}
           {foodId !== undefined && <Link to={`/progress/foods/${foodId}/edit`}>{s.notes.editFood}</Link>}
         </p>

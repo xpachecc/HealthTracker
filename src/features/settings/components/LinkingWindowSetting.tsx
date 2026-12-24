@@ -5,6 +5,7 @@ import { useServices } from '../../../app/providers';
 import { SegmentedControl } from '../../../ui/SegmentedControl';
 import { useSettings } from '../hooks/useSettings';
 import { settingsStrings } from '../strings';
+import { cardClass, headingClass, sectionClass } from '../../../ui/classes';
 
 const WINDOW_MINUTES = ['240', '360', '480', '720'] as const;
 
@@ -13,16 +14,18 @@ export function LinkingWindowSetting() {
   const settings = useSettings();
   const copy = settingsStrings.preferences.linking;
   return (
-    <section className="settings-section" aria-labelledby="prefs-linking">
-      <h2 id="prefs-linking" className="t-heading">
+    <section className={sectionClass} aria-labelledby="prefs-linking">
+      <h2 id="prefs-linking" className={headingClass}>
         {copy.heading}
       </h2>
-      <SegmentedControl
-        label={copy.lookBack}
-        options={WINDOW_MINUTES.map((value) => ({ value, label: copy.hours(Number(value) / 60) }))}
-        value={settings === undefined ? undefined : String(settings.reactionWindowMinutes)}
-        onChange={(value) => void services.settings.update({ reactionWindowMinutes: Number(value) })}
-      />
+      <div className={cardClass}>
+        <SegmentedControl
+          label={copy.lookBack}
+          options={WINDOW_MINUTES.map((value) => ({ value, label: copy.hours(Number(value) / 60) }))}
+          value={settings === undefined ? undefined : String(settings.reactionWindowMinutes)}
+          onChange={(value) => void services.settings.update({ reactionWindowMinutes: Number(value) })}
+        />
+      </div>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { TZDate } from '@date-fns/tz';
 import { useId, useState } from 'react';
 import { uiStrings } from './strings';
+import { chipClass, fieldClass, labelClass, metaClass } from './classes';
 
 export interface DateTimeFieldProps {
   label: string;
@@ -56,37 +57,78 @@ function fromLocalInput(input: string, timeZone: string): Date | undefined {
 /** Date/time with a relative label, quick chips and a native picker behind "Earlier…" (UX §3.5). */
 export function DateTimeField({ label, value, onChange, now, timeZone, locale, withTime = false }: DateTimeFieldProps) {
   const inputId = useId();
+  const labelId = useId();
   const relative = relativeDateTimeLabel(value, now, timeZone, locale);
-  const clockTime = new Intl.DateTimeFormat(locale ?? 'en-US', { timeZone, hour: 'numeric', minute: '2-digit' }).format(value);
+  const clockTime = new Intl.DateTimeFormat(locale ?? 'en-US', { timeZone, hour: 'numeric', minute: '2-digit' }).format(
+    value,
+  );
   const shown = withTime && relative === uiStrings.dateTime.now ? `${relative} · ${clockTime}` : relative;
   const [picking, setPicking] = useState(false);
+  // The chip stays marked while the value is the one it set.
+  const [chosen, setChosen] = useState<{ offset: number; time: number }>();
+  const activeOffset =
+    relative === uiStrings.dateTime.now
+      ? 0
+      : chosen?.time === value.getTime() && chosen.offset > 0
+        ? chosen.offset
+        : undefined;
+  const earlier = activeOffset === undefined;
   const chips = [
-    { label: uiStrings.dateTime.now, offset: 0 },
-    { label: uiStrings.dateTime.minutesAgo30, offset: 30 * MINUTE },
-    { label: uiStrings.dateTime.hourAgo1, offset: 60 * MINUTE },
+    { label: uiStrings.dateTime.now, name: uiStrings.dateTime.now, offset: 0 },
+    { label: uiStrings.dateTime.minutesAgo30Short, name: uiStrings.dateTime.minutesAgo30, offset: 30 * MINUTE },
+    { label: uiStrings.dateTime.hourAgo1Short, name: uiStrings.dateTime.hourAgo1, offset: 60 * MINUTE },
   ];
   return (
-    <fieldset className="ui-datetime">
-      <legend className="t-label">{label}</legend>
-      <p className="ui-datetime__value">{shown}</p>
-      <div className="ui-datetime__chips">
-        {chips.map((chip) => (
-          <button key={chip.label} type="button" className="ui-chip" onClick={() => onChange(new Date(now.getTime() - chip.offset))}>
-            {chip.label}
-          </button>
-        ))}
-        <button type="button" className="ui-chip" aria-expanded={picking} onClick={() => setPicking(!picking)}>
-          {uiStrings.dateTime.earlier}
+    <div role="group" aria-labelledby={labelId}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span id={labelId} className={labelClass}>
+          {label}
+        </span>
+        <p className={metaClass}>{shown}</p>
+      </div>
+      <div className="c-segments mt-2">
+        {chips.map((chip) => {
+          const active = chip.offset === activeOffset;
+          return (
+            <button
+              key={chip.name}
+              type="button"
+              className={chipClass(active)}
+              aria-label={chip.name}
+              aria-pressed={active}
+              onClick={() => {
+                const next = new Date(now.getTime() - chip.offset);
+                setChosen({ offset: chip.offset, time: next.getTime() });
+                setPicking(false);
+                onChange(next);
+              }}
+            >
+              {active && <span aria-hidden="true">✓</span>}
+              {chip.label}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className={chipClass(earlier)}
+          aria-label={uiStrings.dateTime.earlier}
+          aria-pressed={earlier}
+          aria-expanded={picking}
+          onClick={() => setPicking(!picking)}
+        >
+          {earlier && <span aria-hidden="true">✓</span>}
+          {earlier ? uiStrings.dateTime.earlierShort : uiStrings.dateTime.earlier}
         </button>
       </div>
       {picking && (
-        <div className="ui-datetime__picker">
-          <label htmlFor={inputId} className="t-label">
+        <div className="mt-3 flex flex-col gap-2">
+          <label htmlFor={inputId} className={labelClass}>
             {uiStrings.dateTime.pickLabel}
           </label>
           <input
             id={inputId}
             type="datetime-local"
+            className={fieldClass}
             value={toLocalInput(value, timeZone)}
             onChange={(event) => {
               const next = fromLocalInput(event.target.value, timeZone);
@@ -95,6 +137,6 @@ export function DateTimeField({ label, value, onChange, now, timeZone, locale, w
           />
         </div>
       )}
-    </fieldset>
+    </div>
   );
 }

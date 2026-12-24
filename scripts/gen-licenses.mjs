@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import * as checker from 'license-checker-rseidelsohn';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+/** Code copied into src/ rather than installed, so the checker can't find it (ADR-0015). */
+const COPIED = [{ name: 'shadcn/ui (copied styles)', version: '4.24.1', license: 'MIT' }];
 const outFile = join(root, 'dist', 'licenses.json');
 
 checker.init({ start: root, production: true, excludePrivatePackages: true }, (error, packages) => {
@@ -22,6 +24,7 @@ checker.init({ start: root, production: true, excludePrivatePackages: true }, (e
         license: Array.isArray(info.licenses) ? info.licenses.join(' OR ') : (info.licenses ?? 'UNKNOWN'),
       };
     })
+    .concat(COPIED)
     .sort((a, b) => a.name.localeCompare(b.name));
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, `${JSON.stringify(list, null, 2)}\n`);

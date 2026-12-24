@@ -7,6 +7,7 @@ import { useProfile } from '../hooks/useProfile';
 import { profileStrings } from '../strings';
 import { formatMonthDay } from './format';
 import type { ProfileLocationState } from './ProfileForm';
+import { actionsClass, buttonClass, noteClass } from '../../../ui/classes';
 
 const s = profileStrings.cards;
 
@@ -39,13 +40,13 @@ export function TodayProfileCards() {
   }
 
   return (
-    <div className="profile-note today-card">
+    <div className={`${noteClass} flex flex-col gap-2`}>
       <p>{message}</p>
-      <div className="ui-sticky-save__actions">
-        <button type="button" className="ui-button ui-button--secondary" onClick={open}>
+      <div className={actionsClass}>
+        <button type="button" className={buttonClass('secondary')} onClick={open}>
           {actionLabel}
         </button>
-        <button type="button" className="ui-button ui-button--text" onClick={() => void services.profile.dismissCard(card)}>
+        <button type="button" className={buttonClass('text')} onClick={() => void services.profile.dismissCard(card)}>
           {s.dismiss}
         </button>
       </div>

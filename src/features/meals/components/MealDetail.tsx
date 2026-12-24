@@ -12,6 +12,7 @@ import { stageShortLabel, useStageHistory } from '../../diet-stages';
 import { mealStrings as s } from '../strings';
 import { summaryOf } from './ItemRow';
 import { useGoBack } from './MealForm';
+import { buttonClass, cardClass, listClass, metaClass } from '../../../ui/classes';
 
 export function MealDetail() {
   const { mealId = '' } = useParams();
@@ -59,28 +60,26 @@ export function MealDetail() {
     alerts.filter((alert) => alert.relatedType === 'meal_item' && alert.relatedId === item.id);
 
   return (
-    <div className="meal-detail">
-      <div className="meal-form__bar">
-        <button type="button" className="ui-button ui-button--text" onClick={goBack}>
-          <span aria-hidden="true">‹ </span>
-          {s.detail.back}
-        </button>
-        <Link to={`/log/meal/${meal.id}/edit`} className="ui-button ui-button--text">
+    <div className="flex flex-col gap-4">
+      <ScreenHeading name={type} lead={{ label: s.detail.back, onClick: goBack }} />
+      <div className="flex items-center justify-between gap-2">
+        <p className={metaClass}>
+          {when} · {stage === undefined ? s.detail.noStage : stageShortLabel(stage.stageCode)}
+        </p>
+        <Link to={`/log/meal/${meal.id}/edit`} className={`${buttonClass('text')} me-[-13px] flex-none`}>
           {s.detail.edit}
         </Link>
       </div>
-      <ScreenHeading name={type} />
-      <p className="t-meta">
-        {when} · {stage === undefined ? s.detail.noStage : stageShortLabel(stage.stageCode)}
-      </p>
-      <ul className="meal-items">
+      <ul className={listClass}>
         {meal.items.map((item) => {
           const food = foods.get(item.foodId);
           return (
-            <li key={item.id} className="meal-item meal-item--row">
-              <Link to={`/progress/foods/${item.foodId}`}>{item.foodName}</Link>
-              {food?.deletedAt !== undefined && <span className="t-meta">{s.detail.deletedFood}</span>}
-              <span className="t-meta">{[summaryOf(item), item.brand].filter(Boolean).join(' · ')}</span>
+            <li key={item.id} className={`${cardClass} flex flex-col gap-2`}>
+              <Link to={`/progress/foods/${item.foodId}`} className="-mt-3 -mb-2 flex min-h-target items-center font-semibold">
+                {item.foodName}
+              </Link>
+              {food?.deletedAt !== undefined && <span className={metaClass}>{s.detail.deletedFood}</span>}
+              <span className={metaClass}>{[summaryOf(item), item.brand].filter(Boolean).join(' · ')}</span>
               {notesFor(item).map((alert) => (
                 <AlertCard key={alert.id} variant="info" label={s.notes.label}>
                   <p>{alert.message}</p>
@@ -91,7 +90,7 @@ export function MealDetail() {
         })}
       </ul>
       {meal.notes !== undefined && <p>{meal.notes}</p>}
-      <Link to={`/log/meal/new?repeat=${meal.id}`} className="ui-button ui-button--secondary">
+      <Link to={`/log/meal/new?repeat=${meal.id}`} className={buttonClass('secondary')}>
         {s.detail.logAgain}
       </Link>
       {sections.map(({ id, Component }) => (

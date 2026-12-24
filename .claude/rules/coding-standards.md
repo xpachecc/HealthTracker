@@ -51,3 +51,11 @@ src/
 
 ## Dependencies
 - Add a dependency only if it saves meaningful work; note why in the PR. Prefer small, maintained, offline-capable libraries.
+
+## General
+- Prefer the simplest solution that meets the spec, and look for existing code first. Wait for a third case before
+  building a shared abstraction.
+- Handle errors on purpose: a clear, calm message for the user, and no silent failures. Never put health data in it.
+- Every action a user takes shows whether it worked.
+- No fake data or stubs in production code. No debug output, commented-out code, or unexplained TODOs.
+- When fixing something, replace the old way. Don't leave two versions. Comments explain why, not what.

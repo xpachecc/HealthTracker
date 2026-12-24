@@ -4,6 +4,8 @@ import { useEnabledModules } from '../../../app/providers';
 import { StorageNote } from '../../../app/pwa/StorageNote';
 import { UpdateRow } from '../../../app/pwa/UpdateRow';
 import { ScreenHeading } from '../../../app/shell/ScreenHeading';
+import { listCardClass } from '../../../ui/classes';
+import type { IconName } from '../../../ui/Icon';
 import { ListRow } from '../../../ui/ListRow';
 import { Snackbar } from '../../../ui/Snackbar';
 import { settingsStrings } from '../strings';
@@ -12,6 +14,8 @@ import { settingsStrings } from '../strings';
 export interface MoreLocationState {
   snackbar?: string;
 }
+
+const ROW_ICONS: Record<string, IconName | undefined> = { preferences: 'settings', symptoms: 'symptom', about: 'info' };
 
 /** `/more`: rows contributed by enabled modules (UX §6.12); rows for features not yet built are simply absent. */
 export function MoreScreen() {
@@ -27,7 +31,10 @@ export function MoreScreen() {
     <>
       <ScreenHeading name={settingsStrings.screens.more} />
       <UpdateRow />
-      <nav aria-label={settingsStrings.screens.more}>
+      <nav
+        aria-label={settingsStrings.screens.more}
+        className={listCardClass}
+      >
         {rows.map((row) => {
           if (row.component) {
             const Row = row.component as ComponentType;
@@ -36,6 +43,7 @@ export function MoreScreen() {
           return (
             <ListRow
               key={row.id}
+              icon={ROW_ICONS[row.id]}
               title={label(row.labelKey)}
               meta={row.metaKey ? label(row.metaKey) : undefined}
               href={row.path}
